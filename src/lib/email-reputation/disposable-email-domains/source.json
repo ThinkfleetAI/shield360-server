@@ -1,0 +1,9 @@
+{
+	"source": "https://github.com/disposable-email-domains/disposable-email-domains",
+	"file": "disposable_email_blocklist.conf",
+	"commit": "f4cad16eb9fa2cd9ceb352ff5a8c213a25a10083",
+	"license": "CC0-1.0",
+	"fetchedAt": "2026-11-21",
+	"count": 10400,
+	"sha256": "d0ee73b42a7e8fc7aa679b39e7e661244a6d3e09bc7e2235901614706e540ae8"
+}

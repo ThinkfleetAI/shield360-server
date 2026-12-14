@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "description": "Vendor attribute names copied to OpenTelemetry GenAI names at ingest. A group applies when the span carries any key in when_any; a target the span already has is never overwritten. Read by the collector's shield360enrich processor and by the platform's own OTLP write path, so both produce the same rows.",
+  "groups": [
+    {
+      "name": "otel-genai-legacy",
+      "description": "OpenTelemetry GenAI conventions before 1.27 (prompt/completion token names) and before 1.30 (gen_ai.system).",
+      "when_any": [
+        "gen_ai.usage.prompt_tokens",
+        "gen_ai.usage.completion_tokens",
+        "gen_ai.system",
+        "gen_ai.usage.cache_read_input_tokens",
+        "gen_ai.usage.cache_creation_input_tokens"
+      ],
+      "span": [
+        { "from": "gen_ai.usage.prompt_tokens", "to": "gen_ai.usage.input_tokens" },
+        { "from": "gen_ai.usage.completion_tokens", "to": "gen_ai.usage.output_tokens" },
+        { "from": "gen_ai.system", "to": "gen_ai.provider.name" },
+        { "from": "gen_ai.usage.cache_read_input_tokens", "to": "gen_ai.usage.cache_read.input_tokens" },
+        { "from": "gen_ai.usage.cache_creation_input_tokens", "to": "gen_ai.usage.cache_creation.input_tokens" }
+      ]
+    },
+    {
+      "name": "genai-reasoning-tokens",
+      "description": "Reasoning tokens under names that predate the OpenTelemetry GenAI name: Shield360's own SDK before it emitted gen_ai.usage.reasoning.output_tokens, and the OpenAI usage detail some SDKs flatten. Reasoning tokens are part of the output count, never added to it.",
+      "when_any": ["gen_ai.usage.reasoning_tokens", "gen_ai.usage.completion_tokens_details.reasoning_tokens"],
+      "span": [
+        { "from": "gen_ai.usage.reasoning_tokens", "to": "gen_ai.usage.reasoning.output_tokens" },
+        { "from": "gen_ai.usage.completion_tokens_details.reasoning_tokens", "to": "gen_ai.usage.reasoning.output_tokens" }
+      ]
+    },
+    {
+      "name": "openllmetry",
+      "description": "OpenLLMetry / Traceloop llm.* attributes.",
+      "when_any": ["llm.request.model", "llm.usage.prompt_tokens", "llm.vendor"],
+      "span": [
+        { "from": "llm.request.model", "to": "gen_ai.request.model" },
+        { "from": "llm.response.model", "to": "gen_ai.response.model" },
+        { "from": "llm.usage.prompt_tokens", "to": "gen_ai.usage.input_tokens" },
+        { "from": "llm.usage.completion_tokens", "to": "gen_ai.usage.output_tokens" },
+        { "from": "llm.usage.total_tokens", "to": "gen_ai.usage.total_tokens" },
+        { "from": "llm.vendor", "to": "gen_ai.provider.name" },
+        { "from": "llm.request.type", "to": "gen_ai.operation.name" },
+        { "from": "llm.request.temperature", "to": "gen_ai.request.temperature" },
+        { "from": "llm.request.max_tokens", "to": "gen_ai.request.max_tokens" }
+      ]
+    },
+    {
+      "name": "openinference",
+      "description": "OpenInference (Arize Phoenix, LlamaIndex, Smolagents, ...) llm.* attributes.",
+      "when_any": ["llm.model_name", "llm.token_count.prompt", "llm.token_count.completion", "openinference.span.kind"],
+      "span": [
+        { "from": "llm.model_name", "to": "gen_ai.request.model" },
+        { "from": "llm.provider", "to": "gen_ai.provider.name" },
+        { "from": "llm.system", "to": "gen_ai.provider.name" },
+        { "from": "llm.token_count.prompt", "to": "gen_ai.usage.input_tokens" },
+        { "from": "llm.token_count.completion", "to": "gen_ai.usage.output_tokens" },
+        { "from": "llm.token_count.total", "to": "gen_ai.usage.total_tokens" },
+        { "from": "llm.token_count.prompt_details.cache_read", "to": "gen_ai.usage.cache_read.input_tokens" },
+        { "from": "llm.token_count.prompt_details.cache_write", "to": "gen_ai.usage.cache_creation.input_tokens" },
+        { "from": "llm.token_count.completion_details.reasoning", "to": "gen_ai.usage.reasoning.output_tokens" }
+      ]
+    },
+    {
+      "name": "vercel-ai-sdk",
+      "description": "Vercel AI SDK ai.* attributes (v4 promptTokens/completionTokens and v5 inputTokens/outputTokens).",
+      "when_any": ["ai.model.id", "ai.usage.promptTokens", "ai.usage.inputTokens"],
+      "span": [
+        { "from": "ai.model.id", "to": "gen_ai.request.model" },
+        { "from": "ai.model.provider", "to": "gen_ai.provider.name" },
+        { "from": "ai.response.model", "to": "gen_ai.response.model" },
+        { "from": "ai.usage.promptTokens", "to": "gen_ai.usage.input_tokens" },
+        { "from": "ai.usage.completionTokens", "to": "gen_ai.usage.output_tokens" },
+        { "from": "ai.usage.inputTokens", "to": "gen_ai.usage.input_tokens" },
+        { "from": "ai.usage.outputTokens", "to": "gen_ai.usage.output_tokens" },
+        { "from": "ai.usage.cachedInputTokens", "to": "gen_ai.usage.cache_read.input_tokens" },
+        { "from": "ai.usage.reasoningTokens", "to": "gen_ai.usage.reasoning.output_tokens" }
+      ]
+    },
+    {
+      "name": "anthropic-cache-dotted",
+      "description": "Shield360 coding-agent hooks and some SDKs write Anthropic cache counts under gen_ai.usage.cache.*.",
+      "when_any": ["gen_ai.usage.cache.read_input_tokens", "gen_ai.usage.cache.creation_input_tokens"],
+      "span": [
+        { "from": "gen_ai.usage.cache.read_input_tokens", "to": "gen_ai.usage.cache_read.input_tokens" },
+        { "from": "gen_ai.usage.cache.creation_input_tokens", "to": "gen_ai.usage.cache_creation.input_tokens" }
+      ]
+    }
+  ]
+}

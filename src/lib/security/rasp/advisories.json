@@ -1,0 +1,114 @@
+{
+  "version": "2026-10-29.1",
+  "note": "A small, hand-checked list for packages the Shield360 RASP SDKs instrument. Ranges are half-open [introduced, fixed); a null fixed version means no fixed release.",
+  "advisories": [
+    {
+      "id": "CVE-2025-29927",
+      "aliases": ["GHSA-f82v-jwr5-mffw"],
+      "ecosystem": "npm",
+      "packages": ["next"],
+      "severity": "critical",
+      "title": "Next.js middleware authorization bypass with x-middleware-subrequest",
+      "ranges": [["11.1.4", "12.3.5"], ["13.0.0", "13.5.9"], ["14.0.0", "14.2.25"], ["15.0.0", "15.2.3"]],
+      "references": ["https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"],
+      "virtualPatch": "vp.next-middleware-bypass",
+      "edgePack": "next-middleware-subrequest"
+    },
+    {
+      "id": "CVE-2025-55182",
+      "aliases": [],
+      "ecosystem": "npm",
+      "packages": ["react-server-dom-webpack", "react-server-dom-parcel", "react-server-dom-turbopack"],
+      "severity": "critical",
+      "title": "React Server Components Flight deserialization remote code execution (React2Shell)",
+      "ranges": [["19.0.0", "19.0.1"], ["19.1.0", "19.1.2"], ["19.2.0", "19.2.1"]],
+      "references": ["https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components"],
+      "virtualPatch": "vp.react2shell"
+    },
+    {
+      "id": "CVE-2017-5941",
+      "aliases": [],
+      "ecosystem": "npm",
+      "packages": ["node-serialize"],
+      "severity": "critical",
+      "title": "node-serialize unserialize() runs functions in untrusted input",
+      "ranges": [["0.0.0", null]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2017-5941"],
+      "virtualPatch": "vp.node-serialize-iife"
+    },
+    {
+      "id": "CVE-2023-0842",
+      "aliases": [],
+      "ecosystem": "npm",
+      "packages": ["xml2js"],
+      "severity": "medium",
+      "title": "xml2js prototype pollution through parsed element names",
+      "ranges": [["0.0.0", "0.5.0"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2023-0842"],
+      "cwe": ["CWE-1321"]
+    },
+    {
+      "id": "CVE-2024-39338",
+      "aliases": [],
+      "ecosystem": "npm",
+      "packages": ["axios"],
+      "severity": "high",
+      "title": "axios server-side request forgery through path-relative URLs",
+      "ranges": [["1.3.2", "1.7.4"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2024-39338"],
+      "cwe": ["CWE-918"]
+    },
+    {
+      "id": "CVE-2020-14343",
+      "aliases": [],
+      "ecosystem": "pypi",
+      "packages": ["pyyaml"],
+      "severity": "critical",
+      "title": "PyYAML full_load / FullLoader arbitrary code execution",
+      "ranges": [["0", "5.4"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2020-14343"]
+    },
+    {
+      "id": "CVE-2020-1747",
+      "aliases": [],
+      "ecosystem": "pypi",
+      "packages": ["pyyaml"],
+      "severity": "critical",
+      "title": "PyYAML FullLoader arbitrary code execution",
+      "ranges": [["0", "5.3.1"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2020-1747"]
+    },
+    {
+      "id": "CVE-2023-32681",
+      "aliases": [],
+      "ecosystem": "pypi",
+      "packages": ["requests"],
+      "severity": "medium",
+      "title": "Requests leaks Proxy-Authorization headers to destination servers on redirect",
+      "ranges": [["2.3.0", "2.31.0"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2023-32681"],
+      "cwe": ["CWE-200"]
+    },
+    {
+      "id": "CVE-2023-43804",
+      "aliases": [],
+      "ecosystem": "pypi",
+      "packages": ["urllib3"],
+      "severity": "high",
+      "title": "urllib3 keeps the Cookie header on cross-origin redirects",
+      "ranges": [["0", "1.26.17"], ["2.0.0", "2.0.6"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2023-43804"],
+      "cwe": ["CWE-200"]
+    },
+    {
+      "id": "CVE-2024-21907",
+      "aliases": [],
+      "ecosystem": "nuget",
+      "packages": ["Newtonsoft.Json"],
+      "severity": "high",
+      "title": "Newtonsoft.Json denial of service through deeply nested input",
+      "ranges": [["0", "13.0.1"]],
+      "references": ["https://nvd.nist.gov/vuln/detail/CVE-2024-21907"]
+    }
+  ]
+}

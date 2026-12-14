@@ -1,0 +1,36 @@
+import { withRouteAccess } from "@/lib/access/route-access";
+import { getRequestEnvironment } from "@/constants/shield360-context";
+import { GPUMetricParams, TimeLimit } from "@/lib/platform/common";
+import {
+	validateMetricsRequest,
+	validateMetricsRequestType,
+} from "@/helpers/server/platform";
+import { getAverageUtilization } from "@/lib/platform/gpu/utilization";
+
+async function POSTHandler(request: Request) {
+	const formData = await request.json();
+	const timeLimit = formData.timeLimit as TimeLimit;
+
+	const params: GPUMetricParams = {
+		timeLimit,
+		environment:
+			typeof formData.environment === "string"
+				? formData.environment
+				: getRequestEnvironment(request),
+	};
+
+	const validationParam = validateMetricsRequest(
+		params,
+		validateMetricsRequestType.AVERAGE_UTILIZATION
+	);
+
+	if (!validationParam.success)
+		return Response.json(validationParam.err, {
+			status: 400,
+		});
+
+	const res: any = await getAverageUtilization(params);
+	return Response.json(res);
+}
+
+export const POST = withRouteAccess("metrics.read", POSTHandler, { requireDbConfig: true });

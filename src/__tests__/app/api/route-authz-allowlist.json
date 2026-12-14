@@ -1,0 +1,2549 @@
+[
+	{
+		"path": "admin/licenses/[id]/revoke/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/licenses/[id]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/licenses/revoked/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/licenses/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/organisations/[id]/modules/route.ts",
+		"methods": [
+			"GET",
+			"PUT"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Module grants: getCurrentUser + isPlatformAdminUser, hosted channel only; organisation id validated."
+	},
+	{
+		"path": "admin/portal/access-requests/[id]/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/access-requests/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/entitlement/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PATCH"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/sso/domains/[domainId]/route.ts",
+		"methods": [
+			"DELETE"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/sso/domains/[domainId]/verify/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/sso/domains/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/sso/route.ts",
+		"methods": [
+			"GET",
+			"PUT"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/users/[userId]/route.ts",
+		"methods": [
+			"PATCH"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/[id]/users/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/customers/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/tickets/[id]/messages/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/tickets/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PATCH"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/tickets/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/usage/keys/[id]/route.ts",
+		"methods": [
+			"DELETE"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/portal/usage/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/trust/access-requests/[id]/route.ts",
+		"methods": [
+			"PATCH"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/trust/compliance/route.ts",
+		"methods": [
+			"PUT"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/trust/policies/route.ts",
+		"methods": [
+			"PUT"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "admin/trust/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "platform-admin",
+		"reason": "Shield360 staff console: admitLicenseIssuer admits only platform licence issuers (lib/licensing/issuer-access)."
+	},
+	{
+		"path": "agent-authorization/check/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "agent-token",
+		"reason": "Called by agents with their own s360a_ token: resolveAgentPrincipal verifies it and binds the tenant; rate limited."
+	},
+	{
+		"path": "agent-authorization/delegations/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "agent-token",
+		"reason": "Called by agents with their own s360a_ token: resolveAgentPrincipal verifies it and binds the tenant; rate limited."
+	},
+	{
+		"path": "agent-authorization/request-access/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "agent-token",
+		"reason": "Called by agents with their own s360a_ token: resolveAgentPrincipal verifies it and binds the tenant; rate limited."
+	},
+	{
+		"path": "agent-mandates/authorize/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "agent-token",
+		"reason": "Called by agents with their own s360a_ token: resolveAgentPrincipal verifies it and binds the tenant; rate limited."
+	},
+	{
+		"path": "agent-mandates/keys/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public verification keys (JWKS) for signed statements; rate limited, no tenant data."
+	},
+	{
+		"path": "agent-mandates/verify/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Public verifier for signed mandates/passports: checks a signature a third party presents; rate limited."
+	},
+	{
+		"path": "agent-passports/keys/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public verification keys (JWKS) for signed statements; rate limited, no tenant data."
+	},
+	{
+		"path": "agent-passports/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "agent-token",
+		"reason": "Called by agents with their own s360a_ token: resolveAgentPrincipal verifies it and binds the tenant; rate limited."
+	},
+	{
+		"path": "agent-passports/verify/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Public verifier for signed mandates/passports: checks a signature a third party presents; rate limited."
+	},
+	{
+		"path": "agent-signing/directory/[name]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public HTTP message signature key directory served on the signer host only."
+	},
+	{
+		"path": "agent-signing/sdk/keys/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "signingKeyAuth checks the SDK API key and binds its tenant; rate limited."
+	},
+	{
+		"path": "agent-signing/sdk/signer/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "signingKeyAuth checks the SDK API key and binds its tenant; rate limited."
+	},
+	{
+		"path": "agent-tests/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "agents/materialize/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "ai-code/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "ai-security/config/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK route: sdkTenant resolves the verified API key's own database config (lib/platform/ai-security/route)."
+	},
+	{
+		"path": "ai-security/events/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK route: sdkTenant resolves the verified API key's own database config (lib/platform/ai-security/route)."
+	},
+	{
+		"path": "ai-security/limits/sync/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK route: sdkTenant resolves the verified API key's own database config (lib/platform/ai-security/route)."
+	},
+	{
+		"path": "ai-security/mcp/observe/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK route: sdkTenant resolves the verified API key's own database config (lib/platform/ai-security/route)."
+	},
+	{
+		"path": "alert-destinations/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alert-destinations/[id]/test/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alert-destinations/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alert-providers/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alerting/cron/deliver/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "alerting/cron/evaluate/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "alerting/cron/retention/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "alerting/incident-action/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "Email incident link: HMAC-signed, expiring, single-use token (lib/incidents/links); rate limited per trusted address."
+	},
+	{
+		"path": "alerting/slack/interactions/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "webhook-signature",
+		"reason": "Slack interactions: verifySlackSignature (signing secret, timestamp, timingSafeEqual)."
+	},
+	{
+		"path": "alerting/teams/messages/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "webhook-signature",
+		"reason": "Teams bot: verifyBotRequest validates the Bot Framework JWT before any activity is handled."
+	},
+	{
+		"path": "alerts/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alerts/[id]/test/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alerts/condition-values/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alerts/events/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alerts/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "alerts/spec/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Edition stub: every handler is alertingUnavailable (lib/rbac/routes/api/alerts), a 402 that reads and changes nothing."
+	},
+	{
+		"path": "analyst/checks/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "analyst/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "analyst/log-patterns/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES; the handler checks isValidCronJobRequest (constant-time cron secret) first and answers 401 otherwise."
+	},
+	{
+		"path": "analyst/missed-threats/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES; the handler checks isValidCronJobRequest (constant-time cron secret) first and answers 401 otherwise."
+	},
+	{
+		"path": "app-badges/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "security/virtual-patching/retire/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "security/virtual-patching/import/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch); the handler checks isValidCronJobRequest first as well."
+	},
+	{
+		"path": "app-security/rasp/learning/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "ingest-spool/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch); the handler checks isValidCronJobRequest first as well."
+	},
+	{
+		"path": "app-security/rasp/behavior-profile/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch); the handler checks isValidCronJobRequest first as well."
+	},
+	{
+		"path": "app-security/rasp/behavior/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK route (behavior profile observations): resolveRequestAuth requires an API key and uses its bound database config only; nothing in the body names a tenant."
+	},
+	{
+		"path": "assessment/report/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "Public lead/request form on the marketing site or trust center: validated input, origin checked, rate limited; writes only a new lead/request."
+	},
+	{
+		"path": "assessment/unsubscribe/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "Unsubscribe link: verifyUnsubscribeToken checks the signed token for that lead id."
+	},
+	{
+		"path": "assistant/mcp/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "gateway-token",
+		"reason": "Assistant MCP server: serveAssistantMcp requires a verified API key (getVerifiedApiKey) and acts as its creator in its tenant; GET/DELETE answer 405."
+	},
+	{
+		"path": "auth/[...nextauth]/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "nextauth",
+		"reason": "NextAuth's own sign-in, callback and session endpoints (app/auth.ts); /api/auth/* is served before the app middleware by design."
+	},
+	{
+		"path": "auth/saml/[organisationId]/acs/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "SAML SSO: the ACS verifies the IdP-signed response and hands back a single-use code; login, metadata and discover reveal only public SP data; rate limited (lib/sso/saml/routes)."
+	},
+	{
+		"path": "auth/saml/[organisationId]/login/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "signed-token",
+		"reason": "SAML SSO: the ACS verifies the IdP-signed response and hands back a single-use code; login, metadata and discover reveal only public SP data; rate limited (lib/sso/saml/routes)."
+	},
+	{
+		"path": "auth/saml/[organisationId]/metadata/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "signed-token",
+		"reason": "SAML SSO: the ACS verifies the IdP-signed response and hands back a single-use code; login, metadata and discover reveal only public SP data; rate limited (lib/sso/saml/routes)."
+	},
+	{
+		"path": "auth/saml/discover/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "SAML SSO: the ACS verifies the IdP-signed response and hands back a single-use code; login, metadata and discover reveal only public SP data; rate limited (lib/sso/saml/routes)."
+	},
+	{
+		"path": "auth/verify-key/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "Middleware's own API-key check: answers only whether the presented key is live and its bound database config."
+	},
+	{
+		"path": "badges/[id]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public trust badge: signed statement for a verified badge id only; rate limited."
+	},
+	{
+		"path": "badges/keys/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public verification keys (JWKS) for signed statements; rate limited, no tenant data."
+	},
+	{
+		"path": "behavior/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "billing/base316/webhook/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "webhook-signature",
+		"reason": "Base316 billing webhook: HMAC-SHA256 signature with timestamp tolerance, timingSafeEqual (lib/base316/webhooks)."
+	},
+	{
+		"path": "billing/fair-use/run/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "billing/plans/run/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "bot-check/challenge/route.ts",
+		"methods": [
+			"GET",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "Bot Check: public challenge by design; siteverify checks the site's secret and the expected scope, rate limited per secret or address."
+	},
+	{
+		"path": "bot-check/siteverify/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Bot Check: public challenge by design; siteverify checks the site's secret and the expected scope, rate limited per secret or address."
+	},
+	{
+		"path": "browser-ingest/v1/[signal]/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "Browser RUM ingest from customers' pages: a browser key checked against its allowed origins, tenant taken from the key (lib/platform/browser-rum/ingest.ts); rate limited per key."
+	},
+	{
+		"path": "budgets/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "budgets/decision/route.ts",
+		"methods": [
+			"GET",
+			"OPTIONS"
+		],
+		"mechanism": "collector-token",
+		"reason": "Budget decision for collectors/SDKs: authenticateCollector (or verified API key) binds the tenant; rate limited."
+	},
+	{
+		"path": "chat/config/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/conversation/[id]/route.ts",
+		"methods": [
+			"GET",
+			"DELETE"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/conversation/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/health/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch). The handler checks it again."
+	},
+	{
+		"path": "chat/improvement/[spanId]/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/message/execute/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/message/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/message/save-widget/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/panel/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "chat/usage/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "cli/[script]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "cli/download/[target]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "cli/otelcol/download/[target]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "cli/otelcol/targets/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "cli/targets/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "clickhouse/migrate/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "clickhouse/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "code-security/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "collector/connect/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "signed-token",
+		"reason": "Enrollment: redeems an enrollment key or one-time connect code (checked, expiring, rate limited) for a device token."
+	},
+	{
+		"path": "collector/device/entitlement/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/events/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/mcp-servers/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/memory-context/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/openshell/policy/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/openshell/status/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/otlp/v1/[signal]/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/packs/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/device/policy/route.ts",
+		"methods": [
+			"GET",
+			"OPTIONS"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "collector/enroll/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "signed-token",
+		"reason": "Enrollment: redeems an enrollment key or one-time connect code (checked, expiring, rate limited) for a device token."
+	},
+	{
+		"path": "compliance/audit/export/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "compliance/audit/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "compliance/legal-holds/[id]/export/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "compliance/legal-holds/[id]/preserve/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "compliance/legal-holds/[id]/release/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "compliance/legal-holds/[id]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "compliance/legal-holds/preserve/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "compliance/legal-holds/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "holdAdmin / auditReaderScope resolve the principal and require the legal-hold / audit-log permission in the caller's organisation."
+	},
+	{
+		"path": "connector-sync/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "controller/poll/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "Controller poll: authenticatePollRequest checks the controller's API key and binds its database config."
+	},
+	{
+		"path": "copilot/v1/access-requests/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "gateway-token",
+		"reason": "Copilot agent API: copilotRoute authenticates the agent/OAuth token (authenticateGatewayCaller, copilot scope), rate limits and audits; tenant from the token."
+	},
+	{
+		"path": "copilot/v1/answer-reports/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "gateway-token",
+		"reason": "Copilot agent API: copilotRoute authenticates the agent/OAuth token (authenticateGatewayCaller, copilot scope), rate limits and audits; tenant from the token."
+	},
+	{
+		"path": "copilot/v1/check-answer/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "gateway-token",
+		"reason": "Copilot agent API: copilotRoute authenticates the agent/OAuth token (authenticateGatewayCaller, copilot scope), rate limits and audits; tenant from the token."
+	},
+	{
+		"path": "copilot/v1/procedures/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "gateway-token",
+		"reason": "Copilot agent API: copilotRoute authenticates the agent/OAuth token (authenticateGatewayCaller, copilot scope), rate limits and audits; tenant from the token."
+	},
+	{
+		"path": "copilot/v1/tool-approval/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "gateway-token",
+		"reason": "Copilot agent API: copilotRoute authenticates the agent/OAuth token (authenticateGatewayCaller, copilot scope), rate limits and audits; tenant from the token."
+	},
+	{
+		"path": "data-retention/current/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "data-retention/purge/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "defend/decide/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "Defend SDK: defendKey requires a project API key (resolveRequestAuth via apiKey) bound to a valid tenant, then a per-tenant rate limit (lib/security/defend/http.ts)."
+	},
+	{
+		"path": "defend/decisions/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "Defend SDK decisions version feed: defendKey requires a project API key bound to a valid tenant, then a per-tenant rate limit (lib/security/defend/http.ts)."
+	},
+	{
+		"path": "defend/policy/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "Defend SDK signed policy: defendKey requires a project API key bound to a valid tenant, then a per-tenant rate limit (lib/security/defend/http.ts)."
+	},
+	{
+		"path": "defend/report/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "Defend SDK reports: defendKey requires a project API key bound to a valid tenant, then a per-tenant rate limit (lib/security/defend/http.ts)."
+	},
+	{
+		"path": "demo/leads/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "Public lead/request form on the marketing site or trust center: validated input, origin checked, rate limited; writes only a new lead/request."
+	},
+	{
+		"path": "demo/video/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "Public lead/request form on the marketing site or trust center: validated input, origin checked, rate limited; writes only a new lead/request."
+	},
+	{
+		"path": "downloads/tetragon-policies/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "edge/agent-keys/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "edge/devices/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant; trusted device public keys only."
+	},
+	{
+		"path": "edge/decisions/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "edge/download/[target]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "edge/enroll/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "Enrollment: redeems an enrollment key or one-time connect code (checked, expiring, rate limited) for a device token."
+	},
+	{
+		"path": "edge/flagged-clients/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "edge/heartbeat/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Enrolled collector/Edge: authenticateCollector checks the device token (x-shield360-collector-token) and binds its tenant."
+	},
+	{
+		"path": "edge/install-edge.ps1/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "edge/install-edge.sh/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "edge/metering/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Hourly marketplace metering: isValidCronJobRequest (helpers/server/cron-auth) refuses anything without the cron secret."
+	},
+	{
+		"path": "edge/targets/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "evaluation/analytics/[evaluatorId]/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Analytics read via validateMetricsRequest/dataCollector on the session's current project database (or the API key's); module gate applied."
+	},
+	{
+		"path": "evaluation/analytics/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Analytics read via validateMetricsRequest/dataCollector on the session's current project database (or the API key's); module gate applied."
+	},
+	{
+		"path": "evaluation/auto/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch). The handler checks it again."
+	},
+	{
+		"path": "evaluation/llm/[evalType]/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Analytics read via validateMetricsRequest/dataCollector on the session's current project database (or the API key's); module gate applied."
+	},
+	{
+		"path": "evaluation/offline/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "evaluation/offline/types/[id]/route.ts",
+		"methods": [
+			"PATCH",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "evaluation/offline/types/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "evidence/keys/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public evidence verification: public keys and verification of a manifest the caller supplies."
+	},
+	{
+		"path": "evidence/verify/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Public evidence verification: public keys and verification of a manifest the caller supplies."
+	},
+	{
+		"path": "extension/download/[file]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "extension/updates.xml/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "feedback/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "flags/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "flags/rules/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK/guard route: resolveRequestAuth re-verifies the API key (or session) and uses its bound database config only."
+	},
+	{
+		"path": "governance/controls/history/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "governance/inventory/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "governance/risks/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "guard/check/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK/guard route: resolveRequestAuth re-verifies the API key (or session) and uses its bound database config only."
+	},
+	{
+		"path": "guard/config/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK/guard route: resolveRequestAuth re-verifies the API key (or session) and uses its bound database config only."
+	},
+	{
+		"path": "guard/events/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK/guard route: resolveRequestAuth re-verifies the API key (or session) and uses its bound database config only."
+	},
+	{
+		"path": "health/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Liveness/readiness probe; returns a status word only (no data)."
+	},
+	{
+		"path": "host-agent/decisions/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "collector-token",
+		"reason": "Host agent decisions feed: hostCaller requires a valid collector token of kind host (lib/platform/host-agent/http.ts)."
+	},
+	{
+		"path": "host-agent/heartbeat/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Host agent heartbeat: hostCaller requires a valid collector token of kind host (lib/platform/host-agent/http.ts)."
+	},
+	{
+		"path": "host-agent/report/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "collector-token",
+		"reason": "Host agent detections: hostCaller requires a valid collector token of kind host (lib/platform/host-agent/http.ts)."
+	},
+	{
+		"path": "ide/download/[file]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Public download/installer artifacts and their manifests; no tenant data."
+	},
+	{
+		"path": "inbound-agents/decisions/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "inboundKey checks the SDK API key and binds its tenant; rate limited."
+	},
+	{
+		"path": "inbound-agents/policy/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "inboundKey checks the SDK API key and binds its tenant; rate limited."
+	},
+	{
+		"path": "ingest/otlp/v1/[signal]/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "inspection/cron/scan/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "integrations/siem/run/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "internal/alerts/span-matches/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "internal-secret",
+		"reason": "Bundled collector's internal routes: isValidSignalRequest compares the signal secret in constant time; middleware drops cookie/authorization."
+	},
+	{
+		"path": "internal/alerts/span-rules/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "internal-secret",
+		"reason": "Bundled collector's internal routes: isValidSignalRequest compares the signal secret in constant time; middleware drops cookie/authorization."
+	},
+	{
+		"path": "internal/patch-feed/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "internal-secret",
+		"reason": "Platform operator's CVE protection feed publish: hasPatchFeedPublishSecret compares the publish secret (sha256 + timingSafeEqual), 404 when unset; the document must also verify under the Ed25519 public key."
+	},
+	{
+		"path": "internal/hosted-proxy/events/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "internal-secret",
+		"reason": "Hosted proxy: authenticateHostedProxy compares the shared secret (sha256 + timingSafeEqual); rate limited."
+	},
+	{
+		"path": "internal/hosted-proxy/resolve/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "internal-secret",
+		"reason": "Hosted proxy: authenticateHostedProxy compares the shared secret (sha256 + timingSafeEqual); rate limited."
+	},
+	{
+		"path": "license/revocations/route.ts",
+		"methods": [
+			"PUT"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Self-hosted licence: refuseUnlessLicenseAdmin (session + licence admin permission) for changes; reading the licence status needs a session."
+	},
+	{
+		"path": "license/route.ts",
+		"methods": [
+			"GET",
+			"PUT",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Self-hosted licence: refuseUnlessLicenseAdmin (session + licence admin permission) for changes; reading the licence status needs a session."
+	},
+	{
+		"path": "licenses/revocations/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "public",
+		"reason": "Signed licence revocation list for self-hosted deployments; public by design."
+	},
+	{
+		"path": "log-metrics/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "mcp/oauth/authorize/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "OAuth consent: validated client and redirect URI, getCurrentUser, stillMember of the agent's organisation; the decision POST needs a signed consent token and same origin."
+	},
+	{
+		"path": "mcp/oauth/token/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "gateway-token",
+		"reason": "OAuth token endpoint for MCP clients: authenticates the client and the authorization code/PKCE; rate limited."
+	},
+	{
+		"path": "mcp/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "gateway-token",
+		"reason": "MCP gateway: serveGatewayPost authenticates the agent's own gateway token and binds its tenant; GET/DELETE answer 405."
+	},
+	{
+		"path": "mcp/w/[workspace]/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "gateway-token",
+		"reason": "MCP gateway: serveGatewayPost authenticates the agent's own gateway token and binds its tenant; GET/DELETE answer 405."
+	},
+	{
+		"path": "me/access/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "office-addin/connect/route.ts",
+		"methods": [
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Office add-in sign-in: requireCollectorSession (session + project) creates the token; DELETE revokes only the presented token."
+	},
+	{
+		"path": "openground/migrate/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "openground/models/debug/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "organisation/[id]/invite/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/[id]/members/[userId]/route.ts",
+		"methods": [
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/[id]/projects/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/base316-sync/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/closure/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/closure/run/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "organisation/current/[id]/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/export/[id]/download/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/export/process/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "organisation/export/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/groups/[id]/route.ts",
+		"methods": [
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/groups/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/invitation/[id]/route.ts",
+		"methods": [
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/invitation/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/members/[userId]/role/route.ts",
+		"methods": [
+			"PUT"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/roles/[id]/route.ts",
+		"methods": [
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/roles/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"PATCH"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "organisation/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Organisation management: the lib (lib/organisation.ts, lib/rbac/roles.ts, lib/access-groups, lib/offboarding) resolves the session and checks owner/admin role or org permission for every change."
+	},
+	{
+		"path": "portal/auth/forgot-password/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/auth/login/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/auth/logout/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/auth/magic-link/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/auth/redeem/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/auth/request-access/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/deployments/[id]/archive/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/deployments/[id]/licenses/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/deployments/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/downloads/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/licenses/[id]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/me/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/registry-login/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/sso/[customerId]/login/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/sso/[customerId]/oidc/callback/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/sso/[customerId]/saml/acs/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/sso/[customerId]/saml/metadata/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/sso/discover/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/sso/status/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/team/[id]/route.ts",
+		"methods": [
+			"PATCH"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/team/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/tickets/[id]/messages/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/tickets/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PATCH"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/tickets/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/usage/reports/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/usage/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "portal/usage/statements/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "portal-session",
+		"reason": "Customer portal (portal host only): admitPortal / refuseOutsidePortal check the portal user's own session and customer; sign-in routes are rate limited (lib/portal)."
+	},
+	{
+		"path": "pricing/auto/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "security/patch-feed/refresh/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "pricing/catalog-refresh/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "pricing/cron-analytics/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "prompt/get-compiled/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "prompt/get/[id]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "getPromptDetails requires a session and reads the prompt from the current project's database only."
+	},
+	{
+		"path": "prompt/get/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "prompt/improve/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "provenance/cron/checkpoint/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "query/catalog/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "query/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "rasp/config/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK/guard route: resolveRequestAuth re-verifies the API key (or session) and uses its bound database config only."
+	},
+	{
+		"path": "rasp/upload-reputation/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "SDK route (upload deep scan): resolveRequestAuth re-verifies the API key and uses its bound database config only; receives a SHA-256, never a file."
+	},
+	{
+		"path": "reports/ai-spend-risk/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "rule-engine/detections/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch). The handler checks it again."
+	},
+	{
+		"path": "rule-engine/entities/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Read: resolveRuleEngineDatabaseConfigId takes the config from the key's project or the session's current project, never a header alone; module gate applied."
+	},
+	{
+		"path": "rule-engine/evaluate/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "rule-engine/field-values/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Read: resolveRuleEngineDatabaseConfigId takes the config from the key's project or the session's current project, never a header alone; module gate applied."
+	},
+	{
+		"path": "rule-engine/rules/[id]/preview/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Read: resolveRuleEngineDatabaseConfigId takes the config from the key's project or the session's current project, never a header alone; module gate applied."
+	},
+	{
+		"path": "rule-engine/rules/[id]/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Read: resolveRuleEngineDatabaseConfigId takes the config from the key's project or the session's current project, never a header alone; module gate applied."
+	},
+	{
+		"path": "rule-engine/rules/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Read: resolveRuleEngineDatabaseConfigId takes the config from the key's project or the session's current project, never a header alone; module gate applied."
+	},
+	{
+		"path": "scim/v2/Groups/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PUT",
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "scim/v2/Groups/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "scim/v2/ResourceTypes/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "scim/v2/Schemas/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "scim/v2/ServiceProviderConfig/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "scim/v2/Users/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PUT",
+			"PATCH",
+			"DELETE"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "scim/v2/Users/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "scim-token",
+		"reason": "SCIM 2.0: scimRead/scimWrite check the organisation's SCIM bearer token (hashed, constant time) and rate limit (lib/scim/handler)."
+	},
+	{
+		"path": "security/email-connectors/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch); the handler checks isValidCronJobRequest again."
+	},
+	{
+		"path": "security/email-connectors/google/push/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "Gmail Pub/Sub push: verifyPushToken checks Google's OIDC JWT (RS256 against Google's published certs, issuer, exact audience, exact verified service-account email, expiry) before the body is read; 401 otherwise."
+	},
+	{
+		"path": "security/email-connectors/microsoft/notifications/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "webhook-signature",
+		"reason": "Microsoft Graph mail notifications: a validation request only echoes validationToken as text/plain; every notification item must carry the connector's clientState (sealed secret, timingSafeEqual) and its tenant id, and only message ids are queued. Malformed bodies get 400."
+	},
+	{
+		"path": "sequence-policies/cron/scan/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "telemetry-query-jobs/process/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "telemetry-rollups/backfill/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "telemetry-rollups/reset/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "telemetry-snapshot/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "tenancy/provision/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "toolkit/leads/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "Public lead/request form on the marketing site or trust center: validated input, origin checked, rate limited; writes only a new lead/request."
+	},
+	{
+		"path": "trust/access-requests/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "public",
+		"reason": "Public lead/request form on the marketing site or trust center: validated input, origin checked, rate limited; writes only a new lead/request."
+	},
+	{
+		"path": "usage/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "usage/report/cron/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "cron-secret",
+		"reason": "Listed in CRON_JOB_ROUTES: middleware requires the cron secret (constant-time, before any API-key or session branch)."
+	},
+	{
+		"path": "usage/statement/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "Self-hosted licence: refuseUnlessLicenseAdmin (session + licence admin permission) for changes; reading the licence status needs a session."
+	},
+	{
+		"path": "user/complete-onboarding/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "user/profile/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Signed-in caller acting on their own account or their current project only (handler resolves the session/principal and the project's database config itself)."
+	},
+	{
+		"path": "vault/get-secrets/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "api-key",
+		"reason": "API-key route: the handler verifies the Bearer key itself and acts only on the key's bound database config (session fallback where present is project-scoped)."
+	},
+	{
+		"path": "vault/get/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "resolveRequestAuth / resolveDbConfigId: re-verified API key bound to its config, or the session's current project; reads and writes only that tenant."
+	},
+	{
+		"path": "visibility/person-data/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "session-lib-check",
+		"reason": "personDataAdmin requires the person-data permission organisation-wide."
+	},
+	{
+		"path": "devices/route.ts",
+		"methods": [
+			"GET",
+			"POST",
+			"DELETE"
+		],
+		"mechanism": "api-key",
+		"reason": "deviceApiAuth checks the environment's API key (verified binding) and acts on its own database config; rate limited per key."
+	},
+	{
+		"path": "devices/[kid]/route.ts",
+		"methods": [
+			"DELETE"
+		],
+		"mechanism": "api-key",
+		"reason": "deviceApiAuth checks the environment's API key and revokes only a device of its own database config; rate limited per key."
+	},
+	{
+		"path": "devices/pairings/confirm/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "api-key",
+		"reason": "deviceApiAuth checks the environment's API key; the code is looked up by HMAC in the key's own database config; rate limited per key and per environment, and wrong codes end pending pairings."
+	},
+	{
+		"path": "devices/pairings/route.ts",
+		"methods": [
+			"POST",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "A kiosk with the app's public browser key (origin-checked when sent, secret keys refused) and its own P-256 signature; rate limited per address and key; only starts a 10-minute pairing the app's server must confirm."
+	},
+	{
+		"path": "devices/pairings/[pairingId]/route.ts",
+		"methods": [
+			"GET",
+			"OPTIONS"
+		],
+		"mechanism": "public",
+		"reason": "The kiosk polls with its 128-bit pairing id and a public browser key of the same environment; answers only status and kid; rate limited per address and key."
+	},
+	{
+		"path": "apps/overview/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Aggregates one app's tabs: withDbConfigAccess scopes the caller to the current project, and readAppOverview reads each part only when currentPrincipal's permissions allow that tab's own route; a part the role does not reach comes back denied and empty."
+	},
+	{
+		"path": "connect/setup/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "session-project-scope",
+		"reason": "Setup checklist: currentPrincipal must be signed in with an organization, the tenant is the caller's own (resolveCollectorTenant), and readSetupFacts reads each fact only when callerCan(principal.permissions) reaches that area's own route."
+	},
+	{
+		"path": "ops/customers/[id]/outbound/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "ops-staff",
+		"reason": "Operator console only (404 unless SHIELD360_OPS_CONSOLE=1): opsStaff() requires a signed-in provider staff member (provider domain, optional SHIELD360_OPS_STAFF list) who signed in with a second factor; customer changes also require SHIELD360_OPS_ADMINS. No customer organisation data is read here."
+	},
+	{
+		"path": "ops/customers/[id]/report/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "ops-staff",
+		"reason": "Operator console only (404 unless SHIELD360_OPS_CONSOLE=1): opsStaff() requires a signed-in provider staff member (provider domain, optional SHIELD360_OPS_STAFF list) who signed in with a second factor; customer changes also require SHIELD360_OPS_ADMINS. No customer organisation data is read here."
+	},
+	{
+		"path": "ops/customers/[id]/route.ts",
+		"methods": [
+			"GET",
+			"PATCH"
+		],
+		"mechanism": "ops-staff",
+		"reason": "Operator console only (404 unless SHIELD360_OPS_CONSOLE=1): opsStaff() requires a signed-in provider staff member (provider domain, optional SHIELD360_OPS_STAFF list) who signed in with a second factor; customer changes also require SHIELD360_OPS_ADMINS. No customer organisation data is read here."
+	},
+	{
+		"path": "ops/customers/route.ts",
+		"methods": [
+			"GET",
+			"POST"
+		],
+		"mechanism": "ops-staff",
+		"reason": "Operator console only (404 unless SHIELD360_OPS_CONSOLE=1): opsStaff() requires a signed-in provider staff member (provider domain, optional SHIELD360_OPS_STAFF list) who signed in with a second factor; customer changes also require SHIELD360_OPS_ADMINS. No customer organisation data is read here."
+	},
+	{
+		"path": "ops/ingest/route.ts",
+		"methods": [
+			"POST"
+		],
+		"mechanism": "signed-token",
+		"reason": "Relay ingest: accepts only batches signed by the customer's pinned Ed25519 key (or a one-time enrolment code, hash stored, 7 days), fresh (<15 min), with a rising sequence and, for self-hosted, the registered licence; rate-limited, refusals audited. 404 unless SHIELD360_OPS_CONSOLE=1."
+	},
+	{
+		"path": "ops/items/[id]/route.ts",
+		"methods": [
+			"PATCH"
+		],
+		"mechanism": "ops-staff",
+		"reason": "Operator console only (404 unless SHIELD360_OPS_CONSOLE=1): opsStaff() requires a signed-in provider staff member (provider domain, optional SHIELD360_OPS_STAFF list) who signed in with a second factor; customer changes also require SHIELD360_OPS_ADMINS. No customer organisation data is read here."
+	},
+	{
+		"path": "ops/queue/route.ts",
+		"methods": [
+			"GET"
+		],
+		"mechanism": "ops-staff",
+		"reason": "Operator console only (404 unless SHIELD360_OPS_CONSOLE=1): opsStaff() requires a signed-in provider staff member (provider domain, optional SHIELD360_OPS_STAFF list) who signed in with a second factor; customer changes also require SHIELD360_OPS_ADMINS. No customer organisation data is read here."
+	}
+]

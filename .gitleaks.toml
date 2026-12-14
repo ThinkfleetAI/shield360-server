@@ -1,0 +1,33 @@
+# Shield360 server — secret-scan allowlist.
+# Every path below was manually reviewed: the "findings" are test fixtures,
+# detection corpora, honeypot canaries, UI field labels, route strings, or
+# editor token definitions — not real secrets.
+
+title = "shield360-server"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test fixtures use fake/example credentials by design"
+paths = [
+  '''src/__tests__/.*''',
+  '''test-support/.*''',
+  '''.*\.test\.(ts|tsx|js)$''',
+  '''.*\.spec\.(ts|tsx|js)$''',
+]
+
+[[allowlists]]
+description = "AI prompt-injection / secret-detection corpora: deliberate fake secrets as detector inputs"
+paths = [
+  '''src/lib/security/ai/injection-corpus\.ts''',
+  '''src/lib/agent-tests/builtin\.ts''',
+]
+
+[[allowlists]]
+description = "UI field-label identifiers and route strings, not credential values"
+paths = [
+  '''src/lib/platform/connectors/setup-guides\.ts''',
+  '''src/lib/portal/host\.ts''',
+  '''src/components/\(playground\)/manage-dashboard/board-creator/constants\.ts''',
+]

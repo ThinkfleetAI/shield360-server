@@ -1,0 +1,714 @@
+import { escapeClickHouseString, sqlNumber } from "@/lib/clickhouse-escape";
+import { Board, Widget } from "@/types/manage-dashboard";
+import { dataCollector } from "../common";
+import {
+	SHIELD360_BOARD_TABLE_NAME,
+	SHIELD360_BOARD_WIDGET_TABLE_NAME,
+} from "./table-details";
+import getMessage from "@/constants/messages";
+import Sanitizer from "@/utils/sanitizer";
+import { createWidget, deleteWidget, getWidgets } from "./widget";
+import { pluck } from "lodash/fp";
+import { jsonStringify } from "@/utils/json";
+import { normalizeImportedDashboard } from "./board-format";
+// SHIELD: dashboard variables — saved with the board.
+import { readStoredVariables, type DashboardVariable } from "./variables";
+
+export function getBoardById(id: string) {
+	const query = `
+		SELECT *
+		FROM ${SHIELD360_BOARD_TABLE_NAME} 
+		WHERE id = '${Sanitizer.sanitizeValue(id)}'
+	`;
+
+	return dataCollector({ query });
+}
+
+export function getBoards(isHome?: boolean) {
+	let query: string = '';
+	if (isHome) {
+		query = `
+			SELECT b.id, b.title, b.description, b.parent_id AS parentId, 
+						 b.is_main_dashboard AS isMainDashboard, 
+						 b.is_pinned AS isPinned,
+						 b.created_at AS createdAt, 
+						 b.updated_at AS updatedAt, b.tags
+			FROM ${SHIELD360_BOARD_TABLE_NAME} b
+			WHERE b.is_main_dashboard = true OR b.is_pinned = true
+			ORDER BY b.updated_at DESC;
+		`;
+	} else {
+		query = `
+			SELECT b.id, b.title, b.description, b.parent_id AS parentId, 
+						 b.is_main_dashboard AS isMainDashboard, 
+						 b.is_pinned AS isPinned,
+						 b.created_at AS createdAt, 
+						 b.updated_at AS updatedAt, COALESCE(bwc.total_widgets, 0) AS totalWidgets, b.tags
+			FROM ${SHIELD360_BOARD_TABLE_NAME} b
+			LEFT JOIN (
+				SELECT board_id, COUNT(*) AS total_widgets
+				FROM ${SHIELD360_BOARD_WIDGET_TABLE_NAME}
+				WHERE board_id IS NOT NULL
+				GROUP BY board_id
+			) AS bwc ON b.id = bwc.board_id
+			ORDER BY b.updated_at DESC;
+		`;
+	}
+
+	return dataCollector({ query });
+}
+
+export async function createBoard(board: Board, databaseConfigId?: string) {
+	const sanitizedBoard = Sanitizer.sanitizeObject(board);
+
+	// Generate the board id client-side so the post-insert readback
+	// can deterministically lookup THIS row by primary key. The
+	// previous implementation read back the most-recently-created
+	// row by `ORDER BY created_at DESC LIMIT 1` — that races whenever
+	// two boards are inserted within the same second-precision tick
+	// (notably, dashboard seeding inserts 4 boards back-to-back). On
+	// fresh stacks this caused widget attachment to land on the wrong
+	// board (or the readback returned an empty result, which then
+	// threw `Cannot read property 'id' of undefined` upstream).
+	const boardId =
+		(sanitizedBoard.id as string | undefined) ||
+		(typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+			? crypto.randomUUID()
+			: fallbackUUID());
+
+	const { err, data } = await dataCollector(
+		{
+			table: SHIELD360_BOARD_TABLE_NAME,
+			values: [
+				{
+					id: boardId,
+					title: sanitizedBoard.title,
+					description: sanitizedBoard.description,
+					parent_id: sanitizedBoard.parentId,
+					is_main_dashboard: sanitizedBoard.isMainDashboard,
+					is_pinned: sanitizedBoard.isPinned,
+					tags: jsonStringify(sanitizedBoard.tags),
+				},
+			],
+		},
+		"insert",
+		databaseConfigId
+	);
+
+	// Older ClickHouse builds returned a query_id on every insert; the
+	// version we ship in dev (24.4) sometimes returns an empty string.
+	// Treat the absence of `err` as the source of truth and only use
+	// query_id as a defensive check for legacy callers — this keeps the
+	// dashboard seed reliable regardless of CH minor version skew.
+	if (err) return { err: getMessage().BOARD_CREATE_FAILED };
+
+	// We already know the inserted row's id (we generated it client-
+	// side and supplied it in the INSERT). Skipping the post-insert
+	// readback both avoids the eventual-consistency race AND removes
+	// the need for a database-config lookup on this code path —
+	// important because the dashboard seed runs at server startup with
+	// no current user, and the prior readback was issuing a
+	// `getDBConfigByUser()` lookup that always failed with
+	// "Unauthorized user!", causing the seed to silently bail with
+	// "Board create failed!" even though the INSERT had succeeded.
+	return {
+		data: {
+			id: boardId,
+			title: sanitizedBoard.title,
+			description: sanitizedBoard.description,
+			parentId: sanitizedBoard.parentId,
+			isMainDashboard: sanitizedBoard.isMainDashboard,
+			isPinned: sanitizedBoard.isPinned,
+			tags: sanitizedBoard.tags,
+		},
+	};
+}
+
+function fallbackUUID(): string {
+	// RFC4122-ish v4 UUID, used only when crypto.randomUUID is
+	// unavailable (very old runtimes). Not security-sensitive — these
+	// ids are public identifiers in the board table.
+	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+		const r = Math.floor(Math.random() * 16);
+		const v = c === "x" ? r : (r & 0x3) | 0x8;
+		return v.toString(16);
+	});
+}
+
+export async function updateBoard(board: Board & { updateParent?: boolean }) {
+	const sanitizedBoard = Sanitizer.sanitizeObject(board);
+
+	const updateValues = [
+		sanitizedBoard.title && `title = '${sanitizedBoard.title}'`,
+		sanitizedBoard.description &&
+		`description = '${sanitizedBoard.description}'`,
+		board.updateParent && `parent_id = ${sanitizedBoard.parentId ? `'${sanitizedBoard.parentId}'` : 'NULL'}`,
+		// SHIELD: stringify the raw value, then escape (not the other way round).
+		board.tags && `tags = '${escapeClickHouseString(jsonStringify(board.tags))}'`,
+	];
+
+	const query = `
+		ALTER TABLE ${SHIELD360_BOARD_TABLE_NAME}
+		UPDATE 
+			${updateValues.filter((e) => e).join(" , ")}
+		WHERE id = '${sanitizedBoard.id}'
+	`;
+
+	const { err, data } = await dataCollector({ query }, "exec");
+
+	if (err || !(data as { query_id: string }).query_id)
+		return { err: getMessage().BOARD_UPDATE_FAILED };
+
+	const { data: boardData } = await getBoardById(sanitizedBoard.id);
+
+	return { data: boardData };
+}
+
+export async function deleteBoard(id: string, databaseConfigId?: string) {
+	const query_board_widgets = `
+		DELETE FROM ${SHIELD360_BOARD_WIDGET_TABLE_NAME} 
+		WHERE board_id = '${Sanitizer.sanitizeValue(id)}'
+	`;
+
+	const query = `
+		DELETE FROM ${SHIELD360_BOARD_TABLE_NAME} 
+		WHERE id = '${Sanitizer.sanitizeValue(id)}'
+	`;
+
+	const { err: err_board_widgets } = await dataCollector(
+		{ query: query_board_widgets },
+		"exec",
+		databaseConfigId
+	);
+
+	if (err_board_widgets) return { err: getMessage().BOARD_DELETE_FAILED };
+
+	const { err: err_board } = await dataCollector(
+		{ query },
+		"exec",
+		databaseConfigId
+	);
+
+	if (err_board) return { err: getMessage().BOARD_DELETE_FAILED };
+
+	return { data: getMessage().BOARD_DELETED_SUCCESSFULLY };
+}
+
+export async function getBoardLayout(id: string, databaseConfigId?: string) {
+	// First get the board details
+	const boardQuery = `
+		SELECT 
+			id AS boardId,
+			title AS boardTitle,
+			description AS boardDescription,
+			is_main_dashboard AS isMainDashboard,
+			is_pinned AS isPinned,
+			created_at AS boardCreatedAt,
+			updated_at AS boardUpdatedAt,
+			tags AS tags,
+			variables AS variables
+		FROM ${SHIELD360_BOARD_TABLE_NAME}
+		WHERE id = '${Sanitizer.sanitizeValue(id)}'
+	`;
+
+	const { data: boardData, err: boardErr } = await dataCollector({
+		query: boardQuery,
+	}, "query", databaseConfigId);
+	const boardResult = (boardData as any[])?.[0] as {
+		boardId: string;
+		boardTitle: string;
+		boardDescription: string;
+		isMainDashboard: boolean;
+		isPinned: boolean;
+		boardCreatedAt: string;
+		boardUpdatedAt: string;
+		tags: string;
+		variables?: string;
+	};
+
+	if (!boardResult || boardErr)
+		return { err: getMessage().BOARD_DATA_NOT_FOUND };
+
+	// Then get the widget mappings with positions
+	const widgetMappingsQuery = `
+		SELECT 
+			bw.id AS boardWidgetId,
+			bw.widget_id AS widgetId,
+			bw.position,
+			bw.created_at AS boardWidgetCreatedAt,
+			bw.updated_at AS boardWidgetUpdatedAt
+		FROM ${SHIELD360_BOARD_WIDGET_TABLE_NAME} bw
+		WHERE bw.board_id = '${Sanitizer.sanitizeValue(id)}'
+	`;
+
+	const { data: mappingsData, err: mappingsErr } = await dataCollector({
+		query: widgetMappingsQuery,
+	}, "query", databaseConfigId);
+	const mappingsResult = (mappingsData || []) as Array<{
+		boardWidgetId: string;
+		widgetId: string;
+		position: string;
+		boardWidgetCreatedAt: string;
+		boardWidgetUpdatedAt: string;
+		tags: string;
+	}>;
+
+	// Finally get the widget details
+	const widgetIds = pluck("widgetId", mappingsResult);
+
+	let widgetsResult: Array<Widget> = [];
+
+	if (widgetIds?.length) {
+		const { data: widgetsData, err: widgetsErr } = await getWidgets(
+			widgetIds,
+			databaseConfigId
+		);
+		if (widgetsErr) {
+			return { err: widgetsErr };
+		}
+		widgetsResult = (widgetsData || []) as typeof widgetsResult;
+	}
+
+	// Create a map of widget details for easy lookup
+	const widgetDetailsMap = new Map(widgetsResult.map((w) => [w.id, w]));
+
+	// Construct the board object
+	const board: Board = {
+		id: boardResult.boardId,
+		title: boardResult.boardTitle,
+		description: boardResult.boardDescription,
+		parentId: null,
+		isMainDashboard: boardResult.isMainDashboard,
+		isPinned: boardResult.isPinned,
+		createdAt: boardResult.boardCreatedAt,
+		updatedAt: boardResult.boardUpdatedAt,
+		widgets: [],
+		tags: boardResult.tags,
+		variables: readStoredVariables(boardResult.variables),
+	};
+
+	// Construct the layout config format
+	type LayoutItem = {
+		i: string;
+		x: number;
+		y: number;
+		w: number;
+		h: number;
+	};
+
+	type LayoutConfig = {
+		layouts: {
+			lg: LayoutItem[];
+		};
+		widgets: {
+			[key: string]: Widget;
+		};
+	};
+
+	const layoutConfig: LayoutConfig = {
+		layouts: { lg: [] },
+		widgets: {},
+	};
+
+	// Map widgets and create layout config. Skip dangling
+	// shield360_board_widget rows whose widget record is missing — those
+	// used to be synthesized as empty-type placeholders and crashed the
+	// dashboard renderer (React #130).
+	board.widgets = mappingsResult.flatMap((mapping) => {
+		const widgetDetails = widgetDetailsMap.get(mapping.widgetId);
+		if (!widgetDetails) {
+			return [];
+		}
+
+		const position = JSON.parse(mapping.position || "{}");
+
+		layoutConfig.layouts.lg.push({
+			i: mapping.widgetId,
+			x: position.x,
+			y: position.y,
+			w: position.w,
+			h: position.h,
+		});
+
+		const widgetData = {
+			id: mapping.widgetId,
+			title: widgetDetails.title || "",
+			description: widgetDetails.description || "",
+			type: widgetDetails.type,
+			properties: widgetDetails.properties || {},
+			config: widgetDetails.config || {},
+			createdAt: widgetDetails.createdAt || "",
+			updatedAt: widgetDetails.updatedAt || "",
+		} as const;
+
+		layoutConfig.widgets[mapping.widgetId] = widgetData;
+
+		return [
+			{
+				id: mapping.boardWidgetId,
+				boardId: board.id,
+				widgetId: mapping.widgetId,
+				position: position || {},
+				createdAt: mapping.boardWidgetCreatedAt,
+				updatedAt: mapping.boardWidgetUpdatedAt,
+				widget: widgetData,
+			},
+		];
+	});
+
+	return {
+		data: {
+			...board,
+			...layoutConfig,
+		},
+	};
+}
+
+export async function updateBoardLayout(boardId: string, layoutConfig: any, databaseConfigId?: string) {
+	// First, get all existing widget mappings for this board
+	const getExistingWidgetsQuery = `
+			SELECT widget_id, id
+			FROM ${SHIELD360_BOARD_WIDGET_TABLE_NAME}
+			WHERE board_id = '${Sanitizer.sanitizeValue(boardId)}'
+		`;
+
+	const { data: existingWidgetsData } = await dataCollector({
+		query: getExistingWidgetsQuery,
+	}, "query", databaseConfigId);
+	const existingWidgets =
+		(existingWidgetsData as { widget_id: string; id: string }[]) || [];
+
+	// Create a map of existing widget IDs for quick lookup
+	const existingWidgetMap = new Map();
+	existingWidgets.forEach((widget) => {
+		existingWidgetMap.set(widget.widget_id, widget.id);
+	});
+
+	// Create a set of widget IDs from the new layout config
+	const newWidgetIds = new Set();
+	layoutConfig.layouts.lg.forEach((layout: { i: string }) => {
+		const widget = layoutConfig.widgets[layout.i];
+		if (widget && widget.id) {
+			newWidgetIds.add(widget.id);
+		}
+	});
+
+	// Delete widgets that are no longer in the layout
+	for (const existingWidget of existingWidgets) {
+		if (!newWidgetIds.has(existingWidget.widget_id)) {
+			const deleteQuery = `
+					DELETE FROM ${SHIELD360_BOARD_WIDGET_TABLE_NAME}
+					WHERE id = '${Sanitizer.sanitizeValue(existingWidget.id)}'
+					AND board_id = '${Sanitizer.sanitizeValue(boardId)}'
+				`;
+			await dataCollector({ query: deleteQuery }, "exec", databaseConfigId);
+		}
+	}
+
+	// Update or insert widget mappings
+	for (const layout of layoutConfig.layouts.lg) {
+		const widget = layoutConfig.widgets[layout.i];
+		if (widget && widget.id) {
+			// SHIELD: coordinates are numbers; anything else becomes 0.
+			const position = {
+				x: sqlNumber(layout.x, 0),
+				y: sqlNumber(layout.y, 0),
+				w: sqlNumber(layout.w, 0),
+				h: sqlNumber(layout.h, 0),
+			};
+
+			if (existingWidgetMap.has(widget.id)) {
+				// Update existing widget mapping
+				const updateQuery = `
+						ALTER TABLE ${SHIELD360_BOARD_WIDGET_TABLE_NAME}
+						UPDATE 
+							position = '${JSON.stringify(position)}',
+							updated_at = NOW()
+						WHERE id = '${Sanitizer.sanitizeValue(existingWidgetMap.get(widget.id))}'
+					`;
+
+				await dataCollector({ query: updateQuery }, "exec", databaseConfigId);
+			} else {
+				// Insert new widget mapping
+				await dataCollector(
+					{
+						table: SHIELD360_BOARD_WIDGET_TABLE_NAME,
+						values: [
+							{
+								board_id: Sanitizer.sanitizeValue(boardId),
+								widget_id: Sanitizer.sanitizeValue(widget.id),
+								position: JSON.stringify(position),
+							},
+						],
+					},
+					"insert",
+					databaseConfigId
+				);
+			}
+		}
+	}
+
+	return { data: getMessage().BOARD_LAYOUT_UPDATED_SUCCESSFULLY, err: null };
+}
+
+/**
+ * SHIELD: dashboard variables — the board's variable definitions, from its
+ * own row (an unknown board, or a database from before the column, reads as
+ * none).
+ */
+export async function getBoardVariables(boardId: string, databaseConfigId?: string): Promise<DashboardVariable[]> {
+	const { data, err } = await dataCollector(
+		{ query: `SELECT variables FROM ${SHIELD360_BOARD_TABLE_NAME} WHERE id = {boardId:String} LIMIT 1`, query_params: { boardId } },
+		"query",
+		databaseConfigId
+	);
+	if (err) return [];
+	return readStoredVariables((data as { variables?: string }[] | undefined)?.[0]?.variables);
+}
+
+/** SHIELD: dashboard variables — replace the board's definitions (already checked by parseVariables). */
+export async function updateBoardVariables(boardId: string, variables: DashboardVariable[], databaseConfigId?: string) {
+	// exec takes no bound parameters: the id is a checked UUID and the JSON is escaped for its literal.
+	if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(boardId)) return { err: getMessage().DASHBOARD_VARIABLES_SAVE_FAILED };
+	const { err, data } = await dataCollector(
+		{
+			query: `ALTER TABLE ${SHIELD360_BOARD_TABLE_NAME} UPDATE variables = '${escapeClickHouseString(JSON.stringify(variables))}', updated_at = now() WHERE id = '${boardId}'`,
+		},
+		"exec",
+		databaseConfigId
+	);
+	if (err || !(data as { query_id?: string } | undefined)?.query_id) return { err: getMessage().DASHBOARD_VARIABLES_SAVE_FAILED };
+	return { data: variables };
+}
+
+export async function setMainDashboard(boardId: string) {
+	// Set all boards to is_main_dashboard = false
+	const unsetQuery = `
+		ALTER TABLE ${SHIELD360_BOARD_TABLE_NAME}
+		UPDATE is_main_dashboard = false
+		WHERE is_main_dashboard = true
+	`;
+	await dataCollector({ query: unsetQuery }, "exec");
+
+	// Set the selected board to is_main_dashboard = true
+	const setQuery = `
+		ALTER TABLE ${SHIELD360_BOARD_TABLE_NAME}
+		UPDATE is_main_dashboard = true
+		WHERE id = '${Sanitizer.sanitizeValue(boardId)}'
+	`;
+	const { err, data } = await dataCollector({ query: setQuery }, "exec");
+
+	if (err || !(data as { query_id: string }).query_id)
+		return { err: err?.toString() || getMessage().BOARD_UPDATE_FAILED };
+
+	return { data: getMessage().BOARD_UPDATED_SUCCESSFULLY };
+}
+
+export async function getMainDashboard(layout?: boolean, databaseConfigId?: string) {
+	const query = `
+		SELECT id, is_main_dashboard AS isMainDashboard FROM ${SHIELD360_BOARD_TABLE_NAME}
+		WHERE is_main_dashboard = true
+	`;
+
+	const { data: mainDashboardData, err: mainDashboardErr } =
+		await dataCollector({ query }, "query", databaseConfigId);
+
+	if (mainDashboardErr || !(mainDashboardData as any[])[0])
+		return { err: mainDashboardErr?.toString() || getMessage().MAIN_DASHBOARD_NOT_FOUND };
+
+	if (layout) {
+		return getBoardLayout((mainDashboardData as any[])[0].id, databaseConfigId);
+	}
+
+	return { data: (mainDashboardData as any[])[0], err: null };
+}
+
+export async function importBoardLayout(
+	data: unknown,
+	databaseConfigId?: string,
+	options?: {
+		// When true, widget ids from `data.widgets` are kept verbatim
+		// instead of being replaced with freshly generated UUIDs.
+		//
+		// Defaults to FALSE -- user-driven imports (the public
+		// `/api/manage-dashboard/board/layout/import` endpoint and the
+		// UI explorer that wraps it) must regenerate ids because the
+		// incoming JSON could carry widget ids that already exist in
+		// the table (re-importing the same exported dashboard, or two
+		// users importing a shared template).
+		//
+		// The seed path (`CreateCustomDashboardsSeed`) opts in by
+		// passing `true`. Its JSON ships stable, owned UUIDs that we
+		// also want to use as the in-table widget ids so that
+		// `syncWidgetSqlFromSeed` can update widgets by id on every
+		// boot when a built-in widget's SQL or properties change in
+		// the seed file. Without preservation those by-id updates
+		// silently match zero rows.
+		preserveWidgetIds?: boolean;
+	}
+) {
+	const normalized = normalizeImportedDashboard(data);
+	if ("err" in normalized) {
+		return { err: normalized.err };
+	}
+
+	const mainDashboard = await getMainDashboard(false, databaseConfigId);
+	const imported = normalized.data;
+
+	const boardData: Partial<Board> = {
+		title: imported.title,
+		description: imported.description,
+		isPinned: imported.isPinned,
+		isMainDashboard: mainDashboard.data?.isMainDashboard
+			? false
+			: imported.isMainDashboard,
+		tags: imported.tags as unknown as string,
+	};
+
+	// Create the board first
+	const boardResult = await createBoard(boardData as Board, databaseConfigId);
+
+	if ("err" in boardResult) {
+		return { err: boardResult.err };
+	}
+
+	const newBoardId = boardResult.data.id;
+	const preserveWidgetIds = options?.preserveWidgetIds === true;
+	const widgetIdMap = new Map<string, string>();
+
+	const updatedWidgets = Object.values(imported.widgets).map((widget) => {
+		const nextWidgetId = preserveWidgetIds
+			? widget.id
+			: crypto.randomUUID();
+		widgetIdMap.set(widget.id, nextWidgetId);
+
+		return {
+			...widget,
+			id: nextWidgetId,
+		};
+	});
+
+	const updatedLayouts = imported.layouts.lg
+		.map((layout) => {
+			const nextId = widgetIdMap.get(layout.i);
+			if (!nextId) return null;
+			return {
+				...layout,
+				i: nextId,
+			};
+		})
+		.filter((layout): layout is NonNullable<typeof layout> => !!layout);
+
+	const rollbackImport = async (widgetIds: string[]) => {
+		await deleteBoard(newBoardId, databaseConfigId);
+		await Promise.all(
+			widgetIds.map((widgetId) => deleteWidget(widgetId, databaseConfigId))
+		);
+	};
+
+	// createWidget returns `{ err }` instead of throwing, so a bare
+	// Promise.all cannot detect partial insert failures. Writing
+	// board_widget rows for widgets that never landed creates dangling
+	// refs that crash /home (React #130).
+	//
+	// Creates run sequentially: each createWidget is insert + readback,
+	// and the ClickHouse pool is max 20 / maxWaitingClients 5. Coding
+	// Agents seeds 21 widgets; parallel creates are a plausible cause
+	// of the original partial seed.
+	const createdWidgetIds: string[] = [];
+	for (const widget of updatedWidgets) {
+		const result = await createWidget(widget, databaseConfigId);
+		if (result.err) {
+			await rollbackImport(createdWidgetIds);
+			return {
+				err: result.err || getMessage().BOARD_IMPORT_FAILED,
+			};
+		}
+		createdWidgetIds.push(widget.id);
+	}
+
+	const layoutConfigData = {
+		layouts: {
+			lg: updatedLayouts,
+		},
+		widgets: updatedWidgets.reduce(
+			(acc: Record<string, (typeof updatedWidgets)[number]>, widget) => {
+				acc[widget.id] = widget;
+				return acc;
+			},
+			{}
+		),
+	};
+
+	const { data: layoutData, err: layoutErr } = await updateBoardLayout(
+		newBoardId,
+		layoutConfigData,
+		databaseConfigId
+	);
+
+	if (layoutData) {
+		// SHIELD: dashboard variables — an imported board keeps its variables.
+		if (imported.variables.length) await updateBoardVariables(newBoardId, imported.variables, databaseConfigId);
+		return { data: boardResult.data };
+	}
+
+	await rollbackImport(createdWidgetIds);
+	return { err: layoutErr || getMessage().BOARD_IMPORT_FAILED };
+}
+
+export async function updatePinnedBoard(boardId: string) {
+	// Set the selected board to is_pinned = true
+	const setQuery = `
+		ALTER TABLE ${SHIELD360_BOARD_TABLE_NAME}
+		UPDATE is_pinned = NOT is_pinned
+		WHERE id = '${Sanitizer.sanitizeValue(boardId)}'
+	`;
+	const { err, data } = await dataCollector({ query: setQuery }, "exec");
+
+	if (err || !(data as { query_id: string }).query_id)
+		return { err: err?.toString() || getMessage().BOARD_UPDATE_FAILED };
+
+	return { data: getMessage().BOARD_UPDATED_SUCCESSFULLY };
+}
+
+export async function isBoardTableEmpty(databaseConfigId?: string) {
+	const query = `
+		SELECT CAST(COUNT(*) AS INTEGER) as count FROM ${SHIELD360_BOARD_TABLE_NAME}
+	`;
+
+	const { data: boardCount, err: boardCountErr } =
+		await dataCollector({ query }, "query", databaseConfigId);
+
+	if (boardCountErr) {
+		return { err: boardCountErr, data: false };
+	}
+
+	return { data: (boardCount as any[])[0].count === 0, err: null };
+}
+
+/**
+ * Returns true when at least one board with the given title already
+ * exists. Used by the seed runner to "fill in" newly added seeded
+ * boards on stacks that already have other boards (the table-empty
+ * check would otherwise short-circuit and skip them forever).
+ */
+export async function boardExistsByTitle(
+	title: string,
+	databaseConfigId?: string
+) {
+	const safe = title.replace(/'/g, "''");
+	const query = `
+		SELECT CAST(COUNT(*) AS INTEGER) as count
+		FROM ${SHIELD360_BOARD_TABLE_NAME}
+		WHERE title = '${safe}'
+	`;
+	const { data, err } = await dataCollector(
+		{ query },
+		"query",
+		databaseConfigId
+	);
+	if (err) {
+		return { err, data: false };
+	}
+	return { data: ((data as any[])?.[0]?.count ?? 0) > 0, err: null };
+}

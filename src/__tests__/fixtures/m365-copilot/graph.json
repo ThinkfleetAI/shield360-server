@@ -1,0 +1,98 @@
+{
+	"_comment": "Microsoft Graph responses shaped as Microsoft's documentation shows them (subscribedSku, user list, getMicrosoft365CopilotUsageUserDetail beta JSON, aiInteraction). Tenant contoso.example; no real people.",
+	"subscribedSkus": {
+		"@odata.context": "https://graph.microsoft.com/v1.0/$metadata#subscribedSkus(skuId,skuPartNumber,consumedUnits,prepaidUnits)",
+		"value": [
+			{ "skuId": "06ebc4ee-1bb5-47dd-8120-11324bc54e06", "skuPartNumber": "SPE_E5", "consumedUnits": 12, "prepaidUnits": { "enabled": 25, "suspended": 0, "warning": 0, "lockedOut": 0 } },
+			{ "skuId": "639dec6b-bb19-468b-871c-c5c441c4b0cb", "skuPartNumber": "Microsoft_365_Copilot", "consumedUnits": 3, "prepaidUnits": { "enabled": 5, "suspended": 0, "warning": 0, "lockedOut": 0 } }
+		]
+	},
+	"usersPage1": {
+		"value": [
+			{ "id": "11111111-1111-4111-8111-111111111111", "userPrincipalName": "Ada.Lovelace@contoso.example", "displayName": "Ada Lovelace", "mail": "ada.lovelace@contoso.example", "accountEnabled": true, "userType": "Member" },
+			{ "id": "22222222-2222-4222-8222-222222222222", "userPrincipalName": "grace.hopper@contoso.example", "displayName": "Grace Hopper", "mail": "grace.hopper@contoso.example", "accountEnabled": true, "userType": "Member" }
+		],
+		"@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$skiptoken=page2"
+	},
+	"usersPage2": {
+		"value": [
+			{ "id": "33333333-3333-4333-8333-333333333333", "userPrincipalName": "sam_partner.example#EXT#@contoso.example", "displayName": "Sam Partner", "mail": "sam@partner.example", "accountEnabled": true, "userType": "Guest" }
+		]
+	},
+	"usageReport": {
+		"value": [
+			{
+				"reportRefreshDate": "2026-10-12",
+				"userPrincipalName": "ada.lovelace@contoso.example",
+				"displayName": "Ada Lovelace",
+				"lastActivityDate": "2026-10-11",
+				"copilotChatLastActivityDate": "2026-10-11",
+				"microsoftTeamsCopilotLastActivityDate": "2026-10-09",
+				"wordCopilotLastActivityDate": "2026-10-10",
+				"excelCopilotLastActivityDate": "",
+				"powerPointCopilotLastActivityDate": "",
+				"outlookCopilotLastActivityDate": "2026-10-02",
+				"oneNoteCopilotLastActivityDate": "",
+				"loopCopilotLastActivityDate": "",
+				"copilotActivityUserDetailsByPeriod": [{ "reportPeriod": 90 }]
+			},
+			{
+				"reportRefreshDate": "2026-10-12",
+				"userPrincipalName": "grace.hopper@contoso.example",
+				"displayName": "Grace Hopper",
+				"lastActivityDate": "2026-07-01",
+				"copilotChatLastActivityDate": "",
+				"microsoftTeamsCopilotLastActivityDate": "",
+				"wordCopilotLastActivityDate": "",
+				"excelCopilotLastActivityDate": "2026-07-01",
+				"powerPointCopilotLastActivityDate": "",
+				"outlookCopilotLastActivityDate": "",
+				"oneNoteCopilotLastActivityDate": "",
+				"loopCopilotLastActivityDate": "",
+				"copilotActivityUserDetailsByPeriod": [{ "reportPeriod": 90 }]
+			}
+		]
+	},
+	"usageReportConcealed": {
+		"value": [
+			{
+				"reportRefreshDate": "2026-10-12",
+				"userPrincipalName": "3A1F8E6C3B5D4E2F9A0B1C2D3E4F5A6B",
+				"displayName": "9C8B7A6F5E4D3C2B1A0F9E8D7C6B5A49",
+				"lastActivityDate": "2026-10-11",
+				"wordCopilotLastActivityDate": "2026-10-11"
+			}
+		]
+	},
+	"interactionsAda": {
+		"value": [
+			{
+				"id": "1731701801008",
+				"sessionId": "19:abc@thread.v2",
+				"requestId": "r1",
+				"appClass": "IPM.SkypeTeams.Message.Copilot.Word",
+				"interactionType": "userPrompt",
+				"conversationType": "appchat",
+				"createdDateTime": "2026-10-13T09:00:00Z",
+				"locale": "en-us",
+				"body": { "contentType": "text", "content": "Summarise the Q3 board pack" },
+				"from": { "user": { "id": "11111111-1111-4111-8111-111111111111", "displayName": "Ada Lovelace" } },
+				"contexts": [],
+				"attachments": [],
+				"links": [],
+				"mentions": []
+			},
+			{
+				"id": "1731701801010",
+				"sessionId": "19:abc@thread.v2",
+				"requestId": "r1",
+				"appClass": "IPM.SkypeTeams.Message.Copilot.Word",
+				"interactionType": "aiResponse",
+				"conversationType": "appchat",
+				"createdDateTime": "2026-10-13T09:00:05Z",
+				"body": { "contentType": "html", "content": "<p>The board pack covers <b>revenue</b>.</p>" },
+				"from": { "application": { "id": "copilot", "displayName": "Copilot in Word" } }
+			}
+		]
+	}
+}

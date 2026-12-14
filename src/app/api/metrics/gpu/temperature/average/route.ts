@@ -1,0 +1,36 @@
+import { withRouteAccess } from "@/lib/access/route-access";
+import { getRequestEnvironment } from "@/constants/shield360-context";
+import { GPUMetricParams, TimeLimit } from "@/lib/platform/common";
+import {
+	validateMetricsRequest,
+	validateMetricsRequestType,
+} from "@/helpers/server/platform";
+import { getAverageTemperature } from "@/lib/platform/gpu/temperature";
+
+async function POSTHandler(request: Request) {
+	const formData = await request.json();
+	const timeLimit = formData.timeLimit as TimeLimit;
+
+	const params: GPUMetricParams = {
+		timeLimit,
+		environment:
+			typeof formData.environment === "string"
+				? formData.environment
+				: getRequestEnvironment(request),
+	};
+
+	const validationParam = validateMetricsRequest(
+		params,
+		validateMetricsRequestType.AVERAGE_TEMPERATURE
+	);
+
+	if (!validationParam.success)
+		return Response.json(validationParam.err, {
+			status: 400,
+		});
+
+	const res: any = await getAverageTemperature(params);
+	return Response.json(res);
+}
+
+export const POST = withRouteAccess("metrics.read", POSTHandler, { requireDbConfig: true });

@@ -1,0 +1,13 @@
+{
+  "name": "shield360-agent-test-runner",
+  "private": true,
+  "description": "Runs Shield360 agent tests with promptfoo in a separate process.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "dependencies": {
+    "promptfoo": "0.123.1"
+  }
+}

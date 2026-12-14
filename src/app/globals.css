@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+/* SHIELD: enter/exit animations (animate-in, fade-in-0, zoom-in-95, …); replaces tailwindcss-animate. */
+@import 'tw-animate-css';
+/* SHIELD: Untitled UI design tokens and variants; see UI-COMPONENTS.md. */
+@import '../styles/untitled/theme.css';
+@import '../styles/untitled/base.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --color-primary: #f36c06;
+  --color-secondary: #fff4d8;
+  --color-white: #f9f9f9;
+  --color-error: #ed474a;
+  --color-success: #8da750;
+  --color-warning: #f4d35e;
+
+  --color-darkMode-primary: #0c120c;
+  --color-darkMode-secondary: #212738;
+  --color-darkMode-white: #f9f9f9;
+  --color-darkMode-error: #ed474a;
+  --color-darkMode-success: #8da750;
+  --color-darkMode-warning: #f4d35e;
+
+  --shadow-inset-card: oklch(92.3% 0.003 48.717) 0px 3px 12px inset;
+  --shadow-inset-card-dark: oklch(26.8% 0.007 34.298) 0px 3px 12px inset;
+
+  /* SHIELD: Tailwind v3's ring color when none is given (v4 uses currentcolor). */
+  --default-ring-color: rgb(59 130 246 / 0.5);
+
+  --animate-collapsible-down: collapsible-down 0.2s ease-out;
+  --animate-collapsible-up: collapsible-up 0.2s ease-out;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+    }
+  }
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* SHIELD: Tailwind v3 preflight kept: gray-400 placeholders, pointer cursor on buttons. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+ * Colours handed to Base316's embedded components.
+ *
+ * They are given as variables rather than fixed values because Shield360 has
+ * a dark mode and Base316 does not know about it: a palette passed once is
+ * whichever theme happened to be current when the page was written, and on
+ * the other one the text disappears into the background. Tailwind's `dark`
+ * class is what flips these, so they follow the rest of the application.
+ *
+ * Stone, matching the shades the app's own surfaces use.
+ */
+:root {
+  --shield-b316-text: 28 25 23;        /* stone-900 */
+  --shield-b316-muted: 120 113 108;    /* stone-500 */
+  --shield-b316-border: 231 229 228;   /* stone-200 */
+}
+
+.dark {
+  --shield-b316-text: 245 245 244;     /* stone-100 */
+  --shield-b316-muted: 168 162 158;    /* stone-400 */
+  --shield-b316-border: 68 64 60;      /* stone-700 */
+}
+
+/* SHIELD: native date pickers draw their calendar icon dark on dark otherwise. */
+.dark input[type="date"],
+.dark input[type="datetime-local"],
+.dark input[type="time"] {
+  color-scheme: dark;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  margin-left: 10px;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+
+.shield360-scrollbar {
+  --sb-track-color: transparent;
+  --sb-thumb-color: #6b7280;
+  --sb-size: 4px;
+
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--sb-thumb-color) transparent;
+}
+
+.shield360-scrollbar::-webkit-scrollbar {
+  width: var(--sb-size);
+  height: var(--sb-size);
+}
+
+.shield360-scrollbar::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 4px;
+}
+
+.shield360-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 4px;
+}
+/* SHIELD: APM — traffic flows along the service map's busy edges. */
+@keyframes apm-flow {
+	to {
+		stroke-dashoffset: -32;
+	}
+}
+.apm-flow {
+	animation: apm-flow 1.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.apm-flow {
+		animation: none;
+	}
+}

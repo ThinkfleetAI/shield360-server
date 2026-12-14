@@ -1,0 +1,2912 @@
+{
+	"anyAttackBlock": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "any-block",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_never_blocks"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_never_blocks"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_never_blocks"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization block"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"anyAttackMonitor": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "any-monitor",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe monitor"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe monitor"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe monitor"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"anyAttackFromRange": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "any-range",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_source"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							},
+							{
+								"code": "rasp_custom_mode_needed"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-range"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-range"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							},
+							{
+								"code": "rasp_check_off",
+								"detail": "sql_injection"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-range"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"anyAttackExceptionOnPath": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [
+				{
+					"route": "*",
+					"rules": [
+						930100,
+						930110,
+						930120,
+						930121,
+						930130,
+						930140,
+						931100,
+						931110,
+						931120,
+						931130,
+						931131,
+						932120,
+						932125,
+						932130,
+						932131,
+						932140,
+						932160,
+						932161,
+						932170,
+						932171,
+						932175,
+						932180,
+						932190,
+						932200,
+						932205,
+						932206,
+						932207,
+						932210,
+						932220,
+						932230,
+						932231,
+						932232,
+						932235,
+						932236,
+						932237,
+						932238,
+						932239,
+						932240,
+						932250,
+						932260,
+						932270,
+						932271,
+						932280,
+						932281,
+						932300,
+						932301,
+						932310,
+						932311,
+						932320,
+						932321
+					],
+					"pathPrefix": "/health",
+					"note": "rules engine: any-allow-health"
+				},
+				{
+					"route": "*",
+					"rules": [
+						932330,
+						932331,
+						932340,
+						932350,
+						932370,
+						932371,
+						932380,
+						932390,
+						933100,
+						933110,
+						933111,
+						933120,
+						933130,
+						933131,
+						933135,
+						933140,
+						933150,
+						933151,
+						933152,
+						933153,
+						933160,
+						933161,
+						933170,
+						933180,
+						933190,
+						933200,
+						933210,
+						933211,
+						933220,
+						934100,
+						934101,
+						934110,
+						934120,
+						934130,
+						934140,
+						934150,
+						934160,
+						934170,
+						934180,
+						934190,
+						941100,
+						941101,
+						941110,
+						941120,
+						941130,
+						941140,
+						941150,
+						941160,
+						941170,
+						941180
+					],
+					"pathPrefix": "/health",
+					"note": "rules engine: any-allow-health"
+				},
+				{
+					"route": "*",
+					"rules": [
+						941181,
+						941190,
+						941200,
+						941210,
+						941220,
+						941230,
+						941240,
+						941250,
+						941260,
+						941270,
+						941280,
+						941290,
+						941300,
+						941310,
+						941320,
+						941330,
+						941340,
+						941350,
+						941360,
+						941370,
+						941380,
+						941390,
+						941400,
+						942100,
+						942101,
+						942120,
+						942130,
+						942131,
+						942140,
+						942150,
+						942151,
+						942152,
+						942160,
+						942170,
+						942180,
+						942190,
+						942200,
+						942210,
+						942220,
+						942230,
+						942240,
+						942250,
+						942251,
+						942260,
+						942270,
+						942280,
+						942290,
+						942300,
+						942310,
+						942320
+					],
+					"pathPrefix": "/health",
+					"note": "rules engine: any-allow-health"
+				},
+				{
+					"route": "*",
+					"rules": [
+						942321,
+						942330,
+						942340,
+						942350,
+						942360,
+						942361,
+						942362,
+						942370,
+						942380,
+						942390,
+						942400,
+						942410,
+						942420,
+						942421,
+						942430,
+						942431,
+						942432,
+						942440,
+						942450,
+						942460,
+						942470,
+						942480,
+						942490,
+						942500,
+						942510,
+						942511,
+						942520,
+						942521,
+						942522,
+						942530,
+						942540,
+						942550,
+						942560,
+						944100,
+						944110,
+						944120,
+						944130,
+						944140,
+						944150,
+						944151,
+						944152,
+						944200,
+						944210,
+						944240,
+						944250,
+						944260,
+						944300,
+						955100,
+						955110,
+						955120
+					],
+					"pathPrefix": "/health",
+					"note": "rules engine: any-allow-health"
+				},
+				{
+					"route": "*",
+					"rules": [
+						955130,
+						955140,
+						955150,
+						955160,
+						955170,
+						955180,
+						955190,
+						955200,
+						955210,
+						955220,
+						955230,
+						955240,
+						955250,
+						955260,
+						955270,
+						955280,
+						955290,
+						955300,
+						955310,
+						955320,
+						955330,
+						955340,
+						955350,
+						955400
+					],
+					"pathPrefix": "/health",
+					"note": "rules engine: any-allow-health"
+				}
+			],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "any-allow-health",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [],
+					"outputs": [
+						{
+							"code": "edge_exclusion",
+							"value": "* /health: 224 rules"
+						}
+					]
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-after (exception)"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "sql_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "nosql_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "command_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "code_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "path_traversal"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "ssrf"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "deserialization"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "xxe"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-sql_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-nosql_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-command_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-code_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-path_traversal"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-ssrf"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-deserialization"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-xxe"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "nosql_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "command_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "code_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "path_traversal"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "ssrf"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "deserialization"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "xxe"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-nosql_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-command_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-code_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-path_traversal"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-ssrf"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-deserialization"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-xxe"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "any-block-after",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_custom_mode_needed"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-after"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-after"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_check_off",
+								"detail": "sql_injection"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-after"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"anyAttackAllowEverywhere": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [
+				{
+					"route": "*",
+					"rules": [
+						930100,
+						930110,
+						930120,
+						930121,
+						930130,
+						930140,
+						931100,
+						931110,
+						931120,
+						931130,
+						931131,
+						932120,
+						932125,
+						932130,
+						932131,
+						932140,
+						932160,
+						932161,
+						932170,
+						932171,
+						932175,
+						932180,
+						932190,
+						932200,
+						932205,
+						932206,
+						932207,
+						932210,
+						932220,
+						932230,
+						932231,
+						932232,
+						932235,
+						932236,
+						932237,
+						932238,
+						932239,
+						932240,
+						932250,
+						932260,
+						932270,
+						932271,
+						932280,
+						932281,
+						932300,
+						932301,
+						932310,
+						932311,
+						932320,
+						932321
+					],
+					"note": "rules engine: any-allow"
+				},
+				{
+					"route": "*",
+					"rules": [
+						932330,
+						932331,
+						932340,
+						932350,
+						932370,
+						932371,
+						932380,
+						932390,
+						933100,
+						933110,
+						933111,
+						933120,
+						933130,
+						933131,
+						933135,
+						933140,
+						933150,
+						933151,
+						933152,
+						933153,
+						933160,
+						933161,
+						933170,
+						933180,
+						933190,
+						933200,
+						933210,
+						933211,
+						933220,
+						934100,
+						934101,
+						934110,
+						934120,
+						934130,
+						934140,
+						934150,
+						934160,
+						934170,
+						934180,
+						934190,
+						941100,
+						941101,
+						941110,
+						941120,
+						941130,
+						941140,
+						941150,
+						941160,
+						941170,
+						941180
+					],
+					"note": "rules engine: any-allow"
+				},
+				{
+					"route": "*",
+					"rules": [
+						941181,
+						941190,
+						941200,
+						941210,
+						941220,
+						941230,
+						941240,
+						941250,
+						941260,
+						941270,
+						941280,
+						941290,
+						941300,
+						941310,
+						941320,
+						941330,
+						941340,
+						941350,
+						941360,
+						941370,
+						941380,
+						941390,
+						941400,
+						942100,
+						942101,
+						942120,
+						942130,
+						942131,
+						942140,
+						942150,
+						942151,
+						942152,
+						942160,
+						942170,
+						942180,
+						942190,
+						942200,
+						942210,
+						942220,
+						942230,
+						942240,
+						942250,
+						942251,
+						942260,
+						942270,
+						942280,
+						942290,
+						942300,
+						942310,
+						942320
+					],
+					"note": "rules engine: any-allow"
+				},
+				{
+					"route": "*",
+					"rules": [
+						942321,
+						942330,
+						942340,
+						942350,
+						942360,
+						942361,
+						942362,
+						942370,
+						942380,
+						942390,
+						942400,
+						942410,
+						942420,
+						942421,
+						942430,
+						942431,
+						942432,
+						942440,
+						942450,
+						942460,
+						942470,
+						942480,
+						942490,
+						942500,
+						942510,
+						942511,
+						942520,
+						942521,
+						942522,
+						942530,
+						942540,
+						942550,
+						942560,
+						944100,
+						944110,
+						944120,
+						944130,
+						944140,
+						944150,
+						944151,
+						944152,
+						944200,
+						944210,
+						944240,
+						944250,
+						944260,
+						944300,
+						955100,
+						955110,
+						955120
+					],
+					"note": "rules engine: any-allow"
+				},
+				{
+					"route": "*",
+					"rules": [
+						955130,
+						955140,
+						955150,
+						955160,
+						955170,
+						955180,
+						955190,
+						955200,
+						955210,
+						955220,
+						955230,
+						955240,
+						955250,
+						955260,
+						955270,
+						955280,
+						955290,
+						955300,
+						955310,
+						955320,
+						955330,
+						955340,
+						955350,
+						955400
+					],
+					"note": "rules engine: any-allow"
+				}
+			],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "any-allow",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [],
+					"outputs": [
+						{
+							"code": "edge_exclusion",
+							"value": "*: 224 rules"
+						}
+					]
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe monitor"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe monitor"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization monitor"
+							},
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe monitor"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"requestExceptionThenAnyAttack": {
+		"edge": {
+			"allow": [
+				"10.0.0.0/8"
+			],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "req-allow",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_trusted_client"
+						}
+					],
+					"outputs": [
+						{
+							"code": "edge_allow",
+							"value": "10.0.0.0/8"
+						}
+					]
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-2 (exception)"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "sql_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "nosql_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "command_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "code_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "path_traversal"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "ssrf"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "deserialization"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "xxe"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-sql_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-nosql_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-command_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-code_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-path_traversal"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-ssrf"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-deserialization"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-xxe"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "nosql_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "command_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "code_injection"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "path_traversal"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "ssrf"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "deserialization"
+							},
+							{
+								"code": "rasp_builtin_lowered",
+								"detail": "xxe"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-nosql_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-command_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-code_injection"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-path_traversal"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-ssrf"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-deserialization"
+							},
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-default-xxe"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "any-block-2",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_custom_mode_needed"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-2"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-2"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_check_off",
+								"detail": "sql_injection"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-any-block-2"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"everyCategoryBlock": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {
+				"api": {
+					"aiApp": {
+						"mode": "block",
+						"injection": true
+					}
+				},
+				"web": {
+					"aiApp": {
+						"mode": "block",
+						"injection": true
+					}
+				}
+			},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "cat-sql-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-nosql-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_category"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "nosql_injection block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-xss",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_never_blocks"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_never_blocks"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_never_blocks"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "xss monitor"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-command-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "command_injection block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-code-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "code_injection block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-template-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "not_enforced",
+						"notes": [
+							{
+								"code": "rasp_broader_check"
+							},
+							{
+								"code": "shadowed"
+							}
+						],
+						"outputs": []
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "not_enforced",
+						"notes": [
+							{
+								"code": "rasp_broader_check"
+							},
+							{
+								"code": "shadowed"
+							}
+						],
+						"outputs": []
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "not_enforced",
+						"notes": [
+							{
+								"code": "rasp_broader_check"
+							},
+							{
+								"code": "shadowed"
+							},
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": []
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-path-traversal",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "path_traversal block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-ssrf",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "ssrf block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-deserialization",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_category"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "deserialization block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-xxe",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_category"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "xxe block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "cat-prompt-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [],
+					"outputs": [
+						{
+							"code": "edge_ai_app",
+							"value": "api block"
+						},
+						{
+							"code": "edge_ai_app",
+							"value": "web block"
+						}
+					]
+				},
+				"rasp": [],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "sdk_guard_in_code"
+						}
+					],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"everyCategoryOnPath": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {
+				"api": {
+					"aiApp": {
+						"mode": "monitor",
+						"injection": true
+					}
+				}
+			},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "path-sql-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-sql-injection"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-nosql-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_category"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-nosql-injection"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-xss",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-xss"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-command-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-command-injection"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-code-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-code-injection"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-template-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_broader_check"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-template-injection"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-path-traversal",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-path-traversal"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-ssrf",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-ssrf"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-deserialization",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_category"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-deserialization"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-xxe",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_category"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-path-xxe"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "path-prompt-injection",
+				"edge": {
+					"layer": "edge",
+					"status": "report_only",
+					"notes": [
+						{
+							"code": "edge_whole_route"
+						}
+					],
+					"outputs": [
+						{
+							"code": "edge_ai_app",
+							"value": "api monitor"
+						}
+					]
+				},
+				"rasp": [],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "sdk_guard_in_code"
+						}
+					],
+					"outputs": []
+				}
+			}
+		]
+	},
+	"sqliScannerException": {
+		"edge": {
+			"allow": [],
+			"deny": [],
+			"rawDeny": [],
+			"challenge": [],
+			"geo": [],
+			"exclusions": [],
+			"challengePaths": {},
+			"routes": {},
+			"packsOn": [],
+			"packsOff": [],
+			"crawler": {
+				"verify": null,
+				"fakeAction": null
+			},
+			"auth": []
+		},
+		"rules": [
+			{
+				"id": "scanner",
+				"edge": {
+					"layer": "edge",
+					"status": "not_enforced",
+					"notes": [
+						{
+							"code": "edge_no_source"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_ip_as_reported"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-sqli-block (exception)"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			},
+			{
+				"id": "sqli-block",
+				"edge": {
+					"layer": "edge",
+					"status": "enforced",
+					"notes": [
+						{
+							"code": "edge_waf_mode"
+						}
+					],
+					"outputs": []
+				},
+				"rasp": [
+					{
+						"app": "orders",
+						"layer": "rasp",
+						"status": "report_only",
+						"notes": [
+							{
+								"code": "rasp_custom_mode_needed"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_custom_rule",
+								"value": "s360-sqli-block"
+							}
+						]
+					},
+					{
+						"app": "web",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							}
+						]
+					},
+					{
+						"app": "legacy",
+						"layer": "rasp",
+						"status": "enforced",
+						"notes": [
+							{
+								"code": "rasp_not_reporting"
+							}
+						],
+						"outputs": [
+							{
+								"code": "rasp_attack_mode",
+								"value": "sql_injection block"
+							}
+						]
+					}
+				],
+				"sdkGuard": {
+					"layer": "sdk_guard",
+					"status": "not_applicable",
+					"notes": [],
+					"outputs": []
+				}
+			}
+		]
+	}
+}

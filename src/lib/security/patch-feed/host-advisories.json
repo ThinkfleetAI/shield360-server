@@ -1,0 +1,66 @@
+{
+	"_comment": "SHIELD: virtual patching — advisories for software installed on a host (web servers, proxies), not SDK packages. Not matched against anything yet: the feed's advisory schema has SDK ecosystems only, so host matching (and a feed field for these) is a later PR. Ranges are half-open [from, to). Each CVE says whether an Edge rule pack can see it at the HTTP layer; a CVE that is not request-shaped gets no pack, and the notes say why and what does protect.",
+	"advisories": [
+		{
+			"id": "NGINX2Root",
+			"title": "NGINX2Root: five nginx memory-safety flaws (HTTP/2, HTTP/3, resolver, mail proxy)",
+			"software": "nginx",
+			"severity": "critical",
+			"published": "2026-11-18",
+			"ranges": [
+				["0.5.33", "1.30.7"],
+				["1.31.0", "1.31.9"]
+			],
+			"fixed": ["1.30.7", "1.31.9"],
+			"edgePack": null,
+			"notes": "Fixed in nginx 1.30.7 (stable) and 1.31.9 (mainline); a reload keeps old code running, so restart or redeploy after upgrading. Distributions may backport fixes, so a version alone is a lead, not proof. None of the five is visible in a single HTTP request at the layer Edge's WAF inspects, so there is no Edge rule pack: a rule would be guesswork. What Edge does give an nginx behind it: Edge terminates the client's HTTP/2 and opens its own connections upstream, so client frame sequences never reach that nginx, and Edge does not accept or forward QUIC. That holds only while nginx's own listeners are not reachable directly.",
+			"cves": [
+				{
+					"id": "CVE-2026-123007",
+					"component": "HTTP/2 flow control (ngx_http_v2)",
+					"affected": "1.9.5 to 1.31.8 with HTTP/2 on a reachable listener",
+					"requestShaped": false,
+					"why": "Integer underflow in the connection send window driven by WINDOW_UPDATE and RST_STREAM frames (or a SETTINGS_INITIAL_WINDOW_SIZE change) over a long-lived connection; frames are not requests and never reach the WAF.",
+					"mitigation": "Upgrade, or `http2 off;` on exposed listeners (breaks native gRPC there). Behind Edge, client frames end at Edge."
+				},
+				{
+					"id": "CVE-2026-123633",
+					"component": "HTTP/2 connection reuse with upstream proxying",
+					"affected": "1.19.7 to 1.31.8, HTTP/2 proxying with worker_connections under pressure",
+					"requestShaped": false,
+					"why": "Use-after-free from a HEADERS frame sent in pieces while the worker runs out of connections; the request itself is ordinary.",
+					"mitigation": "Upgrade, or `http2 off;`. Behind Edge, client frames end at Edge."
+				},
+				{
+					"id": "CVE-2026-123634",
+					"component": "Resolver (proxy_pass with a variable plus mirror or SSI subrequests)",
+					"affected": "0.6.18 to 1.31.8 with `resolver`, a variable in proxy_pass and a subrequest",
+					"requestShaped": false,
+					"why": "Use-after-free when the main request and a subrequest wait on the same DNS answer; triggered by timing and configuration, with no distinctive request content.",
+					"mitigation": "Upgrade, or replace request-time DNS with a fixed upstream block."
+				},
+				{
+					"id": "CVE-2026-121810",
+					"component": "HTTP/3 (QUIC) stream creation",
+					"affected": "1.25.0 to 1.31.8 with a `listen ... quic` listener proxying upstream",
+					"requestShaped": false,
+					"why": "Use-after-free in QUIC stream handling over UDP; Edge does not carry QUIC.",
+					"mitigation": "Upgrade, or remove the quic listener, `http3 off;` and `add_header Alt-Svc 'clear' always;`."
+				},
+				{
+					"id": "CVE-2026-113425",
+					"component": "Mail proxy auth_http (POP3, IMAP, SMTP)",
+					"affected": "0.5.33 to 1.31.8 with `proxy on` and auth_http",
+					"requestShaped": false,
+					"why": "Use-after-free from a login command and a TCP reset in the same event-loop pass; mail protocols, not HTTP.",
+					"mitigation": "Upgrade, or keep the mail proxy off untrusted networks."
+				}
+			],
+			"references": [
+				"https://nginx.org/en/security_advisories.html",
+				"https://blog.qualys.com/misc/2026/11/18/nginx2root-five-nginx-flaws-led-by-cve-2026-123007-how-to-find-mitigate-and-patch-now",
+				"https://corgea.com/research/cve-2026-123007-123633-123634-121810-113425-nginx2root-http2-rce-november-2026"
+			]
+		}
+	]
+}

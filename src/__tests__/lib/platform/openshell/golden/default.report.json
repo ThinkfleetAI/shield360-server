@@ -1,0 +1,41 @@
+{
+  "translatorVersion": "2026-10-23.1",
+  "summary": {
+    "translated": 0,
+    "partial": 1,
+    "unsupported": 2,
+    "not_applicable": 2
+  },
+  "report": [
+    {
+      "rule": "agentGuardFiles",
+      "status": "partial",
+      "reason": "credential_stores",
+      "openshell": "filesystem_policy"
+    },
+    {
+      "rule": "aiWarnOverride",
+      "status": "not_applicable",
+      "reason": "browser_only",
+      "value": "on"
+    },
+    {
+      "rule": "fileUploadScan",
+      "status": "not_applicable",
+      "reason": "browser_only",
+      "value": "on"
+    },
+    {
+      "rule": "gatewayInjectionMode",
+      "status": "unsupported",
+      "reason": "prompt_injection",
+      "value": "warn"
+    },
+    {
+      "rule": "injectionMode",
+      "status": "unsupported",
+      "reason": "prompt_injection",
+      "value": "warn"
+    }
+  ]
+}

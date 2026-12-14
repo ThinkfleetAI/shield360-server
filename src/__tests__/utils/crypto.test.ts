@@ -1,0 +1,91 @@
+import { decryptValue, encryptValue, isEncrypted } from "@/utils/crypto";
+
+const ORIGINAL_ENV = process.env;
+
+describe("vault crypto utilities", () => {
+	beforeEach(() => {
+		process.env = { ...ORIGINAL_ENV };
+		process.env.SHIELD360_VAULT_ENCRYPTION_KEY = "test-vault-key";
+		delete process.env.NEXTAUTH_SECRET;
+		jest.restoreAllMocks();
+	});
+
+	afterAll(() => {
+		process.env = ORIGINAL_ENV;
+	});
+
+	it("encrypts plaintext values with the encrypted prefix", () => {
+		const encrypted = encryptValue("secret-value");
+
+		expect(encrypted).toMatch(/^enc:v1:/);
+		expect(encrypted).not.toContain("secret-value");
+		expect(isEncrypted(encrypted)).toBe(true);
+	});
+
+	// SHIELD: security — a truncated GCM tag is refused, never trusted.
+	it("refuses a value whose authentication tag was truncated", () => {
+		const encrypted = encryptValue("secret-value");
+		const [prefix1, prefix2, iv, tag, body] = encrypted.split(":");
+		const short = Buffer.from(tag, "base64").subarray(0, 4).toString("base64");
+		const tampered = [prefix1, prefix2, iv, short, body].join(":");
+		expect(decryptValue(tampered, { logErrors: false })).toBe(tampered);
+		expect(decryptValue(tampered, { logErrors: false })).not.toBe("secret-value");
+	});
+
+	it("decrypts values encrypted with the same key", () => {
+		const encrypted = encryptValue("secret-value");
+
+		expect(decryptValue(encrypted)).toBe("secret-value");
+	});
+
+	it("returns empty and already encrypted values unchanged", () => {
+		expect(encryptValue("")).toBe("");
+		expect(decryptValue("")).toBe("");
+		expect(encryptValue("enc:v1:already")).toBe("enc:v1:already");
+	});
+
+	it("falls back to NEXTAUTH_SECRET when no dedicated vault key is set", () => {
+		delete process.env.SHIELD360_VAULT_ENCRYPTION_KEY;
+		process.env.NEXTAUTH_SECRET = "nextauth-secret";
+
+		const encrypted = encryptValue("fallback-secret");
+
+		expect(decryptValue(encrypted)).toBe("fallback-secret");
+	});
+
+	it("throws when no encryption key is configured", () => {
+		delete process.env.SHIELD360_VAULT_ENCRYPTION_KEY;
+		delete process.env.NEXTAUTH_SECRET;
+
+		expect(() => encryptValue("weakly-keyed-secret")).toThrow(
+			"No encryption key configured. Set SHIELD360_VAULT_ENCRYPTION_KEY or NEXTAUTH_SECRET."
+		);
+	});
+
+	it("returns raw values that are not encrypted", () => {
+		expect(decryptValue("plain-value")).toBe("plain-value");
+		expect(isEncrypted("plain-value")).toBe(false);
+		expect(isEncrypted("")).toBe(false);
+	});
+
+	it("returns malformed encrypted values unchanged", () => {
+		const errorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+
+		expect(decryptValue("enc:v1:malformed")).toBe("enc:v1:malformed");
+		expect(errorSpy).toHaveBeenCalledWith("Invalid encrypted value format");
+	});
+
+	it("returns tampered encrypted values unchanged when decryption fails", () => {
+		const errorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+		const encrypted = encryptValue("secret-value");
+		const parts = encrypted.split(":");
+		parts[3] = `${parts[3].startsWith("A") ? "B" : "A"}${parts[3].slice(1)}`;
+		const tampered = parts.join(":");
+
+		expect(decryptValue(tampered)).toBe(tampered);
+		expect(errorSpy).toHaveBeenCalledWith(
+			"Decryption failed, returning raw value:",
+			expect.anything()
+		);
+	});
+});

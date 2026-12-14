@@ -1,0 +1,627 @@
+import { cleanDuration, durationSql, statusCodesFor } from "@/lib/platform/traces/explore-filters";
+import { attributeEqualsSql } from "@/lib/clickhouse-attribute";
+import { ValueOf } from "../../types/util";
+import { MetricParams } from "@/lib/platform/common";
+import {
+	addDays,
+	addMonths,
+	differenceInDays,
+	differenceInYears,
+} from "date-fns";
+import {
+	getTraceMappingKeyFullPath,
+	getTraceMappingKeyFullPaths,
+} from "../server/trace";
+import { FilterWhereConditionType } from "@/types/platform";
+import { buildVersionWhereClause } from "@/lib/platform/agents/version-where";
+import { parseGenerationHealthChips } from "@/lib/platform/generation-health/classify";
+import { generationHealthWhereSql } from "@/lib/platform/generation-health/sql";
+import { hasAgentLoopFilter } from "@/lib/platform/agent-loop/classify";
+import { agentLoopWhereSql } from "@/lib/platform/agent-loop/sql";
+import { environmentWhereSql } from "@/lib/platform/otlp/environment-column";
+// SHIELD: performance — attribute checks the key index can skip granules for.
+import { attributeNotEmptySql } from "@/lib/clickhouse-attribute";
+// SHIELD: shared filter bar — strict checks, and bound predicates for its clauses.
+import { parseFilterClauses } from "@/lib/platform/filter-query/model";
+import { compileFilterClauses } from "@/lib/platform/filter-query/sql";
+import getMessage from "@/constants/messages";
+
+function escapeClickHouseString(value: string) {
+	return value.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+// A column (`SpanName`), or a Map lookup with a literal key
+// (`SpanAttributes['gen_ai.usage.cost']`). Nothing else.
+const SAFE_COLUMN_EXPRESSION = /^[A-Za-z_][A-Za-z0-9_]*(?:\['[A-Za-z0-9_.\-]+'\])?$/;
+
+export function isSafeColumnExpression(value: unknown): value is string {
+	return typeof value === "string" && SAFE_COLUMN_EXPRESSION.test(value);
+}
+
+/** Quote a request-supplied value as a ClickHouse string literal. */
+function sqlString(value: unknown) {
+	return `'${escapeClickHouseString(String(value))}'`;
+}
+
+/**
+ * Exclude coding-agent / shield360-cli hook telemetry from LLM / request
+ * dashboards. Those spans belong on the Coding Agents dashboard only.
+ *
+ * Matches the materializer barriers: coding_agent.* attrs, distro name,
+ * and coding_agent.* span names.
+ */
+export const EXCLUDE_CODING_AGENT_WHERE = [
+	"empty(SpanAttributes['coding_agent.client'])",
+	"empty(ResourceAttributes['coding_agent.client'])",
+	"empty(SpanAttributes['coding_agent.session.id'])",
+	"empty(ResourceAttributes['coding_agent.session.id'])",
+	"(empty(ResourceAttributes['telemetry.distro.name']) OR ResourceAttributes['telemetry.distro.name'] != 'shield360-cli')",
+	"NOT startsWith(SpanName, 'coding_agent.')",
+].join(" AND ");
+
+export const validateMetricsRequestType = {
+	// Request
+	REQUEST_PER_TIME: "REQUEST_PER_TIME",
+	TOTAL_REQUESTS: "TOTAL_REQUESTS",
+	AVERAGE_REQUEST_DURATION: "AVERAGE_REQUEST_DURATION",
+	GET_ALL: "GET_ALL",
+
+	// LLM
+	// Cost
+	TOTAL_COST: "TOTAL_COST",
+	AVERAGE_REQUEST_COST: "AVERAGE_REQUEST_COST",
+	COST_BY_APPLICATION: "COST_BY_APPLICATION",
+	COST_BY_ENVIRONMENT: "COST_BY_ENVIRONMENT",
+	COST_BY_PROVIDER: "COST_BY_PROVIDER",
+	COST_BY_MODEL: "COST_BY_MODEL",
+	COST_PER_TIME: "COST_PER_TIME",
+	COST_SUMMARY: "COST_SUMMARY",
+	OPENGROUND_COST_ANALYTICS: "OPENGROUND_COST_ANALYTICS",
+	// Model
+	TOP_MODELS: "TOP_MODELS",
+	MODEL_PER_TIME: "MODEL_PER_TIME",
+	// Category
+	GENERATION_BY_CATEGORY: "GENERATION_BY_CATEGORY",
+	// Token
+	AVERAGE_REQUEST_TOKEN: "AVERAGE_REQUEST_TOKEN",
+	TOKENS_PER_TIME: "TOKENS_PER_TIME",
+	// Endpoint
+	GENERATION_BY_ENDPOINT: "GENERATION_BY_ENDPOINT",
+
+	// GPU
+	// memory
+	AVERAGE_MEMORY_USAGE: "AVERAGE_MEMORY_USAGE",
+	MEMORY_PER_TIME: "MEMORY_PER_TIME",
+	// temperature
+	AVERAGE_TEMPERATURE: "AVERAGE_TEMPERATURE",
+	TEMPERATURE_PER_TIME: "TEMPERATURE_PER_TIME",
+	// power
+	AVERAGE_POWER_DRAW: "AVERAGE_POWER_DRAW",
+	POWER_PER_TIME: "POWER_PER_TIME",
+	// fanspeed
+	FANSPEED_PER_TIME: "FANSPEED_PER_TIME",
+	// utilization
+	AVERAGE_UTILIZATION: "AVERAGE_UTILIZATION",
+	UTILIZATION_PER_TIME: "UTILIZATION_PER_TIME",
+
+	// Vectordb
+	GENERATION_BY_OPERATION: "GENERATION_BY_OPERATION",
+	// system
+	GENERATION_BY_SYSTEM: "GENERATION_BY_SYSTEM",
+	// environment
+	GENERATION_BY_ENVIRONMENT: "GENERATION_BY_ENVIRONMENT",
+	// application
+	GENERATION_BY_APPLICATION: "GENERATION_BY_APPLICATION",
+	// evaluation
+	GET_TOTAL_EVALUATION_DETECTED: "GET_TOTAL_EVALUATION_DETECTED",
+	GET_EVALUATION_ANALYTICS: "GET_EVALUATION_ANALYTICS",
+	GENERATION_HEALTH: "GENERATION_HEALTH",
+	AGENT_LOOP: "AGENT_LOOP",
+};
+
+// Accepts the shapes the UI and API send (ISO 8601, "YYYY-MM-DD HH:mm:ss",
+// date only) and nothing that could close a SQL string literal.
+const TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?)?(?:Z|[+-]\d{2}:?\d{2})?$/;
+
+export function isSafeTimestamp(value: unknown): value is string {
+	return (
+		typeof value === "string" &&
+		TIMESTAMP_PATTERN.test(value.trim()) &&
+		!Number.isNaN(Date.parse(value.trim().replace(" ", "T")))
+	);
+}
+
+function boundedInteger(value: unknown, fallback: number, max: number): number {
+	const n = Math.floor(Number(value));
+	return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : fallback;
+}
+
+/**
+ * Normalise request values that query builders interpolate into SQL. Query
+ * builders still escape, but every metrics route goes through this
+ * validator, so a malformed value is rejected before any SQL is built.
+ */
+export function sanitizeMetricsParams(params: Record<string, any>): string | null {
+	if (params.timeLimit !== undefined && params.timeLimit !== null) {
+		if (typeof params.timeLimit !== "object") return "Invalid time range!";
+		const normalise = (value: unknown): string | undefined | null => {
+			if (value === undefined || value === null || value === "") return undefined;
+			if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toISOString();
+			// SHIELD: epoch milliseconds are a timestamp too; anything else must
+			// match the pattern above.
+			if (typeof value === "number") {
+				const date = new Date(value);
+				return Number.isNaN(date.getTime()) ? null : date.toISOString();
+			}
+			return isSafeTimestamp(value) ? value.trim() : null;
+		};
+		const start = normalise(params.timeLimit.start);
+		const end = normalise(params.timeLimit.end);
+		if (start === null || end === null) return "Invalid time range!";
+		params.timeLimit = {
+			...params.timeLimit,
+			...(start ? { start } : {}),
+			...(end ? { end } : {}),
+		};
+	}
+	if ("limit" in params && params.limit !== undefined) params.limit = boundedInteger(params.limit, 10, 10_000);
+	if ("offset" in params && params.offset !== undefined) params.offset = boundedInteger(params.offset, 0, 10_000_000);
+	if ("top" in params && params.top !== undefined) params.top = boundedInteger(params.top, 5, 1_000);
+	// SHIELD: shared filter bar — clauses that do not parse are refused (400), never repaired.
+	const clauses = params.selectedConfig?.filterClauses;
+	if (clauses !== undefined && !parseFilterClauses(clauses).ok) return getMessage().FILTER_BAR_INVALID;
+	return null;
+}
+
+export const validateMetricsRequest = (
+	params: Record<string, any>,
+	type: ValueOf<typeof validateMetricsRequestType>
+): { success: boolean; err?: string } => {
+	const invalid = sanitizeMetricsParams(params);
+	if (invalid) return { success: false, err: invalid };
+	switch (type) {
+		// Request
+		case validateMetricsRequestType.REQUEST_PER_TIME:
+		case validateMetricsRequestType.GET_ALL:
+
+		// Cost
+		case validateMetricsRequestType.TOTAL_COST:
+		case validateMetricsRequestType.AVERAGE_REQUEST_COST:
+		case validateMetricsRequestType.COST_BY_APPLICATION:
+		case validateMetricsRequestType.COST_BY_ENVIRONMENT:
+		case validateMetricsRequestType.COST_BY_PROVIDER:
+		case validateMetricsRequestType.COST_BY_MODEL:
+		case validateMetricsRequestType.COST_PER_TIME:
+		case validateMetricsRequestType.COST_SUMMARY:
+		case validateMetricsRequestType.OPENGROUND_COST_ANALYTICS:
+
+		// Models
+		case validateMetricsRequestType.MODEL_PER_TIME:
+		// Category
+		case validateMetricsRequestType.GENERATION_BY_CATEGORY:
+		// Token
+		case validateMetricsRequestType.TOKENS_PER_TIME:
+		// Endpoint
+		case validateMetricsRequestType.GENERATION_BY_ENDPOINT:
+
+		// GPU
+		// memory
+		case validateMetricsRequestType.AVERAGE_MEMORY_USAGE:
+		case validateMetricsRequestType.MEMORY_PER_TIME:
+		// temperature
+		case validateMetricsRequestType.AVERAGE_TEMPERATURE:
+		case validateMetricsRequestType.TEMPERATURE_PER_TIME:
+		// Power
+		case validateMetricsRequestType.AVERAGE_POWER_DRAW:
+		case validateMetricsRequestType.POWER_PER_TIME:
+		// Fan speed
+		case validateMetricsRequestType.FANSPEED_PER_TIME:
+
+		// Vectordb
+		case validateMetricsRequestType.GENERATION_BY_OPERATION:
+		case validateMetricsRequestType.GENERATION_BY_SYSTEM:
+		case validateMetricsRequestType.GENERATION_BY_ENVIRONMENT:
+		case validateMetricsRequestType.GENERATION_BY_APPLICATION:
+
+		// Evaluation
+		case validateMetricsRequestType.GET_TOTAL_EVALUATION_DETECTED:
+		case validateMetricsRequestType.GET_EVALUATION_ANALYTICS:
+		case validateMetricsRequestType.GENERATION_HEALTH:
+		case validateMetricsRequestType.AGENT_LOOP:
+			if (!params.timeLimit?.start || !params.timeLimit?.end) {
+				return {
+					success: false,
+					err: "Start date or End date missing!",
+				};
+			}
+			break;
+		// Model
+		case validateMetricsRequestType.TOP_MODELS:
+			if (!params.timeLimit?.start || !params.timeLimit?.end) {
+				return {
+					success: false,
+					err: "Start date or End date missing!",
+				};
+			}
+			if (!params.top) {
+				return {
+					success: false,
+					err: "Number of top models missing!",
+				};
+			}
+			break;
+		// Token
+		case validateMetricsRequestType.AVERAGE_REQUEST_TOKEN:
+			if (!params.timeLimit?.start || !params.timeLimit?.end) {
+				return {
+					success: false,
+					err: "Start date or End date missing!",
+				};
+			}
+			if (!params.type) {
+				return {
+					success: false,
+					err: "Type of token for the request is missing!",
+				};
+			}
+			break;
+
+		// Requests
+		case validateMetricsRequestType.AVERAGE_REQUEST_DURATION:
+		case validateMetricsRequestType.TOTAL_REQUESTS:
+			if (!params.timeLimit?.start || !params.timeLimit?.end) {
+				return {
+					success: false,
+					err: "Start date or End date missing!",
+				};
+			}
+			if (!params.operationType) {
+				return {
+					success: false,
+					err: "Operation type for the request is missing!",
+				};
+			}
+			break;
+		default:
+			break;
+	}
+
+	return { success: true };
+};
+
+/**
+ * Time predicate shared by span filters and the trace-summary page scan.
+ * `column` is a fixed identifier chosen by the caller (`Timestamp` or an
+ * aliased `t.Timestamp`); the bounds are always quoted as string literals.
+ */
+export function getTimeRangeWhereCondition(
+	filter: { timeLimit?: { start?: unknown; end?: unknown } },
+	column: "Timestamp" | "t.Timestamp" = "Timestamp"
+): string {
+	const { start, end } = filter.timeLimit || {};
+	if (start && end) {
+		return `${column} >= parseDateTimeBestEffort(${sqlString(start)}) AND ${column} <= parseDateTimeBestEffort(${sqlString(end)})`;
+	}
+	return "";
+}
+
+export const getFilterWhereCondition = (
+	filter: FilterWhereConditionType,
+	filterSelectedConfig?: boolean,
+	// SHIELD: shared filter bar — where its clauses' values are bound. A caller
+	// that passes none gets no clauses (it cannot send the parameters).
+	bound?: Record<string, unknown>
+) => {
+	const whereArray: string[] = [];
+	try {
+		const timeWhere = getTimeRangeWhereCondition(filter);
+		if (timeWhere) whereArray.push(timeWhere);
+
+		if (filterSelectedConfig && filter.selectedConfig) {
+			if (filter.selectedConfig.models?.length) {
+				whereArray.push(
+					`SpanAttributes['${getTraceMappingKeyFullPath(
+						"model"
+					)}'] IN (${filter.selectedConfig.models
+						.map((model) => `'${escapeClickHouseString(String(model))}'`)
+						.join(", ")})`
+				);
+			}
+
+			if (filter.selectedConfig.providers?.length) {
+				// Mirror of the provider DISTINCT fold in
+				// lib/platform/request/index.ts: the dropdown shows
+				// values from gen_ai.provider.name (+ gen_ai.system
+				// fallback) + db.system + coding_agent.client, so the
+				// WHERE check must match across the same attributes —
+				// otherwise unticking e.g. "cursor" would have no
+				// effect on the rendered rows.
+				const providerList = filter.selectedConfig.providers
+					.map(sqlString)
+					.join(", ");
+				const providerClauses = [
+					...(getTraceMappingKeyFullPaths("provider") as string[]),
+					getTraceMappingKeyFullPath("system") as string,
+					"coding_agent.client",
+				].map(
+					(path) => `SpanAttributes['${path}'] IN (${providerList})`
+				);
+				whereArray.push(`(${providerClauses.join(" OR ")})`);
+			}
+
+			if (filter.selectedConfig.traceTypes?.length) {
+				whereArray.push(
+					`SpanAttributes['${getTraceMappingKeyFullPath(
+						"type"
+					)}'] IN (${filter.selectedConfig.traceTypes
+						.map(sqlString)
+						.join(", ")})`
+				);
+			}
+
+			if (
+				filter.selectedConfig.maxCost &&
+				Number.isFinite(Number(filter.selectedConfig.maxCost))
+			) {
+				whereArray.push(
+					`toFloat64OrZero(SpanAttributes['${getTraceMappingKeyFullPath(
+						"cost"
+					)}']) BETWEEN 0 AND ${Number(filter.selectedConfig.maxCost).toFixed(10)}`
+				);
+			}
+
+			if (filter.selectedConfig.applicationNames?.length) {
+				// SHIELD: an application is the span's service (service.name,
+				// stored as ServiceName). The mapping path is a SpanAttributes
+				// path, and wrapping it in ResourceAttributes[...] named a key
+				// no row has, so every application filter — including the
+				// agent pages' service scope, which arrives this way — matched
+				// nothing.
+				whereArray.push(
+					`ServiceName IN (${filter.selectedConfig.applicationNames
+						.map((applicationName) => `'${escapeClickHouseString(String(applicationName))}'`)
+						.join(", ")})`
+				);
+			}
+
+			if (filter.selectedConfig.serviceNames?.length) {
+				whereArray.push(
+					`ServiceName IN (${filter.selectedConfig.serviceNames
+						.map(sqlString)
+						.join(", ")})`
+				);
+			}
+
+			// UI ComboDropdown persists the selection as `services`
+			// (see traces-filter.tsx / URL `services=`). `serviceNames`
+			// is the agent-detail scope lock. Honor both so a Services
+			// filter on Traces/Exceptions actually reaches ClickHouse —
+			// especially important on Exceptions where failed LLM spans
+			// often lack gen_ai.provider.name and ServiceName is the
+			// only useful discriminator.
+			if (filter.selectedConfig.services?.length) {
+				whereArray.push(
+					`ServiceName IN (${filter.selectedConfig.services
+						.map(sqlString)
+						.join(", ")})`
+				);
+			}
+
+			if (filter.selectedConfig.spanNames?.length) {
+				whereArray.push(
+					// SHIELD: span names arrive from links and the URL; escape them.
+					`SpanName IN (${filter.selectedConfig.spanNames
+						.map((spanName) => `'${escapeClickHouseString(String(spanName))}'`)
+						.join(", ")})`
+				);
+			}
+
+			if (filter.selectedConfig.environments?.length) {
+				// OTel-standard location for environment is
+				// `ResourceAttributes['deployment.environment']`. Older code
+				// here used `getTraceMappingKeyFullPath("environment")` which
+				// returns the dotted `SpanAttributes.gen_ai.environment` path
+				// and then wrapped *that* in `ResourceAttributes[...]`,
+				// producing a non-existent column key that always matched
+				// zero rows. Match both the OTel resource attribute and the
+				// legacy span attribute so any historic data still resolves.
+				// SHIELD: the legacy attribute is read from its materialized
+				// column, not the SpanAttributes map (otlp/environment-column.ts).
+				const envList = filter.selectedConfig.environments
+					.map(sqlString)
+					.join(", ");
+				whereArray.push(environmentWhereSql(envList));
+			}
+
+			const generationHealth = parseGenerationHealthChips(
+				filter.selectedConfig.generationHealth
+			);
+			if (generationHealth.length) {
+				const healthClause = generationHealthWhereSql(generationHealth);
+				if (healthClause) whereArray.push(healthClause);
+			}
+
+			if (hasAgentLoopFilter(filter.selectedConfig.agentLoop)) {
+				const loopBase = {
+					...filter,
+					selectedConfig: {
+						...filter.selectedConfig,
+						agentLoop: undefined,
+						generationHealth: undefined,
+					},
+				};
+				const baseWhere = getFilterWhereCondition(loopBase, true);
+				if (baseWhere) {
+					whereArray.push(agentLoopWhereSql("otel_traces", baseWhere));
+				}
+			}
+
+			// SHIELD: traces explorer — a range on the span's duration.
+			const durationWhere = durationSql(cleanDuration(filter.selectedConfig.durationMs));
+			if (durationWhere) whereArray.push(durationWhere);
+			if (filter.selectedConfig.customFilters?.length) {
+				filter.selectedConfig.customFilters.forEach(({ attributeType, key, value }) => {
+					if (key && value) {
+						const safeValue = escapeClickHouseString(String(value));
+						// SHIELD: unified explore — the key check first, so the bloom filter on mapKeys skips granules.
+						if (attributeType === "SpanAttributes" || attributeType === "ResourceAttributes") {
+							const safeKey = escapeClickHouseString(String(key));
+							whereArray.push(attributeEqualsSql(attributeType, `'${safeKey}'`, `'${safeValue}'`));
+						} else if (attributeType === "Field") {
+							// Direct column — key must be an identifier, strip anything non-alphanumeric/underscore
+							const safeKey = String(key).replace(/[^A-Za-z0-9_.]/g, "");
+							if (safeKey) {
+								whereArray.push(`${safeKey} = '${safeValue}'`);
+							}
+						}
+					}
+				});
+			}
+
+			// Agent version scope: when the agent detail page is active,
+			// `AgentScopeProvider` locks `versionFilter` on the filter store.
+			// Hybrid match: `shield360.agent.version_hash` attribute when
+			// stamped, falling back to the version's first_seen/last_seen
+			// window for historical spans.
+			if (bound && filter.selectedConfig.filterClauses?.length) {
+				whereArray.push(...compileFilterClauses(filter.selectedConfig.filterClauses, "traces", bound));
+			}
+			if (filter.selectedConfig.versionFilter) {
+				const versionClause = buildVersionWhereClause(
+					filter.selectedConfig.versionFilter
+				);
+				if (versionClause) whereArray.push(versionClause);
+			}
+		}
+
+		// SHIELD: notEmpty keys are column expressions, not values. Callers set
+		// them from the trace mapping, but the metrics body is spread into the
+		// same object, so a key that is not a plain column or Map lookup is
+		// dropped rather than written into the query.
+		if (Array.isArray(filter.notOrEmpty) && filter.notOrEmpty.length > 0) {
+			const whereOrArray = filter.notOrEmpty
+				.map((entry: { key?: unknown }) => entry?.key)
+				.filter(isSafeColumnExpression)
+				.map((key: string) => attributeNotEmptySql(key));
+			if (whereOrArray.length > 0) {
+				whereArray.push(`( ${whereOrArray.join(" OR ")} )`);
+			}
+		}
+
+		if (Array.isArray(filter.notEmpty) && filter.notEmpty.length > 0) {
+			filter.notEmpty
+				.map((entry: { key?: unknown }) => entry?.key)
+				.filter(isSafeColumnExpression)
+				.forEach((key: string) => {
+					whereArray.push(attributeNotEmptySql(key));
+				});
+		}
+
+		// SHIELD: traces explorer — the chosen statuses replace the default when
+		// the caller asked for none itself (the Exceptions view does).
+		const {
+			statusCode = (filterSelectedConfig ? statusCodesFor(filter.selectedConfig?.statuses) : undefined) ?? ["STATUS_CODE_OK", "STATUS_CODE_UNSET", "Ok", "Unset"],
+		} = filter;
+		whereArray.push(
+			`StatusCode IN (${statusCode.map(sqlString).join(", ")})`
+		);
+
+		if (filter.operationType) {
+			if (filter.operationType === "vectordb") {
+				whereArray.push(
+					`SpanAttributes['${getTraceMappingKeyFullPath("type")}'] = 'vectordb'`
+				);
+			} else {
+				whereArray.push(
+					`SpanAttributes['${getTraceMappingKeyFullPath(
+						"type"
+					)}'] != 'vectordb'`
+				);
+				// LLM / request dashboards must not mix in coding-agent
+				// hook telemetry (separate Coding Agents dashboard).
+				whereArray.push(EXCLUDE_CODING_AGENT_WHERE);
+			}
+		}
+	} catch {}
+	return whereArray.join(" AND ");
+};
+
+export const getFilterPreviousParams = (filter: MetricParams) => {
+	try {
+		const previousParams: MetricParams = JSON.parse(JSON.stringify(filter));
+		const { start, end, type } = filter.timeLimit || {};
+		switch (type) {
+			case "24H":
+				previousParams.timeLimit.start = addDays(
+					start as Date,
+					-1
+				).toISOString();
+				previousParams.timeLimit.end = addDays(end as Date, -1).toISOString();
+				break;
+			case "7D":
+				previousParams.timeLimit.start = addDays(
+					start as Date,
+					-7
+				).toISOString();
+				// SHIELD: the week before, not a 13-day span overlapping this one.
+				previousParams.timeLimit.end = addDays(end as Date, -7).toISOString();
+				break;
+			case "1M":
+				previousParams.timeLimit.start = addMonths(
+					start as Date,
+					-1
+				).toISOString();
+				previousParams.timeLimit.end = addMonths(end as Date, -1).toISOString();
+				break;
+			case "3M":
+				previousParams.timeLimit.start = addMonths(
+					start as Date,
+					-3
+				).toISOString();
+				previousParams.timeLimit.end = addMonths(end as Date, -3).toISOString();
+				break;
+			case "CUSTOM":
+				const differenceDays = differenceInDays(end as Date, start as Date);
+				previousParams.timeLimit.start = addDays(
+					start as Date,
+					-differenceDays
+				).toISOString();
+				previousParams.timeLimit.end = addDays(
+					end as Date,
+					-differenceDays
+				).toISOString();
+				break;
+			default:
+		}
+
+		return previousParams;
+	} catch {
+		return filter;
+	}
+};
+
+export const getFilterWhereConditionForGPU = (
+	filter: FilterWhereConditionType
+) => {
+	const whereArray: string[] = [];
+	try {
+		const { start, end } = filter.timeLimit || {};
+		if (start && end) {
+			whereArray.push(
+				`TimeUnix >= parseDateTimeBestEffort(${sqlString(start)}) AND TimeUnix <= parseDateTimeBestEffort(${sqlString(end)})`
+			);
+		}
+	} catch {}
+	return whereArray.join(" AND ");
+};
+
+export const dateTruncGroupingLogic = (end: Date, start: Date) => {
+	let dateTrunc = "day";
+	if (differenceInYears(end as Date, start as Date) >= 1) {
+		dateTrunc = "month";
+	} else if (differenceInDays(end as Date, start as Date) <= 1) {
+		dateTrunc = "hour";
+	}
+
+	return dateTrunc;
+};

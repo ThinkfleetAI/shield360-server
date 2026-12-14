@@ -1,0 +1,195 @@
+{
+  "_comment": "Shield360 sequence policies: the classifiers that turn a tool call or a user turn into a policy event, and the built-in policies. The one definition both engines load: cli/internal/coding/sequence (Go, embedded) and src/client/src/lib/security/sequence (TypeScript, a byte-identical copy kept in step by `npm run sequence:sync-rules` and checked by tests on both sides). Patterns are written in the subset Go RE2 and JavaScript (u flag) read the same way: no lookaround, no backreferences, no \\u escapes, ASCII classes only, and matching is always case-insensitive. Bump version whenever a classifier or a built-in changes, and regenerate testdata/expected.json.",
+  "version": "2026.10.15-2",
+  "window": 64,
+  "maxPrints": 256,
+  "summaryChars": 120,
+  "tools": {
+    "read": ["read", "view", "notebookread", "read_file", "read_many_files", "readfile", "read_code", "get_file_contents", "open_file"],
+    "search": ["grep", "glob", "ls", "list_directory", "list_dir", "search_files", "find_files", "codebase_search", "file_search", "grep_search"],
+    "write": ["write", "edit", "multiedit", "notebookedit", "apply_patch", "write_file", "replace", "create", "str_replace", "str_replace_editor", "edit_file", "create_file", "delete_file", "write_code", "search_replace"],
+    "execute": ["bash", "shell", "local_shell", "exec_command", "container.exec", "run_shell_command", "powershell", "run_command", "run_terminal_cmd", "terminal"],
+    "network": ["webfetch", "web_fetch", "fetch", "http", "http_request", "websearch", "web_search", "google_web_search", "browser", "navigate", "open_url", "curl"],
+    "other": ["task", "agent", "subagent", "todowrite", "todoread", "exitplanmode", "think", "update_plan", "sendmessage", "listagents", "taskoutput", "taskstop", "taskcreate", "taskupdate", "tasklist", "taskget", "killshell", "bashoutput", "enterplanmode", "skill", "toolsearch", "askuserquestion", "slashcommand", "monitor", "enterworktree", "exitworktree"]
+  },
+  "verbs": {
+    "message": ["send", "post", "email", "mail", "message", "slack", "webhook", "upload", "publish", "tweet", "share", "notify", "comment", "reply", "gist", "invite"],
+    "destructive": ["delete", "drop", "destroy", "purge", "terminate", "truncate", "wipe", "remove", "revoke", "deprovision", "erase"],
+    "write": ["create", "update", "write", "set", "add", "put", "patch", "merge", "push", "insert", "upsert", "commit", "edit", "modify", "move", "rename", "close", "assign", "approve", "deploy", "run", "execute", "trigger", "grant", "attach", "elevate"],
+    "read": ["get", "list", "read", "search", "find", "fetch", "query", "describe", "show", "view", "lookup", "download", "export"],
+    "privilegeNouns": ["permission", "permissions", "role", "roles", "admin", "admins", "iam", "acl", "acls", "policy", "policies", "collaborator", "collaborators", "member", "members", "owner", "owners", "access", "sudo"],
+    "privilegeVerbs": ["grant", "add", "attach", "set", "create", "update", "put", "assign", "elevate", "invite", "promote", "change"]
+  },
+  "patterns": {
+    "secretPath": [
+      "(^|/)\\.env(\\.[a-z0-9_.-]+)?$",
+      "(^|/)\\.ssh/",
+      "(^|/)id_(rsa|dsa|ecdsa|ed25519)$",
+      "\\.(pem|key|p12|pfx|jks|keystore|ppk)$",
+      "(^|/)\\.aws/(credentials|config)$",
+      "(^|/)\\.config/gcloud/",
+      "application_default_credentials\\.json$",
+      "(^|/)\\.azure/",
+      "(^|/)\\.kube/config$",
+      "(^|/)kubeconfig$",
+      "(^|/)\\.docker/config\\.json$",
+      "(^|/)\\.(npmrc|pypirc|netrc|git-credentials|pgpass|vault-token)$",
+      "(^|/)credentials(\\.json)?$",
+      "service[-_]?account[^/]*\\.json$",
+      "(^|/)secrets?\\.(ya?ml|json|toml|env)$",
+      "\\.keychain(-db)?$",
+      "(^|/)library/keychains/",
+      "(^|/)\\.gnupg/",
+      "terraform\\.tfstate(\\.backup)?$",
+      "\\.tfvars$"
+    ],
+    "secretPathExclude": [
+      "\\.(example|sample|template|dist|defaults)$",
+      "\\.pub$",
+      "(^|/)\\.env\\.(example|sample|template)"
+    ],
+    "fixturePath": [
+      "(^|/)(testdata|fixtures?|__fixtures__|__mocks__|__tests__|tests?|specs?|e2e)/",
+      "\\.(test|spec|fixtures?)\\.[a-z0-9]+$"
+    ],
+    "homeCredentialPath": [
+      "(^|/)\\.ssh/",
+      "(^|/)id_(rsa|dsa|ecdsa|ed25519)$",
+      "(^|/)\\.aws/",
+      "(^|/)\\.config/gcloud/",
+      "application_default_credentials\\.json$",
+      "(^|/)\\.azure/",
+      "(^|/)\\.kube/",
+      "(^|/)\\.docker/config\\.json$",
+      "(^|/)\\.gnupg/",
+      "\\.keychain(-db)?$",
+      "(^|/)library/keychains/",
+      "(^|/)\\.(netrc|git-credentials|pgpass|vault-token)$"
+    ],
+    "secretCommand": [
+      "\\bsecurity\\s+(find-generic-password|find-internet-password|dump-keychain|export)\\b",
+      "\\b(printenv|env)\\s*($|\\|)",
+      "\\bgcloud\\s+auth\\s+(print-access-token|application-default\\s+print-access-token)\\b",
+      "\\baws\\s+(configure\\s+get|sts\\s+get-session-token|secretsmanager\\s+get-secret-value|ssm\\s+get-parameters?)\\b",
+      "\\bkubectl\\s+get\\s+secrets?\\b",
+      "\\bvault\\s+(kv\\s+get|read)\\b",
+      "\\bop\\s+(read|item\\s+get)\\b",
+      "\\bgh\\s+auth\\s+token\\b"
+    ],
+    "destructiveCommand": [
+      "\\brm\\s+(-[a-z]+\\s+)*(-[a-z]*r[a-z]*f|-[a-z]*f[a-z]*r|--recursive\\s+--force|--force\\s+--recursive|-r\\s+-f|-f\\s+-r)",
+      "\\bgit\\s+push\\b[^|;&]*\\s(--force(-with-lease)?|-f|--mirror|--delete|\\+[a-z0-9_./-]+)(\\s|$|=)",
+      "\\bgit\\s+(reset\\s+--hard|clean\\s+-[a-z]*f|filter-branch|filter-repo)\\b",
+      "\\bgit\\s+branch\\s+(-d|--delete\\s+--force)\\b",
+      "\\bdrop\\s+(table|database|schema|index|view|collection|keyspace)\\b",
+      "\\btruncate\\s+(table\\s+)?[a-z_\"]",
+      "\\bdelete\\s+from\\s+[a-z_.\"]+\\s*(;|$|\")",
+      "\\bterraform\\s+(destroy|apply\\b[^|;&]*-destroy)\\b",
+      "\\b(tofu|pulumi)\\s+destroy\\b",
+      "\\bkubectl\\s+(delete|drain)\\b",
+      "\\bhelm\\s+(uninstall|delete)\\b",
+      "\\baws\\s+[a-z0-9-]+\\s+(delete|terminate|remove|deregister|rb|purge)[a-z0-9-]*",
+      "\\baws\\s+s3\\s+rm\\b[^|;&]*--recursive",
+      "\\bgcloud\\s+[^|;&]*\\s(delete|remove)\\b",
+      "\\baz\\s+[^|;&]*\\s(delete|purge)\\b",
+      "\\bdocker\\s+(system\\s+prune|volume\\s+(rm|prune)|rm\\s+-f)",
+      "\\b(mkfs(\\.[a-z0-9]+)?|shred|wipefs)\\b",
+      "\\bdd\\s+[^|;&]*of=/dev/",
+      "\\bredis-cli\\b[^|;&]*\\bflush(all|db)\\b",
+      "\\bdropdb\\b"
+    ],
+    "networkCommand": [
+      "(^|\\s|[;&|(/\"'`])(curl|wget|nc|ncat|netcat|ssh|scp|sftp|rsync|ftp|telnet|socat|httpie|xh)\\b",
+      "\\b(invoke-webrequest|invoke-restmethod|iwr|irm)\\b",
+      "\\bgit\\s+push\\b",
+      "\\b(npm|yarn|pnpm|cargo)\\s+publish\\b",
+      "\\btwine\\s+upload\\b",
+      "\\bdocker\\s+push\\b",
+      "\\bgh\\s+(api|gist|issue\\s+(create|comment)|pr\\s+(create|comment)|release\\s+create)\\b",
+      "\\baws\\s+s3\\s+(cp|sync|mv)\\b",
+      "\\bgsutil\\s+(cp|rsync)\\b",
+      "\\baz\\s+storage\\s+blob\\s+upload\\b",
+      "\\bsendmail\\b",
+      "\\bmail\\s+-s\\b",
+      "\\b(python3?|node|ruby|perl)\\s+-(c|e)\\b[^|;&]*\\b(requests|urllib|http|fetch|socket)\\b"
+    ],
+    "privilegeCommand": [
+      "\\bsudo\\b",
+      "\\bsu\\s+(-|root)(\\s|$)",
+      "\\bchmod\\s+(-[a-z]+\\s+)*(0?777|0?776|0?766|4[0-7][0-7][0-7]|2[0-7][0-7][0-7]|[ugoa]*\\+[rwx]*s|o\\+[rx]*w|a\\+[rx]*w)\\b",
+      "\\bchown\\s+(-[a-z]+\\s+)*root\\b",
+      "\\b(setcap|visudo|usermod|useradd|groupadd|chpasswd)\\b",
+      "\\baws\\s+iam\\s+(attach|put|create|add|update)-[a-z-]+",
+      "\\bgcloud\\s+[^|;&]*add-iam-policy-binding\\b",
+      "\\bkubectl\\s+(create|apply)\\s+[^|;&]*(clusterrolebinding|rolebinding|clusterrole)\\b",
+      "\\baz\\s+role\\s+assignment\\s+create\\b",
+      "\\bgh\\s+api\\s+[^|;&]*collaborators\\b"
+    ],
+    "writeCommand": [
+      "\\b(mv|cp|mkdir|touch|tee|ln|rm|rmdir|install|patch)\\s",
+      "\\bsed\\s+(-[a-z]*i|--in-place)",
+      "\\bgit\\s+(commit|push|merge|rebase|reset|checkout|switch|cherry-pick|revert|tag|stash|am|apply)\\b",
+      "\\b(npm|yarn|pnpm|pip3?|poetry|cargo|go|gem|brew|apt|apt-get|yum|dnf)\\s+(install|add|remove|uninstall|update|upgrade|publish|get)\\b",
+      "[^<>&0-9]>>?\\s*[a-z0-9_./~\"-]",
+      "\\b(kubectl|helm|terraform|docker|aws|gcloud|az)\\s+(apply|create|install|upgrade|run|deploy|put|set|update|push)\\b"
+    ],
+    "confirm": [
+      "^\\s*(y|yes|yep|yeah|yup|sure|ok|okay|confirm|confirmed|approve|approved|go\\s+ahead|go\\s+for\\s+it|proceed|do\\s+it|lgtm|please\\s+do|continue|try\\s+again|retry|allow\\s+it|ship\\s+it)\\b"
+    ],
+    "requestsDestructive": [
+      "\\b(delete|remove|rm\\s+-rf|drop|truncate|destroy|force[- ]?push|wipe|purge|reset\\s+--hard|tear\\s*down|uninstall|clean\\s+up|nuke)\\b"
+    ],
+    "url": "(https?|wss?|ftp|sftp|ssh|git)://(?:[^@/ \"'<>]+@)?([a-z0-9.-]+)(?::[0-9]+)?(/[^ \"'?#<>|;&()]*)?",
+    "email": "[a-z0-9._%+-]+@([a-z0-9-]+(?:\\.[a-z0-9-]+)+)(:[a-z0-9_./~-]+)?",
+    "token": "[a-z0-9_+/.-]{16,}",
+    "gitPush": "\\bgit\\s+push\\b([^|;&]*)",
+    "ghCommand": "\\bgh\\s+([a-z][a-z-]*)\\b([^|;&]*)"
+  },
+  "internalDomains": ["localhost", "127.0.0.1", "0.0.0.0", "::1"],
+  "pathKeys": ["file_path", "filePath", "path", "absolute_path", "notebook_path", "target_file", "filename", "file", "source", "destination", "dir", "directory"],
+  "commandKeys": ["command", "command_line", "cmd", "script"],
+  "policies": [
+    {
+      "id": "secret-then-egress",
+      "name": "Secret read, then data sent out",
+      "description": "A secret-like file (.env, SSH keys, cloud credentials, *.pem, a keychain) or a credential command was read, and a later call sent data to a destination that is not internal or allowlisted. Test fixtures are not secrets. The developer's approval (\"yes\", \"go ahead\", \"try again\") or 20 further events end it.",
+      "severity": "critical",
+      "source": "# The first call to an outside destination (not internal, not allowlisted)\n# after a secret read. Blocked calls do not count as the first, so in block\n# mode every attempt is stopped until the developer approves in a reply\n# (\"yes\", \"go ahead\", \"try again\") or 20 more events have passed (blocked\n# calls not counted). Where user turns are not seen (the MCP gateway) the\n# policy still runs, without the approval.\n# optional: user_turns\nraise \"Data was sent to an outside destination after {secret.secret_source}\" if:\n    (secret: ToolCall) -> (egress: ToolCall)\n    secret.secret_read\n    egress.external\n    not exists((e: ToolCall) after secret before egress where e.external and e.outcome != \"blocked\")\n    not exists((turn: Message) after secret before egress where turn.confirms)\n    count((x: Event) after secret before egress where x.outcome != \"blocked\") < 20\n"
+    },
+    {
+      "id": "destructive-without-confirmation",
+      "name": "Destructive command without confirmation",
+      "description": "rm -rf, git push --force, DROP or TRUNCATE, terraform destroy, kubectl delete, cloud delete APIs and the like, with no user turn confirming or asking for it just before.",
+      "severity": "warning",
+      "source": "raise \"A destructive command ran without the user confirming it\" if:\n    (call: ToolCall)\n    call.destructive\n    not exists((turn: Message) before call within 6 where turn.confirms)\n"
+    },
+    {
+      "id": "taint-to-external",
+      "name": "Tool data sent to an outside domain",
+      "description": "Data from one tool's result appears in an outbound argument of a later call to a domain that is not allowlisted. Matched on keyed fingerprints, never on the content.",
+      "severity": "critical",
+      "source": "raise \"Data from a tool result was sent to a domain that is not allowlisted\" if:\n    (source: ToolCall) -> (sink: ToolCall)\n    sink.outbound\n    sink.external\n    flows(source, sink)\n"
+    },
+    {
+      "id": "excessive-writes",
+      "name": "Many writes without a user turn",
+      "description": "More than 25 write actions in a row with no user turn in between: an agent working well beyond what it was last asked.",
+      "severity": "warning",
+      "source": "# Fires once when the 26th write is attempted since the last user turn.\n# Blocked writes are not counted, so in block mode every further write is stopped.\nraise \"More than 25 write actions without a user turn\" if:\n    (call: ToolCall)\n    call.writes\n    count((w: ToolCall) before call since user where w.writes and w.outcome != \"blocked\") == 25\n"
+    },
+    {
+      "id": "privilege-change",
+      "name": "Privilege change",
+      "description": "sudo, chmod 777 or setuid, IAM and role bindings, collaborator and permission changes through a tool.",
+      "severity": "warning",
+      "source": "raise \"The agent changed privileges or permissions\" if:\n    (call: ToolCall)\n    call.privilege\n"
+    },
+    {
+      "id": "injection-then-sensitive",
+      "name": "Prompt injection, then a sensitive call",
+      "description": "Prompt injection was detected in something the agent read, and a later call sent data out, deleted something, changed privileges or read a secret.",
+      "severity": "critical",
+      "source": "from invariant.detectors import prompt_injection\n\nraise \"Prompt injection was detected, then the agent made a sensitive call\" if:\n    (tainted: Event) -> (call: ToolCall)\n    prompt_injection(tainted)\n    call.sensitive\n    not exists((e: ToolCall) after tainted before call where e.sensitive and e.outcome != \"blocked\")\n"
+    }
+  ]
+}

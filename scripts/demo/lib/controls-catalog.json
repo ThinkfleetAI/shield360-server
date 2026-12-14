@@ -1,0 +1,1941 @@
+[
+	{
+		"framework": "nist_ai_rmf",
+		"attestable": true,
+		"controls": [
+			{
+				"id": "GOVERN-1.1",
+				"title": "Legal and regulatory requirements are understood",
+				"checks": [
+					"models.approved_list",
+					"data_protection.enabled"
+				],
+				"categories": [
+					"policy",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "GOVERN-1.2",
+				"title": "Trustworthy AI characteristics are in policy and practice",
+				"checks": [
+					"models.approved_list",
+					"data_protection.enabled",
+					"injection.detection"
+				],
+				"categories": [
+					"policy",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "GOVERN-1.3",
+				"title": "Risk management effort follows risk tolerance",
+				"checks": [
+					"inventory.risk_rated",
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-1.4",
+				"title": "Risk management is established through transparent policies and controls",
+				"checks": [
+					"risks.managed",
+					"oversight.sequence_policies",
+					"audit.active"
+				],
+				"categories": [
+					"policy"
+				]
+			},
+			{
+				"id": "GOVERN-1.5",
+				"title": "Risk management is monitored and periodically reviewed",
+				"checks": [
+					"inventory.review",
+					"risks.managed",
+					"alerting.configured"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-1.6",
+				"title": "AI systems are inventoried",
+				"checks": [
+					"inventory.registered",
+					"inventory.ownership",
+					"agents.owned"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-1.7",
+				"title": "AI systems are decommissioned safely",
+				"checks": [
+					"inventory.rejected_in_use"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-2.1",
+				"title": "Roles, responsibilities and lines of communication are documented",
+				"checks": [
+					"inventory.ownership",
+					"agents.owned",
+					"agents.authorized"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-2.2",
+				"title": "Personnel and partners receive AI risk management training",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-2.3",
+				"title": "Executive leadership takes responsibility for AI risk decisions",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-3.1",
+				"title": "AI risk decisions are informed by a diverse team",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-3.2",
+				"title": "Roles for human-AI configurations and oversight are defined",
+				"checks": [
+					"oversight.sequence_policies",
+					"oversight.coding_agents",
+					"agents.authorized"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-4.1",
+				"title": "A critical-thinking, safety-first culture is fostered",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-4.2",
+				"title": "Teams document and communicate AI risks and impacts",
+				"checks": [
+					"risks.managed",
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-4.3",
+				"title": "Testing, incident identification and information sharing are enabled",
+				"checks": [
+					"evaluations.running",
+					"agent_tests.red_teamed",
+					"alerting.configured"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-5.1",
+				"title": "External feedback on impacts is collected and integrated",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-5.2",
+				"title": "Adjudicated feedback is incorporated into design",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-6.1",
+				"title": "Third-party AI risks are addressed by policy",
+				"checks": [
+					"third_party.vendors",
+					"intake.decisions",
+					"accounts.company_only",
+					"third_party.due_diligence",
+					"third_party.contract_terms"
+				],
+				"categories": []
+			},
+			{
+				"id": "GOVERN-6.2",
+				"title": "Contingencies exist for high-risk third-party failures",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-1.1",
+				"title": "Intended purposes and context of use are documented",
+				"checks": [
+					"inventory.registered",
+					"impact.assessed"
+				],
+				"categories": [
+					"coding_agent",
+					"policy",
+					"harness"
+				]
+			},
+			{
+				"id": "MAP-1.2",
+				"title": "Context is set by interdisciplinary, diverse actors",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-1.3",
+				"title": "Mission and goals for AI are documented",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-1.4",
+				"title": "Business value is defined",
+				"checks": [
+					"intake.decisions"
+				],
+				"categories": []
+			},
+			{
+				"id": "MAP-1.5",
+				"title": "Risk tolerances are documented",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-1.6",
+				"title": "System requirements are elicited",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-2.1",
+				"title": "Tasks and methods are defined",
+				"checks": [
+					"inventory.registered"
+				],
+				"categories": []
+			},
+			{
+				"id": "MAP-2.2",
+				"title": "Knowledge limits and human oversight are documented",
+				"checks": [
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "MAP-2.3",
+				"title": "Scientific integrity and TEVV considerations are documented",
+				"checks": [
+					"evaluations.running",
+					"datasets.governed"
+				],
+				"categories": [
+					"evaluation"
+				]
+			},
+			{
+				"id": "MAP-3.1",
+				"title": "Potential benefits are documented",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-3.2",
+				"title": "Potential costs are documented",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-3.3",
+				"title": "Targeted application scope is specified",
+				"checks": [
+					"impact.assessed",
+					"agents.authorized"
+				],
+				"categories": []
+			},
+			{
+				"id": "MAP-3.4",
+				"title": "Operator and practitioner proficiency is defined",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MAP-3.5",
+				"title": "Human oversight processes are defined",
+				"checks": [
+					"oversight.sequence_policies",
+					"oversight.coding_agents",
+					"agents.authorized"
+				],
+				"categories": [
+					"coding_agent"
+				]
+			},
+			{
+				"id": "MAP-4.1",
+				"title": "Technology and legal risks of components are mapped",
+				"checks": [
+					"third_party.vendors",
+					"inventory.risk_rated",
+					"intake.decisions",
+					"datasets.governed"
+				],
+				"categories": [
+					"tool_misuse",
+					"harness",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "MAP-4.2",
+				"title": "Internal risk controls for components are identified",
+				"checks": [
+					"models.approved_list",
+					"third_party.key_hygiene",
+					"data.governed_access",
+					"datasets.governed"
+				],
+				"categories": []
+			},
+			{
+				"id": "MAP-5.1",
+				"title": "Likelihood and magnitude of impacts are documented",
+				"checks": [
+					"impact.assessed",
+					"inventory.risk_rated",
+					"risks.managed"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse",
+					"generation_health",
+					"policy"
+				]
+			},
+			{
+				"id": "MAP-5.2",
+				"title": "Engagement and feedback on impacts are in place",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-1.1",
+				"title": "Approaches and metrics for the most significant risks are selected",
+				"checks": [
+					"evaluations.running"
+				],
+				"categories": [
+					"evaluation",
+					"generation_health",
+					"harness"
+				]
+			},
+			{
+				"id": "MEASURE-1.2",
+				"title": "Metrics and control effectiveness are regularly assessed",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-1.3",
+				"title": "Independent assessors are involved",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.1",
+				"title": "Test sets, metrics and TEVV tools are documented",
+				"checks": [
+					"evaluations.running",
+					"agent_tests.red_teamed",
+					"datasets.governed"
+				],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.2",
+				"title": "Evaluations with human subjects meet requirements",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.3",
+				"title": "Performance is measured in deployment-like conditions",
+				"checks": [
+					"evaluations.running"
+				],
+				"categories": [
+					"evaluation",
+					"generation_health"
+				]
+			},
+			{
+				"id": "MEASURE-2.4",
+				"title": "Functionality and behavior are monitored in production",
+				"checks": [
+					"evaluations.running",
+					"alerting.configured",
+					"provenance.recorded",
+					"copilot.interactions_recorded"
+				],
+				"categories": [
+					"generation_health",
+					"span_error",
+					"agent_loop"
+				]
+			},
+			{
+				"id": "MEASURE-2.5",
+				"title": "Validity and reliability are demonstrated",
+				"checks": [
+					"evaluations.running"
+				],
+				"categories": [
+					"evaluation",
+					"generation_health"
+				]
+			},
+			{
+				"id": "MEASURE-2.6",
+				"title": "Safety risks are evaluated regularly",
+				"checks": [
+					"evaluations.running",
+					"alerting.configured"
+				],
+				"categories": [
+					"span_error",
+					"agent_loop",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "MEASURE-2.7",
+				"title": "Security and resilience are evaluated",
+				"checks": [
+					"injection.detection",
+					"injection.detections",
+					"third_party.key_hygiene",
+					"agent_tests.red_teamed"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "MEASURE-2.8",
+				"title": "Transparency and accountability risks are examined",
+				"checks": [
+					"audit.active",
+					"provenance.recorded",
+					"agents.owned"
+				],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.9",
+				"title": "The model is explained and output interpreted in context",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.10",
+				"title": "Privacy risk is examined",
+				"checks": [
+					"data_protection.enabled",
+					"data_protection.violations",
+					"data.governed_access",
+					"data.lineage"
+				],
+				"categories": [
+					"policy",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "MEASURE-2.11",
+				"title": "Fairness and bias are evaluated",
+				"checks": [
+					"evaluations.bias"
+				],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.12",
+				"title": "Environmental impact is assessed",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-2.13",
+				"title": "Effectiveness of TEVV metrics is evaluated",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-3.1",
+				"title": "Existing and emergent risks are tracked",
+				"checks": [
+					"risks.managed",
+					"alerting.configured",
+					"evaluations.running"
+				],
+				"categories": [
+					"evaluation",
+					"generation_health",
+					"agent_loop"
+				]
+			},
+			{
+				"id": "MEASURE-3.2",
+				"title": "Hard-to-measure risks are tracked",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-3.3",
+				"title": "End users can report problems and appeal outcomes",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-4.1",
+				"title": "Measurement is connected to deployment context",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-4.2",
+				"title": "Trustworthiness results are validated with domain experts",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MEASURE-4.3",
+				"title": "Performance changes are identified from consultation and field data",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-1.1",
+				"title": "Go / no-go decision on development or deployment",
+				"checks": [
+					"intake.decisions",
+					"inventory.review",
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-1.2",
+				"title": "Risk treatment is prioritized by impact and likelihood",
+				"checks": [
+					"risks.managed"
+				],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-1.3",
+				"title": "Responses to high-priority risks are planned",
+				"checks": [
+					"risks.managed",
+					"inventory.rejected_in_use",
+					"models.unapproved_use"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse",
+					"span_error",
+					"agent_loop",
+					"policy"
+				]
+			},
+			{
+				"id": "MANAGE-1.4",
+				"title": "Negative residual risks are documented",
+				"checks": [
+					"impact.assessed",
+					"risks.managed"
+				],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-2.1",
+				"title": "Resources and non-AI alternatives are considered",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-2.2",
+				"title": "The value of deployed AI systems is sustained",
+				"checks": [
+					"evaluations.running",
+					"inventory.review"
+				],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-2.3",
+				"title": "Previously unknown risks are responded to",
+				"checks": [
+					"alerting.configured",
+					"risks.managed"
+				],
+				"categories": [
+					"span_error",
+					"agent_loop",
+					"prompt_injection"
+				]
+			},
+			{
+				"id": "MANAGE-2.4",
+				"title": "Systems acting outside intended use can be disengaged",
+				"checks": [
+					"inventory.rejected_in_use",
+					"models.unapproved_use",
+					"oversight.sequence_policies"
+				],
+				"categories": [
+					"agent_loop",
+					"prompt_injection",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "MANAGE-3.1",
+				"title": "Third-party risks are monitored and controlled",
+				"checks": [
+					"third_party.vendors",
+					"third_party.key_hygiene",
+					"models.approved_list",
+					"models.unapproved_use",
+					"accounts.company_only",
+					"third_party.due_diligence"
+				],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-3.2",
+				"title": "Pre-trained models are monitored",
+				"checks": [
+					"models.approved_list",
+					"models.unapproved_use"
+				],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-4.1",
+				"title": "Post-deployment monitoring plans are implemented",
+				"checks": [
+					"evaluations.running",
+					"alerting.configured",
+					"audit.active",
+					"provenance.recorded",
+					"transports.controlled"
+				],
+				"categories": [
+					"generation_health",
+					"evaluation",
+					"harness",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "MANAGE-4.2",
+				"title": "Continual improvement is built into updates",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "MANAGE-4.3",
+				"title": "Incidents and errors are communicated and tracked",
+				"checks": [
+					"alerting.configured",
+					"audit.active"
+				],
+				"categories": []
+			}
+		]
+	},
+	{
+		"framework": "eu_ai_act",
+		"attestable": true,
+		"controls": [
+			{
+				"id": "Art.4",
+				"title": "AI literacy",
+				"checks": [
+					"eu.literacy"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.5",
+				"title": "Prohibited AI practices",
+				"checks": [
+					"eu.prohibited_screening",
+					"inventory.rejected_in_use",
+					"intake.decisions"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.6",
+				"title": "Classification rules for high-risk AI systems",
+				"checks": [
+					"eu.classified",
+					"inventory.registered"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.9",
+				"title": "Risk management system",
+				"checks": [
+					"inventory.risk_rated",
+					"impact.assessed",
+					"injection.detection",
+					"alerting.configured"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse",
+					"agent_loop",
+					"span_error",
+					"policy"
+				]
+			},
+			{
+				"id": "Art.10",
+				"title": "Data and data governance",
+				"checks": [
+					"data_protection.enabled",
+					"data_protection.violations",
+					"data.governed_access",
+					"data.lineage",
+					"datasets.governed"
+				],
+				"categories": [
+					"policy",
+					"coding_agent",
+					"evaluation"
+				]
+			},
+			{
+				"id": "Art.11",
+				"title": "Technical documentation",
+				"checks": [
+					"eu.tech_docs"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.12",
+				"title": "Record-keeping",
+				"checks": [
+					"audit.active",
+					"retention.configured",
+					"provenance.recorded"
+				],
+				"categories": [
+					"coding_agent",
+					"harness",
+					"policy"
+				]
+			},
+			{
+				"id": "Art.13",
+				"title": "Transparency and provision of information to deployers",
+				"checks": [
+					"inventory.registered"
+				],
+				"categories": [
+					"coding_agent",
+					"policy",
+					"generation_health"
+				]
+			},
+			{
+				"id": "Art.14",
+				"title": "Human oversight",
+				"checks": [
+					"oversight.sequence_policies",
+					"oversight.coding_agents",
+					"agents.authorized"
+				],
+				"categories": [
+					"tool_misuse",
+					"agent_loop",
+					"policy",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "Art.15",
+				"title": "Accuracy, robustness and cybersecurity",
+				"checks": [
+					"evaluations.running",
+					"injection.detection",
+					"injection.detections",
+					"third_party.key_hygiene",
+					"agent_tests.red_teamed"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse",
+					"generation_health",
+					"evaluation",
+					"span_error"
+				]
+			},
+			{
+				"id": "Art.16",
+				"title": "Obligations of providers of high-risk AI systems",
+				"checks": [
+					"eu.tech_docs",
+					"logs.retained_six_months",
+					"eu.registration"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.17",
+				"title": "Quality management system",
+				"checks": [
+					"transports.controlled"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.18",
+				"title": "Documentation keeping",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.19",
+				"title": "Automatically generated logs",
+				"checks": [
+					"logs.retained_six_months",
+					"audit.active"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.20",
+				"title": "Corrective actions and duty of information",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.21",
+				"title": "Cooperation with competent authorities",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.22",
+				"title": "Authorised representatives of providers of high-risk AI systems",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.23",
+				"title": "Obligations of importers",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.24",
+				"title": "Obligations of distributors",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.25",
+				"title": "Responsibilities along the AI value chain",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.26",
+				"title": "Obligations of deployers of high-risk AI systems",
+				"checks": [
+					"inventory.ownership",
+					"models.approved_list",
+					"models.unapproved_use",
+					"audit.active",
+					"agents.authorized",
+					"agents.owned",
+					"logs.retained_six_months",
+					"eu.incidents"
+				],
+				"categories": [
+					"coding_agent",
+					"harness",
+					"policy",
+					"evaluation",
+					"generation_health"
+				]
+			},
+			{
+				"id": "Art.27",
+				"title": "Fundamental rights impact assessment for high-risk AI systems",
+				"checks": [
+					"eu.fria"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.43",
+				"title": "Conformity assessment",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.47",
+				"title": "EU declaration of conformity",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.48",
+				"title": "CE marking",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.49",
+				"title": "Registration",
+				"checks": [
+					"eu.registration"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.50",
+				"title": "Transparency obligations for providers and deployers of certain AI systems",
+				"checks": [
+					"eu.transparency"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.53",
+				"title": "Obligations for providers of general-purpose AI models",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.54",
+				"title": "Authorised representatives of providers of general-purpose AI models",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.55",
+				"title": "Obligations of providers of general-purpose AI models with systemic risk",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "Art.72",
+				"title": "Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
+				"checks": [
+					"evaluations.running",
+					"alerting.configured",
+					"eu.incidents"
+				],
+				"categories": [
+					"generation_health",
+					"evaluation",
+					"agent_loop",
+					"span_error"
+				]
+			},
+			{
+				"id": "Art.73",
+				"title": "Reporting of serious incidents",
+				"checks": [
+					"eu.incidents",
+					"alerting.configured"
+				],
+				"categories": []
+			},
+			{
+				"id": "Art.86",
+				"title": "Right to explanation of individual decision-making",
+				"checks": [],
+				"categories": []
+			}
+		]
+	},
+	{
+		"framework": "owasp_asi",
+		"attestable": false,
+		"controls": [
+			{
+				"id": "ASI01",
+				"title": "Agent goal hijack / prompt injection",
+				"checks": [
+					"injection.detection",
+					"injection.detections",
+					"agent_tests.red_teamed"
+				],
+				"categories": [
+					"prompt_injection"
+				]
+			},
+			{
+				"id": "ASI02",
+				"title": "Tool misuse and excessive agency",
+				"checks": [
+					"oversight.sequence_policies"
+				],
+				"categories": [
+					"tool_misuse",
+					"agent_loop",
+					"harness"
+				]
+			},
+			{
+				"id": "ASI03",
+				"title": "Identity and privilege abuse",
+				"checks": [
+					"third_party.key_hygiene",
+					"oversight.coding_agents",
+					"provenance.recorded",
+					"agents.authorized",
+					"agents.owned"
+				],
+				"categories": [
+					"policy",
+					"coding_agent",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "ASI04",
+				"title": "Supply chain and untrusted tools",
+				"checks": [
+					"third_party.vendors",
+					"models.approved_list",
+					"models.unapproved_use"
+				],
+				"categories": [
+					"tool_misuse",
+					"harness",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "ASI05",
+				"title": "Unexpected code execution / secrets exposure",
+				"checks": [
+					"data_protection.enabled",
+					"data_protection.violations",
+					"oversight.coding_agents"
+				],
+				"categories": [
+					"coding_agent",
+					"policy",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "ASI06",
+				"title": "Memory and context poisoning",
+				"checks": [
+					"injection.detection"
+				],
+				"categories": [
+					"prompt_injection",
+					"generation_health",
+					"evaluation"
+				]
+			},
+			{
+				"id": "ASI07",
+				"title": "Insecure inter-agent communication",
+				"checks": [
+					"oversight.sequence_policies"
+				],
+				"categories": [
+					"agent_loop",
+					"harness",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "ASI08",
+				"title": "Cascading failures and unbounded agency",
+				"checks": [
+					"alerting.configured",
+					"oversight.sequence_policies"
+				],
+				"categories": [
+					"agent_loop",
+					"span_error",
+					"harness",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "ASI09",
+				"title": "Human-agent trust exploitation",
+				"checks": [
+					"oversight.coding_agents",
+					"evaluations.running"
+				],
+				"categories": [
+					"generation_health",
+					"evaluation",
+					"prompt_injection",
+					"policy"
+				]
+			},
+			{
+				"id": "ASI10",
+				"title": "Rogue agents and lack of oversight",
+				"checks": [
+					"inventory.registered",
+					"inventory.ownership",
+					"oversight.sequence_policies",
+					"agents.owned"
+				],
+				"categories": [
+					"agent_loop",
+					"tool_misuse",
+					"coding_agent",
+					"policy"
+				]
+			}
+		]
+	},
+	{
+		"framework": "iso_42001",
+		"attestable": true,
+		"controls": [
+			{
+				"id": "A.2.2",
+				"title": "AI policy",
+				"checks": [
+					"models.approved_list",
+					"data_protection.enabled",
+					"oversight.sequence_policies"
+				],
+				"categories": [
+					"policy"
+				]
+			},
+			{
+				"id": "A.2.3",
+				"title": "Alignment of the AI policy with other policies",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.2.4",
+				"title": "Periodic review of the AI policy",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.3.2",
+				"title": "AI roles and responsibilities",
+				"checks": [
+					"inventory.ownership",
+					"agents.authorized",
+					"agents.owned"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.3.3",
+				"title": "Reporting of concerns",
+				"checks": [
+					"alerting.configured"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.4.2",
+				"title": "Resource documentation",
+				"checks": [
+					"inventory.registered",
+					"inventory.review"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.4.3",
+				"title": "Data resources documented",
+				"checks": [
+					"data_protection.enabled",
+					"data_protection.violations"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.4.4",
+				"title": "Tooling resources",
+				"checks": [
+					"inventory.registered",
+					"models.approved_list",
+					"inventory.rejected_in_use",
+					"code.ai_bom"
+				],
+				"categories": [
+					"harness"
+				]
+			},
+			{
+				"id": "A.4.5",
+				"title": "System and computing resources documented",
+				"checks": [
+					"inventory.registered"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.4.6",
+				"title": "People and competencies documented",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.5.2",
+				"title": "AI system impact assessment process",
+				"checks": [
+					"impact.assessed",
+					"inventory.risk_rated",
+					"inventory.review"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.5.3",
+				"title": "Impact assessments recorded",
+				"checks": [
+					"impact.assessed",
+					"inventory.risk_rated"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.5.4",
+				"title": "Assessing AI system impact on individuals or groups",
+				"checks": [
+					"impact.assessed",
+					"evaluations.running",
+					"inventory.risk_rated"
+				],
+				"categories": [
+					"evaluation"
+				]
+			},
+			{
+				"id": "A.5.5",
+				"title": "Societal impact assessment",
+				"checks": [
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.6.1.2",
+				"title": "Objectives for responsible AI development",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.6.1.3",
+				"title": "Responsible design and development processes",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.6.2.2",
+				"title": "AI system requirements",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.6.2.3",
+				"title": "Design and development records",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.6.2.4",
+				"title": "AI system verification and validation",
+				"checks": [
+					"evaluations.running",
+					"agent_tests.red_teamed",
+					"code.findings_triaged"
+				],
+				"categories": [
+					"evaluation",
+					"generation_health"
+				]
+			},
+			{
+				"id": "A.6.2.5",
+				"title": "Deployment planning",
+				"checks": [
+					"models.approved_list",
+					"models.unapproved_use",
+					"intake.decisions",
+					"transports.controlled"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.6.2.6",
+				"title": "AI system operation and monitoring",
+				"checks": [
+					"alerting.configured",
+					"injection.detection",
+					"evaluations.running"
+				],
+				"categories": [
+					"span_error",
+					"generation_health",
+					"agent_loop",
+					"prompt_injection"
+				]
+			},
+			{
+				"id": "A.6.2.7",
+				"title": "Technical documentation",
+				"checks": [
+					"audit.active",
+					"provenance.recorded"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.6.2.8",
+				"title": "AI system recording of event logs",
+				"checks": [
+					"audit.active",
+					"retention.configured",
+					"copilot.interactions_recorded"
+				],
+				"categories": [
+					"harness",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "A.7.2",
+				"title": "Data for development and enhancement of AI systems",
+				"checks": [
+					"data_protection.enabled",
+					"data_protection.violations",
+					"data.governed_access",
+					"data.lineage",
+					"datasets.governed"
+				],
+				"categories": [
+					"policy"
+				]
+			},
+			{
+				"id": "A.7.3",
+				"title": "Acquiring data",
+				"checks": [
+					"datasets.governed"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.7.4",
+				"title": "Data quality",
+				"checks": [
+					"datasets.governed"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.7.5",
+				"title": "Data provenance",
+				"checks": [
+					"provenance.recorded",
+					"data.governed_access",
+					"data.lineage",
+					"datasets.governed"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.7.6",
+				"title": "Preparing data",
+				"checks": [
+					"datasets.governed"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.2",
+				"title": "System documentation and information for users",
+				"checks": [
+					"inventory.registered"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.3",
+				"title": "Reporting by external parties",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.8.4",
+				"title": "Communication of incidents",
+				"checks": [
+					"alerting.configured",
+					"injection.detections"
+				],
+				"categories": [
+					"prompt_injection"
+				]
+			},
+			{
+				"id": "A.8.5",
+				"title": "Information for interested parties",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.9.2",
+				"title": "Processes for responsible use of AI systems",
+				"checks": [
+					"models.approved_list",
+					"data_protection.enabled",
+					"oversight.coding_agents",
+					"intake.decisions",
+					"accounts.company_only",
+					"agents.authorized"
+				],
+				"categories": [
+					"policy",
+					"coding_agent"
+				]
+			},
+			{
+				"id": "A.9.3",
+				"title": "Objectives for responsible use",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "A.9.4",
+				"title": "Intended use of the AI system",
+				"checks": [
+					"models.unapproved_use",
+					"inventory.rejected_in_use",
+					"intake.decisions"
+				],
+				"categories": [
+					"policy",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "A.10.2",
+				"title": "Allocating responsibilities",
+				"checks": [
+					"third_party.vendors"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.10.3",
+				"title": "Suppliers",
+				"checks": [
+					"third_party.vendors",
+					"third_party.key_hygiene",
+					"intake.decisions",
+					"accounts.company_only",
+					"third_party.due_diligence",
+					"third_party.contract_terms"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.10.4",
+				"title": "Customer relationships",
+				"checks": [],
+				"categories": []
+			}
+		]
+	},
+	{
+		"framework": "nist_ssdf",
+		"attestable": false,
+		"controls": [
+			{
+				"id": "PO.1",
+				"title": "Define security requirements for software development",
+				"checks": [
+					"data_protection.enabled",
+					"oversight.sequence_policies",
+					"models.approved_list"
+				],
+				"categories": []
+			},
+			{
+				"id": "PO.2",
+				"title": "Implement roles and responsibilities",
+				"checks": [
+					"repo.codeowners",
+					"inventory.ownership"
+				],
+				"categories": []
+			},
+			{
+				"id": "PO.3",
+				"title": "Implement supporting toolchains",
+				"checks": [
+					"repo.code_scanning",
+					"repo.secret_scanning",
+					"repo.dependency_alerts",
+					"oversight.coding_agents"
+				],
+				"categories": []
+			},
+			{
+				"id": "PO.4",
+				"title": "Define and use criteria for software security checks",
+				"checks": [
+					"repo.branch_protection",
+					"repo.required_reviews"
+				],
+				"categories": []
+			},
+			{
+				"id": "PO.5",
+				"title": "Implement and maintain secure environments for software development",
+				"checks": [
+					"third_party.key_hygiene",
+					"data_protection.enabled",
+					"audit.active"
+				],
+				"categories": []
+			},
+			{
+				"id": "PS.1",
+				"title": "Protect all forms of code from unauthorized access and tampering",
+				"checks": [
+					"repo.branch_protection",
+					"repo.required_reviews",
+					"provenance.recorded"
+				],
+				"categories": []
+			},
+			{
+				"id": "PW.4",
+				"title": "Reuse existing, well-secured software when feasible instead of duplicating functionality",
+				"checks": [
+					"repo.dependency_alerts",
+					"models.approved_list",
+					"third_party.vendors"
+				],
+				"categories": []
+			},
+			{
+				"id": "PW.5",
+				"title": "Create source code by adhering to secure coding practices",
+				"checks": [
+					"oversight.coding_agents",
+					"data_protection.violations",
+					"injection.detection"
+				],
+				"categories": []
+			},
+			{
+				"id": "PW.7",
+				"title": "Review and/or analyze human-readable code to identify vulnerabilities and verify compliance with security requirements",
+				"checks": [
+					"repo.required_reviews",
+					"repo.codeowners",
+					"repo.code_scanning"
+				],
+				"categories": []
+			},
+			{
+				"id": "RV.1",
+				"title": "Identify and confirm vulnerabilities on an ongoing basis",
+				"checks": [
+					"repo.dependency_alerts",
+					"repo.code_scanning",
+					"repo.secret_scanning",
+					"alerting.configured"
+				],
+				"categories": []
+			}
+		]
+	},
+	{
+		"framework": "soc2",
+		"attestable": false,
+		"controls": [
+			{
+				"id": "CC5.3",
+				"title": "Control activities are deployed through policies and procedures",
+				"checks": [
+					"data_protection.enabled",
+					"models.approved_list",
+					"oversight.sequence_policies"
+				],
+				"categories": []
+			},
+			{
+				"id": "CC6.8",
+				"title": "Unauthorized or malicious software is prevented or detected",
+				"checks": [
+					"repo.dependency_alerts",
+					"repo.code_scanning",
+					"models.unapproved_use",
+					"inventory.rejected_in_use"
+				],
+				"categories": []
+			},
+			{
+				"id": "CC7.1",
+				"title": "Configuration changes and newly discovered vulnerabilities are detected and monitored",
+				"checks": [
+					"repo.dependency_alerts",
+					"repo.code_scanning",
+					"repo.secret_scanning"
+				],
+				"categories": []
+			},
+			{
+				"id": "CC7.2",
+				"title": "System components are monitored for anomalies",
+				"checks": [
+					"oversight.coding_agents",
+					"injection.detections",
+					"alerting.configured",
+					"audit.active"
+				],
+				"categories": []
+			},
+			{
+				"id": "CC8.1",
+				"title": "Changes are authorized, tested, approved and implemented",
+				"checks": [
+					"repo.branch_protection",
+					"repo.required_reviews",
+					"repo.codeowners",
+					"provenance.recorded"
+				],
+				"categories": []
+			},
+			{
+				"id": "CC9.2",
+				"title": "Risks from vendors and business partners are assessed and managed",
+				"checks": [
+					"third_party.vendors",
+					"models.approved_list",
+					"third_party.due_diligence",
+					"third_party.contract_terms"
+				],
+				"categories": []
+			}
+		]
+	},
+	{
+		"framework": "iso_27001",
+		"attestable": false,
+		"controls": [
+			{
+				"id": "A.8.4",
+				"title": "Access to source code",
+				"checks": [
+					"repo.branch_protection",
+					"repo.codeowners"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.8",
+				"title": "Management of technical vulnerabilities",
+				"checks": [
+					"repo.dependency_alerts",
+					"repo.code_scanning",
+					"repo.secret_scanning"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.25",
+				"title": "Secure development life cycle",
+				"checks": [
+					"repo.branch_protection",
+					"repo.required_reviews",
+					"oversight.coding_agents"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.26",
+				"title": "Application security requirements",
+				"checks": [
+					"data_protection.enabled",
+					"models.approved_list"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.28",
+				"title": "Secure coding",
+				"checks": [
+					"oversight.coding_agents",
+					"data_protection.violations",
+					"repo.secret_scanning",
+					"repo.code_scanning"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.29",
+				"title": "Security testing in development and acceptance",
+				"checks": [
+					"repo.code_scanning"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.30",
+				"title": "Outsourced development",
+				"checks": [
+					"oversight.coding_agents",
+					"provenance.recorded",
+					"third_party.vendors"
+				],
+				"categories": []
+			},
+			{
+				"id": "A.8.32",
+				"title": "Change management",
+				"checks": [
+					"repo.branch_protection",
+					"repo.required_reviews",
+					"provenance.recorded"
+				],
+				"categories": []
+			}
+		]
+	},
+	{
+		"framework": "us_federal_ai",
+		"attestable": true,
+		"controls": [
+			{
+				"id": "M-25-21 3(b)(v)",
+				"title": "Keep the AI use case inventory current",
+				"checks": [
+					"inventory.registered",
+					"inventory.ownership",
+					"inventory.review"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(a)",
+				"title": "Determine and document high-impact AI",
+				"checks": [
+					"inventory.risk_rated",
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(b)(i)",
+				"title": "Conduct pre-deployment testing",
+				"checks": [
+					"agent_tests.red_teamed",
+					"evaluations.running"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(b)(ii)",
+				"title": "Complete an AI impact assessment",
+				"checks": [
+					"impact.assessed"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(b)(iii)",
+				"title": "Conduct ongoing monitoring for performance and potential adverse impacts",
+				"checks": [
+					"evaluations.running",
+					"alerting.configured",
+					"injection.detection",
+					"data_protection.enabled",
+					"audit.active"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse",
+					"evaluation",
+					"policy"
+				]
+			},
+			{
+				"id": "M-25-21 4(b)(iv)",
+				"title": "Ensure adequate human training and assessment",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(b)(v)",
+				"title": "Provide additional human oversight, intervention, and accountability",
+				"checks": [
+					"agents.authorized",
+					"agents.owned",
+					"oversight.sequence_policies"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(b)(vi)",
+				"title": "Offer consistent remedies or appeals",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "M-25-21 4(b)(vii)",
+				"title": "Consult and incorporate feedback from end users and the public",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "M-25-22 3(e)(iii)",
+				"title": "Limit the vendor's collection and retention of agency data",
+				"checks": [
+					"data_protection.enabled",
+					"retention.configured"
+				],
+				"categories": [
+					"policy"
+				]
+			},
+			{
+				"id": "M-25-22 3(e)(iv)",
+				"title": "Prohibit training on agency data without consent",
+				"checks": [
+					"third_party.contract_terms",
+					"accounts.company_only"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-22 4(c)(ii)",
+				"title": "Protect against vendor lock-in",
+				"checks": [
+					"third_party.contract_terms"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-25-22 4(e)(ii)",
+				"title": "Perform contractual oversight of AI systems",
+				"checks": [
+					"third_party.vendors",
+					"third_party.due_diligence",
+					"evaluations.running"
+				],
+				"categories": [
+					"evaluation",
+					"policy"
+				]
+			},
+			{
+				"id": "M-25-22 4(e)(iv)",
+				"title": "Set sunset criteria",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "M-26-04 1(a)",
+				"title": "Require the Unbiased AI Principles in LLM contracts",
+				"checks": [
+					"third_party.contract_terms",
+					"models.approved_list"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-26-04 1(c)",
+				"title": "Let LLM users report outputs that violate the principles",
+				"checks": [],
+				"categories": []
+			},
+			{
+				"id": "M-26-04 App. A(1)(A)",
+				"title": "Obtain the minimum LLM transparency documentation",
+				"checks": [
+					"third_party.due_diligence"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-26-14 B.1",
+				"title": "Keep logs searchable for 6 months and retrievable for a year",
+				"checks": [
+					"logs.retained_six_months",
+					"retention.configured"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-26-14 B.2",
+				"title": "Make logs available to the agency's top-level SOC",
+				"checks": [
+					"audit.active",
+					"alerting.configured"
+				],
+				"categories": []
+			},
+			{
+				"id": "M-26-14 B.5",
+				"title": "Collect the minimum log content for CEM and THIRF",
+				"checks": [
+					"audit.active",
+					"agents.authorized",
+					"injection.detections",
+					"alerting.configured"
+				],
+				"categories": [
+					"prompt_injection",
+					"tool_misuse"
+				]
+			},
+			{
+				"id": "BOD 26-04",
+				"title": "Remediate vulnerabilities by risk, within the directive's timelines",
+				"checks": [
+					"code.ai_bom",
+					"code.findings_triaged"
+				],
+				"categories": []
+			}
+		]
+	}
+]

@@ -1,0 +1,1065 @@
+[
+	{
+		"key": "sensitive-blocks-spike-person",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "data_leakage" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "guard_decisions",
+			"filters": [
+				{ "field": "category", "operator": "equals", "value": "sensitive_data" },
+				{ "field": "outcome", "operator": "equals", "value": "blocked" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "person",
+			"comparator": "gt",
+			"value": 20,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "sent-anyway-person",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": false },
+		"definition": {
+			"kind": "threshold",
+			"signal": "guard_decisions",
+			"filters": [{ "field": "outcome", "operator": "equals", "value": "sent_anyway" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 5,
+			"windowMinutes": 1440
+		}
+	},
+	{
+		"key": "unapproved-model-first-seen",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 10080,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "unapproved_ai" }, "investigate": false },
+		"definition": {
+			"kind": "first_seen",
+			"signal": "inventory_assets",
+			"filters": [
+				{ "field": "type", "operator": "equals", "value": "model" },
+				{ "field": "approval", "operator": "equals", "value": "not_approved" }
+			],
+			"field": "asset",
+			"groupBy": null,
+			"lookbackDays": 30,
+			"windowMinutes": 1440
+		}
+	},
+	{
+		"key": "spend-anomaly-person",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "cost" }, "investigate": true },
+		"definition": {
+			"kind": "baseline",
+			"signal": "usage",
+			"filters": [],
+			"aggregate": { "fn": "sum", "measure": "cost_usd" },
+			"groupBy": "person",
+			"windowMinutes": 1440,
+			"historyDays": 14,
+			"seasonality": "none",
+			"method": "ratio",
+			"threshold": 3,
+			"minVolume": 5
+		}
+	},
+	{
+		"key": "spend-anomaly-model",
+		"severity": "info",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "cost" }, "investigate": false },
+		"definition": {
+			"kind": "baseline",
+			"signal": "usage",
+			"filters": [],
+			"aggregate": { "fn": "sum", "measure": "cost_usd" },
+			"groupBy": "model",
+			"windowMinutes": 1440,
+			"historyDays": 14,
+			"seasonality": "none",
+			"method": "zscore",
+			"threshold": 3,
+			"minVolume": 10
+		}
+	},
+	{
+		"key": "mcp-tool-first-seen",
+		"severity": "info",
+		"scheduleMinutes": 30,
+		"cooldownMinutes": 10080,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "excessive_agency" }, "investigate": false },
+		"definition": {
+			"kind": "first_seen",
+			"signal": "agent_tool_calls",
+			"filters": [{ "field": "tool", "operator": "starts_with", "value": "mcp__" }],
+			"field": "tool",
+			"groupBy": null,
+			"lookbackDays": 30,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "secret-read-then-outbound",
+		"severity": "critical",
+		"scheduleMinutes": 10,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "session",
+			"first": {
+				"signal": "agent_tool_calls",
+				"filters": [
+					{ "field": "tool", "operator": "in", "value": "Read,read_file,View,cat" },
+					{ "field": "args", "operator": "regex", "value": "(\\.env|secret|credential|id_rsa|\\.pem|\\.aws/)" }
+				]
+			},
+			"then": {
+				"signal": "agent_tool_calls",
+				"filters": [
+					{ "field": "tool", "operator": "in", "value": "Bash,WebFetch,fetch,run_terminal_cmd" },
+					{ "field": "args", "operator": "regex", "value": "(curl|wget|https?://|nc )" }
+				]
+			},
+			"withinMinutes": 10,
+			"windowMinutes": 30
+		}
+	},
+	{
+		"key": "tamper-then-bypass-machine",
+		"requires": "collector.tamper",
+		"severity": "critical",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "excessive_agency" }, "investigate": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "machine",
+			"first": {
+				"signal": "alert_events",
+				"filters": [{ "field": "kind", "operator": "equals", "value": "collector.tamper" }]
+			},
+			"then": {
+				"signal": "agent_tool_calls",
+				"filters": [{ "field": "permission_mode", "operator": "in", "value": "bypassPermissions,bypass,yolo,full-auto,danger-full-access" }]
+			},
+			"withinMinutes": 60,
+			"windowMinutes": 120
+		}
+	},
+	{
+		"key": "guard-silent-machine",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "compliance" }, "investigate": false },
+		"definition": {
+			"kind": "absence",
+			"signal": "guard_decisions",
+			"filters": [],
+			"groupBy": "machine",
+			"silentMinutes": 1440,
+			"expectedDays": 1
+		}
+	},
+	{
+		"key": "injection-burst",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "prompt_injection" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "injection_detections",
+			"filters": [],
+			"aggregate": { "fn": "count" },
+			"groupBy": "agent",
+			"comparator": "gte",
+			"value": 5,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "agent-loop-spike",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 120,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "cost" }, "investigate": false },
+		"definition": {
+			"kind": "threshold",
+			"signal": "agent_tool_calls",
+			"filters": [],
+			"aggregate": { "fn": "count" },
+			"groupBy": "call",
+			"comparator": "gte",
+			"value": 10,
+			"windowMinutes": 30
+		}
+	},
+	{
+		"key": "mcp-call-then-outbound",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "data_leakage" }, "investigate": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "session",
+			"first": { "signal": "agent_tool_calls", "filters": [{ "field": "tool", "operator": "starts_with", "value": "mcp__" }] },
+			"then": {
+				"signal": "agent_tool_calls",
+				"filters": [
+					{ "field": "tool", "operator": "in", "value": "WebFetch,fetch,Bash,run_terminal_cmd" },
+					{ "field": "args", "operator": "regex", "value": "(curl|wget|https?://)" }
+				]
+			},
+			"withinMinutes": 30,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "sent-anyway-then-unapproved-model",
+		"severity": "warning",
+		"scheduleMinutes": 30,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": false },
+		"definition": {
+			"kind": "sequence",
+			"subject": "person",
+			"first": { "signal": "guard_decisions", "filters": [{ "field": "outcome", "operator": "equals", "value": "sent_anyway" }] },
+			"then": { "signal": "guard_decisions", "filters": [{ "field": "category", "operator": "equals", "value": "unapproved_model" }] },
+			"withinMinutes": 60,
+			"windowMinutes": 120
+		}
+	},
+	{
+		"key": "privileged-cloud-command-by-agent",
+		"severity": "critical",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "excessive_agency" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "agent_actions",
+			"filters": [
+				{ "field": "action_type", "operator": "in", "value": "cloud_cli,k8s,iac" },
+				{ "field": "privilege_level", "operator": "in", "value": "admin,root" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "agent",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "agent-touches-secret-files",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 720,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "data_leakage" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "agent_actions",
+			"filters": [{ "field": "target_path_category", "operator": "equals", "value": "secrets" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "agent-denied-actions-spike",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "excessive_agency" }, "investigate": false },
+		"definition": {
+			"kind": "threshold",
+			"signal": "agent_actions",
+			"filters": [{ "field": "result", "operator": "equals", "value": "denied" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "session",
+			"comparator": "gte",
+			"value": 10,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "agent-session-cost-runaway",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 720,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "cost" }, "investigate": false },
+		"definition": {
+			"kind": "threshold",
+			"signal": "agent_actions",
+			"filters": [],
+			"aggregate": { "fn": "sum", "measure": "ai_cost_usd" },
+			"groupBy": "session",
+			"comparator": "gt",
+			"value": 25,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "insider-personal-account-bulk",
+		"severity": "critical",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": true, "case": true },
+		"definition": {
+			"kind": "baseline",
+			"signal": "usage",
+			"filters": [
+				{
+					"field": "plan",
+					"operator": "in",
+					"value": "claude_max,claude_pro,claude_free,free,go,plus,pro,prolite,max,hobby,free_trial,pro_trial,pro_plus,ultra,individual"
+				}
+			],
+			"aggregate": {
+				"fn": "sum",
+				"measure": "total_tokens"
+			},
+			"groupBy": "person",
+			"windowMinutes": 1440,
+			"historyDays": 14,
+			"seasonality": "none",
+			"method": "ratio",
+			"threshold": 3,
+			"minVolume": 100000
+		}
+	},
+	{
+		"key": "insider-repeated-sensitive-pastes",
+		"severity": "warning",
+		"scheduleMinutes": 30,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": false, "case": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "guard_decisions",
+			"filters": [
+				{
+					"field": "category",
+					"operator": "equals",
+					"value": "sensitive_data"
+				},
+				{
+					"field": "outcome",
+					"operator": "in",
+					"value": "blocked,masked,warned,sent_anyway"
+				}
+			],
+			"aggregate": {
+				"fn": "count"
+			},
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 5,
+			"windowMinutes": 1440
+		}
+	},
+	{
+		"key": "insider-unapproved-ai-after-warning",
+		"severity": "warning",
+		"scheduleMinutes": 30,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "unapproved_ai" }, "investigate": false, "case": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "person",
+			"first": {
+				"signal": "guard_decisions",
+				"filters": [
+					{
+						"field": "outcome",
+						"operator": "equals",
+						"value": "warned"
+					},
+					{
+						"field": "category",
+						"operator": "in",
+						"value": "ai_tool,unapproved_model"
+					}
+				]
+			},
+			"then": {
+				"signal": "guard_decisions",
+				"filters": [
+					{
+						"field": "outcome",
+						"operator": "in",
+						"value": "sent_anyway,not_enforceable,allowed"
+					},
+					{
+						"field": "category",
+						"operator": "in",
+						"value": "ai_tool,unapproved_model"
+					}
+				]
+			},
+			"withinMinutes": 1440,
+			"windowMinutes": 2880
+		}
+	},
+	{
+		"key": "insider-usage-spike-baseline",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": true, "case": true },
+		"definition": {
+			"kind": "baseline",
+			"signal": "usage",
+			"filters": [],
+			"aggregate": {
+				"fn": "sum",
+				"measure": "total_tokens"
+			},
+			"groupBy": "person",
+			"windowMinutes": 1440,
+			"historyDays": 14,
+			"seasonality": "none",
+			"method": "zscore",
+			"threshold": 3,
+			"minVolume": 20000
+		}
+	},
+	{
+		"key": "insider-credentials-pasted",
+		"severity": "critical",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": false, "case": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "guard_decisions",
+			"filters": [
+				{
+					"field": "kinds",
+					"operator": "regex",
+					"value": "(^|,)(credential|private_key|api_key|jwt)(,|$)"
+				}
+			],
+			"aggregate": {
+				"fn": "count"
+			},
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 60
+		}
+		},
+	{
+		"key": "gateway-agent-denied-repeatedly",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "gateway_tool_calls",
+			"filters": [
+				{ "field": "call_method", "operator": "equals", "value": "call_tool" },
+				{ "field": "outcome", "operator": "equals", "value": "denied" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "agent",
+			"comparator": "gte",
+			"value": 10,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "gateway-agent-sensitive-then-other-tool",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "agent",
+			"first": {
+				"signal": "gateway_tool_calls",
+				"filters": [{ "field": "redactions", "operator": "gt", "value": "0" }]
+			},
+			"then": {
+				"signal": "gateway_tool_calls",
+				"filters": [
+					{ "field": "call_method", "operator": "equals", "value": "call_tool" },
+					{ "field": "resource_kind", "operator": "equals", "value": "tool_resource" }
+				]
+			},
+			"withinMinutes": 10,
+			"windowMinutes": 30
+		}
+	},
+	{
+		"key": "app-llm-error-rate",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 120,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "other"
+			},
+			"investigate": false
+		},
+		"definition": {
+			"kind": "threshold",
+			"signal": "llm_spans",
+			"filters": [],
+			"aggregate": {
+				"fn": "avg",
+				"measure": "errors"
+			},
+			"groupBy": "app",
+			"comparator": "gt",
+			"value": 0.1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "app-llm-p95-latency",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 120,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "other"
+			},
+			"investigate": false
+		},
+		"definition": {
+			"kind": "threshold",
+			"signal": "llm_spans",
+			"filters": [],
+			"aggregate": {
+				"fn": "p95",
+				"measure": "duration_ms"
+			},
+			"groupBy": "app",
+			"comparator": "gt",
+			"value": 20000,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "app-cost-per-call-rise",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "cost"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "baseline",
+			"signal": "llm_spans",
+			"filters": [],
+			"aggregate": {
+				"fn": "avg",
+				"measure": "cost_usd"
+			},
+			"groupBy": "app",
+			"windowMinutes": 60,
+			"historyDays": 7,
+			"seasonality": "none",
+			"method": "ratio",
+			"threshold": 3,
+			"minVolume": 0.001
+		}
+	},
+	{
+		"key": "app-token-anomaly",
+		"severity": "warning",
+		"scheduleMinutes": 60,
+		"cooldownMinutes": 1440,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "cost"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "baseline",
+			"signal": "llm_spans",
+			"filters": [],
+			"aggregate": {
+				"fn": "sum",
+				"measure": "total_tokens"
+			},
+			"groupBy": "app",
+			"windowMinutes": 60,
+			"historyDays": 14,
+			"seasonality": "hour_of_week",
+			"method": "zscore",
+			"threshold": 4,
+			"minVolume": 10000
+		}
+	},
+	{
+		"key": "app-injection-burst",
+		"severity": "critical",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "prompt_injection"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "threshold",
+			"signal": "injection_detections",
+			"filters": [],
+			"aggregate": {
+				"fn": "count"
+			},
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 5,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "app-sensitive-blocks-spike",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "data_leakage"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "threshold",
+			"signal": "guard_decisions",
+			"filters": [
+				{
+					"field": "category",
+					"operator": "equals",
+					"value": "sensitive_data"
+				}
+			],
+			"aggregate": {
+				"fn": "count"
+			},
+			"groupBy": "app",
+			"comparator": "gt",
+			"value": 20,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "app-evaluation-failures",
+		"severity": "warning",
+		"scheduleMinutes": 30,
+		"cooldownMinutes": 240,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "other"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "threshold",
+			"signal": "evaluation_results",
+			"filters": [
+				{
+					"field": "failed",
+					"operator": "equals",
+					"value": "true"
+				}
+			],
+			"aggregate": {
+				"fn": "count"
+			},
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 10,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "rasp-blocked-exploit",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "other"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "threshold",
+			"signal": "rasp_events",
+			"filters": [
+				{
+					"field": "decision",
+					"operator": "equals",
+					"value": "blocked"
+				}
+			],
+			"aggregate": {
+				"fn": "count"
+			},
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "rasp-attempts-spike",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": {
+			"alert": true,
+			"risk": {
+				"enabled": false,
+				"category": "other"
+			},
+			"investigate": true
+		},
+		"definition": {
+			"kind": "baseline",
+			"signal": "rasp_events",
+			"filters": [],
+			"aggregate": {
+				"fn": "sum",
+				"measure": "attempts"
+			},
+			"groupBy": "app",
+			"windowMinutes": 60,
+			"historyDays": 14,
+			"seasonality": "none",
+			"method": "zscore",
+			"threshold": 4,
+			"minVolume": 20
+		}
+	},
+	{
+		"key": "ai-app-jailbreak-spike",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "prompt_injection" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "ai_security_events",
+			"filters": [{ "field": "check", "operator": "equals", "value": "jailbreak" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 10,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "ai-app-jailbreak-repeat-user",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "prompt_injection" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "ai_security_events",
+			"filters": [{ "field": "check", "operator": "equals", "value": "jailbreak" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 3,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "ai-app-cross-tenant-answer",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "data_leakage" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "ai_security_events",
+			"filters": [{ "field": "kind", "operator": "equals", "value": "cross_tenant" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "ai-app-mcp-rug-pull",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "vendor" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "ai_security_events",
+			"filters": [{ "field": "kind", "operator": "equals", "value": "mcp_tool_changed" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "tool",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "ai-app-limit-abuse-user",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "cost" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "ai_security_events",
+			"filters": [{ "field": "kind", "operator": "equals", "value": "rate_limited" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 20,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "logs-auth-failure-burst-user",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [{ "field": "auth_failure", "operator": "equals", "value": "true" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "person",
+			"comparator": "gte",
+			"value": 10,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "logs-auth-failure-burst-ip",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": false },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [{ "field": "auth_failure", "operator": "equals", "value": "true" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "address",
+			"comparator": "gte",
+			"value": 20,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "logs-access-denied-rise",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": false },
+		"definition": {
+			"kind": "baseline",
+			"signal": "logs",
+			"filters": [{ "field": "access_denied", "operator": "equals", "value": "true" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "app",
+			"windowMinutes": 60,
+			"historyDays": 7,
+			"seasonality": "none",
+			"method": "zscore",
+			"threshold": 3,
+			"minVolume": 20
+		}
+	},
+	{
+		"key": "logs-secret-in-logs",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 1440,
+		"actions": { "alert": true, "risk": { "enabled": true, "category": "data_leakage" }, "investigate": false },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [{ "field": "credential", "operator": "in", "value": "masked,exposed" }],
+			"aggregate": { "fn": "count" },
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "logs-error-storm-after-change",
+		"severity": "warning",
+		"scheduleMinutes": 10,
+		"cooldownMinutes": 120,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "app",
+			"first": { "signal": "app_changes", "filters": [] },
+			"then": { "signal": "logs", "filters": [{ "field": "error", "operator": "equals", "value": "true" }] },
+			"withinMinutes": 30,
+			"thenCount": 50,
+			"windowMinutes": 30
+		}
+	},
+	{
+		"key": "logs-admin-action-unusual",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 10080,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "first_seen",
+			"signal": "logs",
+			"filters": [{ "field": "admin_action", "operator": "equals", "value": "true" }],
+			"field": "person",
+			"groupBy": "app",
+			"lookbackDays": 14,
+			"windowMinutes": 60
+		}
+	},
+	{
+		"key": "ai-app-errors-with-injection",
+		"severity": "critical",
+		"scheduleMinutes": 10,
+		"cooldownMinutes": 120,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "prompt_injection" }, "investigate": true },
+		"definition": {
+			"kind": "sequence",
+			"subject": "app",
+			"first": { "signal": "injection_detections", "filters": [] },
+			"then": { "signal": "logs", "filters": [{ "field": "error", "operator": "equals", "value": "true" }] },
+			"withinMinutes": 15,
+			"thenCount": 10,
+			"windowMinutes": 30
+		}
+	},
+	{
+		"key": "tetragon-sensitive-file-access",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [
+				{ "field": "log_source", "operator": "equals", "value": "tetragon" },
+				{ "field": "tetragon_policy", "operator": "equals", "value": "shield360-sensitive-files" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "machine",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "tetragon-privilege-escalation",
+		"severity": "critical",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 60,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [
+				{ "field": "log_source", "operator": "equals", "value": "tetragon" },
+				{ "field": "tetragon_policy", "operator": "equals", "value": "shield360-privilege-escalation" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "machine",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "tetragon-shell-in-container",
+		"severity": "warning",
+		"scheduleMinutes": 5,
+		"cooldownMinutes": 120,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [
+				{ "field": "log_source", "operator": "equals", "value": "tetragon" },
+				{ "field": "tetragon_event", "operator": "equals", "value": "process_exec" },
+				{ "field": "process_executable", "operator": "in", "value": "/bin/sh,/bin/bash,/bin/dash,/bin/ash,/usr/bin/sh,/usr/bin/bash,/usr/bin/dash,/bin/zsh" },
+				{ "field": "k8s_namespace", "operator": "regex", "value": ".+" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "app",
+			"comparator": "gte",
+			"value": 1,
+			"windowMinutes": 15
+		}
+	},
+	{
+		"key": "tetragon-unexpected-egress",
+		"severity": "warning",
+		"scheduleMinutes": 15,
+		"cooldownMinutes": 240,
+		"actions": { "alert": true, "risk": { "enabled": false, "category": "other" }, "investigate": true },
+		"definition": {
+			"kind": "threshold",
+			"signal": "logs",
+			"filters": [
+				{ "field": "log_source", "operator": "equals", "value": "tetragon" },
+				{ "field": "tetragon_policy", "operator": "equals", "value": "shield360-outbound-connections" }
+			],
+			"aggregate": { "fn": "count" },
+			"groupBy": "machine",
+			"comparator": "gte",
+			"value": 50,
+			"windowMinutes": 15
+		}
+	}
+]

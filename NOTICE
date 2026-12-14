@@ -1,0 +1,151 @@
+Shield 360
+Copyright 2026 ThinkFleet
+
+This product includes software developed by OpenLIT
+(https://github.com/openlit/openlit), licensed under the Apache License,
+Version 2.0.
+
+Portions of this software are derived from OpenLIT, forked at commit
+cc00e010c0392f0059b4892ab43e9d72f046c135 (2026-09-17).
+
+You may obtain a copy of the Apache License, Version 2.0 at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Modifications made by ThinkFleet are described in FORK.md.
+
+---
+
+This product also includes software developed as part of Shield 360 by
+ThinkFleet, including the Shield collector, the signed policy bundle and
+evaluator, and the governance, entitlement and RBAC layers. Those portions
+are not derived from OpenLIT.
+
+---
+
+Evidence package PDF reports embed a subset of Noto Sans, Copyright 2022
+The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic),
+licensed under the SIL Open Font License, Version 1.1. The licence is in
+src/client/src/lib/platform/governance/evidence-package/fonts/OFL.txt.
+
+---
+
+Shield360 Bot Check uses altcha-lib (https://github.com/altcha-org/altcha-lib),
+Copyright (c) 2023-2026 Daniel Regeci, licensed under the MIT License, and its
+widget's solver is adapted from it. The license text is in THIRD_PARTY_NOTICES.md
+and at the top of src/client/public/bot-check/widget.js.
+
+---
+
+The Shield360 Web SDK in sdk/web adapts parts of the Dash0 Web SDK
+(https://github.com/dash0hq/dash0-sdk-web), Copyright Dash0 Inc., licensed
+under the Apache License, Version 2.0: flushing on page hide
+(src/utils/on-last-chance.ts) and reading the server's trace context from the
+page (src/utils/otel/trace-context.ts). The adapted files say so at the top;
+sdk/web/NOTICE lists them.
+
+---
+
+The runtime application self-protection (RASP) detection rules in sdk/rasp
+and the SDKs' RASP modules adapt algorithms from Baidu OpenRASP
+(https://github.com/baidu/openrasp, plugins/official/plugin.js),
+Copyright Baidu, Inc., licensed under the Apache License, Version 2.0.
+
+---
+
+The AI security pack in the SDKs (sdk/typescript/src/ai-security and
+sdk/python/src/shield360/ai_security) adapts work from Cisco AI Defense
+(https://github.com/cisco-ai-defense), Copyright Cisco Systems, Inc. and its
+affiliates, licensed under the Apache License, Version 2.0:
+
+  - mcp-scanner (commit 21a87b4bc818c2e279d9af6cf5b20ed386dfc9b5): the
+    tool-description rules in ai-security/tool-rules.json are adapted from
+    its YARA rules (mcpscanner/data/yara_rules), and the tool-poisoning test
+    corpus reuses test vectors from tests/test_yara_rules_coverage.py.
+  - adversarial-hubness-detector (commit
+    7fbfc5479e77e21ec9df094c416e09f0ee76eae9): the RAG hub-chunk check
+    (ai-security/rag) follows its median/MAD hub-rate scoring and
+    cross-cluster spread idea, reimplemented for streaming retrieval
+    telemetry.
+  - project-quarry (commit eadc6e369038dee43886c4470e1b218da4d9cdf1): the
+    multi-turn jailbreak heuristic (ai-security/jailbreak) follows its idea
+    of rules over message order with counts.
+
+Changes: patterns re-expressed for JavaScript and Python regular expressions,
+weighted and scored with Shield360's injection scoring; no Cisco code is
+included verbatim.
+
+---
+
+Shield360 Edge (cli/internal/edge, the shield360-edge binary) includes, unmodified:
+
+  - Coraza (https://github.com/corazawaf/coraza), the OWASP Coraza Web
+    Application Firewall, Copyright the OWASP Coraza contributors, licensed
+    under the Apache License, Version 2.0.
+  - The OWASP Core Rule Set as packaged by coraza-coreruleset
+    (https://github.com/corazawaf/coraza-coreruleset), Copyright the OWASP
+    CRS project and the OWASP Coraza contributors, licensed under the Apache
+    License, Version 2.0.
+  - maxminddb-golang (https://github.com/oschwald/maxminddb-golang),
+    Copyright (c) 2015 Gregory J. Oschwald, licensed under the ISC License.
+
+Shield360 Edge's country and network rules download, at run time and not
+redistributed with Shield360, either:
+
+  - DB-IP's IP to Country Lite and IP to ASN Lite databases, "IP data by
+    DB-IP" (https://db-ip.com), licensed under the Creative Commons
+    Attribution 4.0 International License; or
+  - MaxMind GeoLite2 Country and ASN, with the customer's own MaxMind
+    account and under the GeoLite2 End User License Agreement.
+
+---
+
+`shield360 scan` (cli/internal/scan) downloads and runs, unmodified and not
+redistributed with Shield360:
+
+  - Trivy (https://github.com/aquasecurity/trivy), Copyright Aqua Security
+    Software Ltd., licensed under the Apache License, Version 2.0. It is
+    fetched from Trivy's own GitHub release and checked against a pinned
+    SHA-256; its vulnerability database is downloaded by Trivy from Aqua
+    Security's distribution under that database's own terms.
+
+`shield360 scan`'s code checks (cli/internal/codescan) include:
+
+  - gotreesitter (https://github.com/odvcencio/gotreesitter), Copyright (c)
+    2026 Oscar Villavicencio, licensed under the MIT License, with its
+    packaged grammars tree-sitter-javascript (Copyright (c) 2014 Max
+    Brunsfeld), tree-sitter-typescript (Copyright (c) 2017 Max Brunsfeld)
+    and tree-sitter-python (Copyright (c) 2016 Max Brunsfeld), each
+    licensed under the MIT License.
+
+The code rules in cli/internal/codescan/rules are Shield360's own. The
+scanner's design was informed by studying Semgrep's public documentation and
+engine (LGPL-2.1); no Semgrep code, rules or test cases are included.
+
+---
+
+Code security's vulnerability matching (src/client/src/lib/security/code/osv.ts)
+looks package versions up in OSV.dev (https://osv.dev), operated by Google
+under the Apache License, Version 2.0 for its code. Advisory data is not
+redistributed with Shield360; it is fetched at run time and cached. OSV
+aggregates other databases under their own terms, among them the GitHub
+Advisory Database (CC-BY-4.0), the PyPI Advisory Database (CC-BY-4.0), the Go
+Vulnerability Database (CC-BY-4.0) and the RustSec Advisory Database (CC0-1.0).
+Each stored advisory keeps the database it came from so it can be attributed.
+
+Known CVEs (src/client/src/lib/security/patch-feed/import-run.ts) imports the
+same OSV.dev advisories, when switched on, together with CISA's Known
+Exploited Vulnerabilities catalog (https://www.cisa.gov/known-exploited-vulnerabilities-catalog,
+a U.S. Government work) and FIRST's Exploit Prediction Scoring System scores
+(https://www.first.org/epss). Both are fetched at run time and not
+redistributed with Shield360; the Known CVEs screen attributes each source.
+
+Known CVEs' "exploit module available" signal
+(src/client/src/lib/security/patch-feed/metasploit.ts) reads the Metasploit
+Framework's module metadata (db/modules_metadata_base.json in
+https://github.com/rapid7/metasploit-framework), Copyright (c) 2006-2026,
+Rapid7, Inc., licensed under the BSD 3-Clause License. It is fetched at run
+time and only a per-CVE summary is stored (module count, best rank, whether a
+module needs no login, latest disclosure date and a few module names); the
+file itself is not redistributed with Shield360. The Known CVEs screen
+attributes it as "Metasploit Framework (BSD-3-clause)".

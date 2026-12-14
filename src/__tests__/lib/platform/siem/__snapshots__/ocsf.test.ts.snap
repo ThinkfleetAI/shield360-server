@@ -1,0 +1,999 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`OCSF mapping maps a agent gateway denial 1`] = `
+{
+  "category": "agent_gateway",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": undefined,
+  "id": "s360-20f57cb334206923fbbb95166186c1b6",
+  "kind": "agent_gateway.denied",
+  "ocsf": {
+    "action": "Denied",
+    "action_id": 2,
+    "activity_id": 1,
+    "activity_name": "Create",
+    "actor": {
+      "app_name": "support-bot",
+      "app_uid": "agent_1",
+    },
+    "api": {
+      "operation": "call_tool",
+    },
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "disposition": "Blocked",
+    "disposition_id": 2,
+    "finding_info": {
+      "analytic": {
+        "name": "Agent gateway grant check",
+        "type": "Rule",
+        "type_id": 1,
+      },
+      "created_time": 1759060800456,
+      "title": "Agent gateway refused a tool call",
+      "types": [
+        "agent_gateway.denied",
+      ],
+      "uid": "s360-20f57cb334206923fbbb95166186c1b6",
+    },
+    "message": "Agent gateway refused support-bot calling hr.export_payroll: not granted",
+    "metadata": {
+      "event_code": "agent_gateway.denied",
+      "log_name": "agent_gateway",
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-20f57cb334206923fbbb95166186c1b6",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "name": "hr.export_payroll",
+        "type": "tool_resource",
+        "uid": "res_1",
+      },
+    ],
+    "severity": "Medium",
+    "severity_id": 3,
+    "status": "New",
+    "status_id": 1,
+    "time": 1759060800456,
+    "type_name": "Detection Finding: Create",
+    "type_uid": 200401,
+    "unmapped": {
+      "shield360": {
+        "agent_id": "agent_1",
+        "agent_name": "support-bot",
+        "category": "agent_gateway",
+        "database_config_id": "cfg_1",
+        "environment": "production",
+        "kind": "agent_gateway.denied",
+        "method": "call_tool",
+        "organisation_id": "org_1",
+        "project_id": "proj_1",
+        "tool": "hr.export_payroll",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "medium",
+  "summary": "Agent gateway refused support-bot calling hr.export_payroll: not granted",
+  "time": "2025-09-28T12:00:00.456Z",
+  "user": "support-bot",
+}
+`;
+
+exports[`OCSF mapping maps a audit access 1`] = `
+{
+  "category": "audit",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": undefined,
+  "id": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+  "kind": "audit.access.success",
+  "ocsf": {
+    "activity_id": 2,
+    "activity_name": "Read",
+    "actor": {
+      "user": {
+        "email_addr": "ana@acme.test",
+        "name": "ana@acme.test",
+        "type": "User",
+        "type_id": 1,
+        "uid": "user_1",
+      },
+    },
+    "api": {
+      "operation": "compliance.data-protection.export",
+      "response": {
+        "code": 200,
+      },
+    },
+    "category_name": "Application Activity",
+    "category_uid": 6,
+    "class_name": "API Activity",
+    "class_uid": 6003,
+    "http_request": {
+      "http_method": "POST",
+      "url": {
+        "path": "/api/api-key",
+      },
+      "user_agent": "Mozilla/5.0",
+    },
+    "message": "ana@acme.test compliance.data-protection.export (success)",
+    "metadata": {
+      "event_code": "audit.access.success",
+      "log_name": "audit",
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "type": "api-key",
+        "uid": "key_1",
+      },
+    ],
+    "severity": "Informational",
+    "severity_id": 1,
+    "src_endpoint": {
+      "ip": "203.0.113.7",
+    },
+    "status": "Success",
+    "status_code": "200",
+    "status_detail": "success",
+    "status_id": 1,
+    "time": 1790589600000,
+    "type_name": "API Activity: Read",
+    "type_uid": 600302,
+    "unmapped": {
+      "shield360": {
+        "action": "compliance.data-protection.export",
+        "actor_type": "user",
+        "category": "audit",
+        "database_config_id": "cfg_1",
+        "details": {
+          "filter": "all",
+          "nested": {
+            "ok": true,
+          },
+        },
+        "environment": "production",
+        "kind": "audit.access.success",
+        "organisation_id": "org_1",
+        "outcome": "success",
+        "project_id": "proj_1",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "informational",
+  "summary": "ana@acme.test compliance.data-protection.export (success)",
+  "time": "2026-09-28T10:00:00.000Z",
+  "user": "ana@acme.test",
+}
+`;
+
+exports[`OCSF mapping maps a audit change 1`] = `
+{
+  "category": "audit",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": undefined,
+  "id": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+  "kind": "audit.change.success",
+  "ocsf": {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "actor": {
+      "user": {
+        "email_addr": "ana@acme.test",
+        "name": "ana@acme.test",
+        "type": "User",
+        "type_id": 1,
+        "uid": "user_1",
+      },
+    },
+    "api": {
+      "operation": "api-key.create",
+      "response": {
+        "code": 200,
+      },
+    },
+    "category_name": "Application Activity",
+    "category_uid": 6,
+    "class_name": "API Activity",
+    "class_uid": 6003,
+    "http_request": {
+      "http_method": "POST",
+      "url": {
+        "path": "/api/api-key",
+      },
+      "user_agent": "Mozilla/5.0",
+    },
+    "message": "ana@acme.test api-key.create (success)",
+    "metadata": {
+      "event_code": "audit.change.success",
+      "log_name": "audit",
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "type": "api-key",
+        "uid": "key_1",
+      },
+    ],
+    "severity": "Informational",
+    "severity_id": 1,
+    "src_endpoint": {
+      "ip": "203.0.113.7",
+    },
+    "status": "Success",
+    "status_code": "200",
+    "status_detail": "success",
+    "status_id": 1,
+    "time": 1790589600000,
+    "type_name": "API Activity: Create",
+    "type_uid": 600301,
+    "unmapped": {
+      "shield360": {
+        "action": "api-key.create",
+        "actor_type": "user",
+        "category": "audit",
+        "database_config_id": "cfg_1",
+        "details": {
+          "filter": "all",
+          "nested": {
+            "ok": true,
+          },
+        },
+        "environment": "production",
+        "kind": "audit.change.success",
+        "organisation_id": "org_1",
+        "outcome": "success",
+        "project_id": "proj_1",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "informational",
+  "summary": "ana@acme.test api-key.create (success)",
+  "time": "2026-09-28T10:00:00.000Z",
+  "user": "ana@acme.test",
+}
+`;
+
+exports[`OCSF mapping maps a audit denied 1`] = `
+{
+  "category": "audit",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": undefined,
+  "id": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+  "kind": "audit.change.denied",
+  "ocsf": {
+    "activity_id": 4,
+    "activity_name": "Delete",
+    "actor": {
+      "user": {
+        "email_addr": "ana@acme.test",
+        "name": "ana@acme.test",
+        "type": "User",
+        "type_id": 1,
+        "uid": "user_1",
+      },
+    },
+    "api": {
+      "operation": "api-key.delete",
+      "response": {
+        "code": 403,
+      },
+    },
+    "category_name": "Application Activity",
+    "category_uid": 6,
+    "class_name": "API Activity",
+    "class_uid": 6003,
+    "http_request": {
+      "http_method": "DELETE",
+      "url": {
+        "path": "/api/api-key",
+      },
+      "user_agent": "Mozilla/5.0",
+    },
+    "message": "ana@acme.test api-key.delete (denied)",
+    "metadata": {
+      "event_code": "audit.change.denied",
+      "log_name": "audit",
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "type": "api-key",
+        "uid": "key_1",
+      },
+    ],
+    "severity": "Medium",
+    "severity_id": 3,
+    "src_endpoint": {
+      "ip": "203.0.113.7",
+    },
+    "status": "Failure",
+    "status_code": "403",
+    "status_detail": "denied",
+    "status_id": 2,
+    "time": 1790589600000,
+    "type_name": "API Activity: Delete",
+    "type_uid": 600304,
+    "unmapped": {
+      "shield360": {
+        "action": "api-key.delete",
+        "actor_type": "user",
+        "category": "audit",
+        "database_config_id": "cfg_1",
+        "details": {
+          "filter": "all",
+          "nested": {
+            "ok": true,
+          },
+        },
+        "environment": "production",
+        "kind": "audit.change.denied",
+        "organisation_id": "org_1",
+        "outcome": "denied",
+        "project_id": "proj_1",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "medium",
+  "summary": "ana@acme.test api-key.delete (denied)",
+  "time": "2026-09-28T10:00:00.000Z",
+  "user": "ana@acme.test",
+}
+`;
+
+exports[`OCSF mapping maps a failed sign-in 1`] = `
+{
+  "category": "authentication",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": undefined,
+  "id": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+  "kind": "auth.sign_in.failed",
+  "ocsf": {
+    "activity_id": 1,
+    "activity_name": "Logon",
+    "category_name": "Identity & Access Management",
+    "category_uid": 3,
+    "class_name": "Authentication",
+    "class_uid": 3002,
+    "http_request": {
+      "http_method": "POST",
+      "url": {
+        "path": "/api/api-key",
+      },
+      "user_agent": "Mozilla/5.0",
+    },
+    "message": "ana@acme.test could not sign in (failed)",
+    "metadata": {
+      "event_code": "auth.sign_in.failed",
+      "log_name": "authentication",
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-78a0328fe448d56bb0686bbae09cdf8e",
+      "version": "1.3.0",
+    },
+    "severity": "Medium",
+    "severity_id": 3,
+    "src_endpoint": {
+      "ip": "203.0.113.7",
+    },
+    "status": "Failure",
+    "status_code": "200",
+    "status_detail": "failed",
+    "status_id": 2,
+    "time": 1790589600000,
+    "type_name": "Authentication: Logon",
+    "type_uid": 300201,
+    "unmapped": {
+      "shield360": {
+        "action": "auth.sign-in",
+        "actor_type": "user",
+        "category": "authentication",
+        "database_config_id": "cfg_1",
+        "details": {
+          "reason": "invalid_credentials",
+        },
+        "environment": "production",
+        "kind": "auth.sign_in.failed",
+        "organisation_id": "org_1",
+        "outcome": "failed",
+        "project_id": "proj_1",
+      },
+    },
+    "user": {
+      "email_addr": "ana@acme.test",
+      "name": "ana@acme.test",
+      "type": "User",
+      "type_id": 1,
+      "uid": "user_1",
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "medium",
+  "summary": "ana@acme.test could not sign in (failed)",
+  "time": "2026-09-28T10:00:00.000Z",
+  "user": "ana@acme.test",
+}
+`;
+
+exports[`OCSF mapping maps a guard block 1`] = `
+{
+  "category": "data_protection",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": "ana-mac",
+  "id": "s360-cf0942769aa7a4fa4f96caba7deb7480",
+  "kind": "guard.blocked",
+  "ocsf": {
+    "action": "Denied",
+    "action_id": 2,
+    "activity_id": 1,
+    "activity_name": "Create",
+    "actor": {
+      "app_name": "claude-code",
+      "user": {
+        "name": "ana",
+      },
+    },
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "device": {
+      "hostname": "ana-mac",
+      "os": {
+        "name": "darwin",
+      },
+    },
+    "disposition": "Blocked",
+    "disposition_id": 2,
+    "evidences": [
+      {
+        "data": {
+          "fingerprint": "0123456789abcdef",
+          "kind": "credit_card",
+          "masked": "[credit_card:fp_01234567]",
+        },
+      },
+      {
+        "data": {
+          "fingerprint": "fedcba9876543210",
+          "kind": "api_key",
+          "masked": "[api_key:fp_fedcba98]",
+        },
+      },
+    ],
+    "finding_info": {
+      "analytic": {
+        "name": "shield360-guard",
+        "type": "Rule",
+        "type_id": 1,
+      },
+      "created_time": 1759060800123,
+      "data_sources": [
+        "Shield360 collector",
+      ],
+      "title": "Sensitive data blocked by a guard",
+      "types": [
+        "credit_card",
+        "api_key",
+      ],
+      "uid": "s360-cf0942769aa7a4fa4f96caba7deb7480",
+    },
+    "message": "Guard blocked credit_card, api_key for ana on ana-mac",
+    "metadata": {
+      "event_code": "guard.blocked",
+      "log_name": "data_protection",
+      "logged_time": 1759060805000,
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-cf0942769aa7a4fa4f96caba7deb7480",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "name": "Bash",
+        "type": "tool_input",
+      },
+    ],
+    "severity": "High",
+    "severity_id": 4,
+    "status": "New",
+    "status_id": 1,
+    "time": 1759060800123,
+    "type_name": "Detection Finding: Create",
+    "type_uid": 200401,
+    "unmapped": {
+      "shield360": {
+        "category": "data_protection",
+        "client": "claude-code",
+        "database_config_id": "cfg_1",
+        "environment": "production",
+        "fingerprints": [
+          "0123456789abcdef",
+          "fedcba9876543210",
+        ],
+        "hook_event": "PreToolUse",
+        "kind": "guard.blocked",
+        "kinds": [
+          "credit_card",
+          "api_key",
+        ],
+        "model": "claude-sonnet",
+        "organisation_id": "org_1",
+        "project_id": "proj_1",
+        "session_id": "sess-1",
+        "source": "coding_agent",
+        "target": "tool_input",
+        "tool": "Bash",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "high",
+  "summary": "Guard blocked credit_card, api_key for ana on ana-mac",
+  "time": "2025-09-28T12:00:00.123Z",
+  "user": "ana",
+}
+`;
+
+exports[`OCSF mapping maps a guard redact 1`] = `
+{
+  "category": "data_protection",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": "ana-mac",
+  "id": "s360-ab8a26c5a2500c4e53ac3c856b1ccab2",
+  "kind": "guard.redacted",
+  "ocsf": {
+    "action": "Modified",
+    "action_id": 4,
+    "activity_id": 1,
+    "activity_name": "Create",
+    "actor": {
+      "app_name": "claude-code",
+      "user": {
+        "name": "ana",
+      },
+    },
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "device": {
+      "hostname": "ana-mac",
+      "os": {
+        "name": "darwin",
+      },
+    },
+    "disposition": "Corrected",
+    "disposition_id": 11,
+    "evidences": [
+      {
+        "data": {
+          "fingerprint": "0123456789abcdef",
+          "kind": "credit_card",
+          "masked": "[credit_card:fp_01234567]",
+        },
+      },
+      {
+        "data": {
+          "fingerprint": "fedcba9876543210",
+          "kind": "api_key",
+          "masked": "[api_key:fp_fedcba98]",
+        },
+      },
+    ],
+    "finding_info": {
+      "analytic": {
+        "name": "shield360-guard",
+        "type": "Rule",
+        "type_id": 1,
+      },
+      "created_time": 1759060800123,
+      "data_sources": [
+        "Shield360 collector",
+      ],
+      "title": "Sensitive data redacted by a guard",
+      "types": [
+        "credit_card",
+        "api_key",
+      ],
+      "uid": "s360-ab8a26c5a2500c4e53ac3c856b1ccab2",
+    },
+    "message": "Guard redacted credit_card, api_key for ana on ana-mac",
+    "metadata": {
+      "event_code": "guard.redacted",
+      "log_name": "data_protection",
+      "logged_time": 1759060805000,
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-ab8a26c5a2500c4e53ac3c856b1ccab2",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "name": "Bash",
+        "type": "tool_input",
+      },
+    ],
+    "severity": "Medium",
+    "severity_id": 3,
+    "status": "New",
+    "status_id": 1,
+    "time": 1759060800123,
+    "type_name": "Detection Finding: Create",
+    "type_uid": 200401,
+    "unmapped": {
+      "shield360": {
+        "category": "data_protection",
+        "client": "claude-code",
+        "database_config_id": "cfg_1",
+        "environment": "production",
+        "fingerprints": [
+          "0123456789abcdef",
+          "fedcba9876543210",
+        ],
+        "hook_event": "PreToolUse",
+        "kind": "guard.redacted",
+        "kinds": [
+          "credit_card",
+          "api_key",
+        ],
+        "model": "claude-sonnet",
+        "organisation_id": "org_1",
+        "project_id": "proj_1",
+        "session_id": "sess-1",
+        "source": "coding_agent",
+        "target": "tool_input",
+        "tool": "Bash",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "medium",
+  "summary": "Guard redacted credit_card, api_key for ana on ana-mac",
+  "time": "2025-09-28T12:00:00.123Z",
+  "user": "ana",
+}
+`;
+
+exports[`OCSF mapping maps a guard warn 1`] = `
+{
+  "category": "data_protection",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": "ana-mac",
+  "id": "s360-c543c57d70d8ed4899e6dd3dbbbd70ee",
+  "kind": "guard.warned",
+  "ocsf": {
+    "action": "Observed",
+    "action_id": 3,
+    "activity_id": 1,
+    "activity_name": "Create",
+    "actor": {
+      "app_name": "claude-code",
+      "user": {
+        "name": "ana",
+      },
+    },
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "device": {
+      "hostname": "ana-mac",
+      "os": {
+        "name": "darwin",
+      },
+    },
+    "disposition": "Detected",
+    "disposition_id": 15,
+    "evidences": [
+      {
+        "data": {
+          "fingerprint": "0123456789abcdef",
+          "kind": "credit_card",
+          "masked": "[credit_card:fp_01234567]",
+        },
+      },
+      {
+        "data": {
+          "fingerprint": "fedcba9876543210",
+          "kind": "api_key",
+          "masked": "[api_key:fp_fedcba98]",
+        },
+      },
+    ],
+    "finding_info": {
+      "analytic": {
+        "name": "shield360-guard",
+        "type": "Rule",
+        "type_id": 1,
+      },
+      "created_time": 1759060800123,
+      "data_sources": [
+        "Shield360 collector",
+      ],
+      "title": "Sensitive data warned by a guard",
+      "types": [
+        "credit_card",
+        "api_key",
+      ],
+      "uid": "s360-c543c57d70d8ed4899e6dd3dbbbd70ee",
+    },
+    "message": "Guard warned credit_card, api_key for ana on ana-mac",
+    "metadata": {
+      "event_code": "guard.warned",
+      "log_name": "data_protection",
+      "logged_time": 1759060805000,
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-c543c57d70d8ed4899e6dd3dbbbd70ee",
+      "version": "1.3.0",
+    },
+    "resources": [
+      {
+        "name": "Bash",
+        "type": "tool_input",
+      },
+    ],
+    "severity": "Low",
+    "severity_id": 2,
+    "status": "New",
+    "status_id": 1,
+    "time": 1759060800123,
+    "type_name": "Detection Finding: Create",
+    "type_uid": 200401,
+    "unmapped": {
+      "shield360": {
+        "category": "data_protection",
+        "client": "claude-code",
+        "database_config_id": "cfg_1",
+        "environment": "production",
+        "fingerprints": [
+          "0123456789abcdef",
+          "fedcba9876543210",
+        ],
+        "hook_event": "PreToolUse",
+        "kind": "guard.warned",
+        "kinds": [
+          "credit_card",
+          "api_key",
+        ],
+        "model": "claude-sonnet",
+        "organisation_id": "org_1",
+        "project_id": "proj_1",
+        "session_id": "sess-1",
+        "source": "coding_agent",
+        "target": "tool_input",
+        "tool": "Bash",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "low",
+  "summary": "Guard warned credit_card, api_key for ana on ana-mac",
+  "time": "2025-09-28T12:00:00.123Z",
+  "user": "ana",
+}
+`;
+
+exports[`OCSF mapping maps a shadow AI network observation 1`] = `
+{
+  "category": "shadow_ai",
+  "databaseConfigId": "cfg_1",
+  "environment": "production",
+  "host": "ana-mac",
+  "id": "s360-1ccd0457c4d13a69b6664123a4b3701b",
+  "kind": "shadow_ai.network",
+  "ocsf": {
+    "activity_id": 6,
+    "activity_name": "Traffic",
+    "actor": {
+      "process": {
+        "file": {
+          "name": "python3",
+          "path": "/usr/local/bin/python3",
+        },
+        "name": "python3",
+        "pid": 4242,
+        "user": {
+          "name": "ana",
+        },
+      },
+      "user": {
+        "name": "ana",
+      },
+    },
+    "category_name": "Network Activity",
+    "category_uid": 4,
+    "class_name": "Network Activity",
+    "class_uid": 4001,
+    "count": 12,
+    "device": {
+      "hostname": "ana-mac",
+      "os": {
+        "name": "darwin",
+      },
+    },
+    "dst_endpoint": {
+      "svc_name": "openai",
+    },
+    "end_time": 1759060600000,
+    "message": "python3 on ana-mac reached openai directly",
+    "metadata": {
+      "event_code": "shadow_ai.network",
+      "log_name": "shadow_ai",
+      "logged_time": 1759060805000,
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-1ccd0457c4d13a69b6664123a4b3701b",
+      "version": "1.3.0",
+    },
+    "severity": "Low",
+    "severity_id": 2,
+    "start_time": 1759060000000,
+    "time": 1759060000000,
+    "type_name": "Network Activity: Traffic",
+    "type_uid": 400106,
+    "unmapped": {
+      "shield360": {
+        "category": "shadow_ai",
+        "database_config_id": "cfg_1",
+        "environment": "production",
+        "key_hints": [
+          {
+            "fingerprint": "[key_hint:fp_01234567]",
+            "provider": "openai",
+            "variable": "OPENAI_API_KEY",
+          },
+        ],
+        "kind": "shadow_ai.network",
+        "organisation_id": "org_1",
+        "project_id": "proj_1",
+        "provider": "openai",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": "proj_1",
+  "severity": "low",
+  "summary": "python3 on ana-mac reached openai directly",
+  "time": "2025-09-28T11:46:40.000Z",
+  "user": "ana",
+}
+`;
+
+exports[`OCSF mapping maps a test event 1`] = `
+{
+  "category": "test",
+  "databaseConfigId": undefined,
+  "environment": undefined,
+  "host": undefined,
+  "id": "s360-70846f14aadf2102578cd48bdddf36d2",
+  "kind": "shield360.test",
+  "ocsf": {
+    "action": "Observed",
+    "action_id": 3,
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "disposition": "No Action",
+    "disposition_id": 16,
+    "finding_info": {
+      "analytic": {
+        "name": "Shield360 SIEM export test",
+        "type": "Other",
+        "type_id": 99,
+      },
+      "created_time": 1759060800000,
+      "title": "Shield360 test event",
+      "types": [
+        "shield360.test",
+      ],
+      "uid": "s360-70846f14aadf2102578cd48bdddf36d2",
+    },
+    "message": "Shield360 test event: this destination is receiving Shield360 security events",
+    "metadata": {
+      "event_code": "shield360.test",
+      "log_name": "test",
+      "product": {
+        "name": "Shield360",
+        "uid": "shield360",
+        "vendor_name": "Shield360",
+      },
+      "tenant_uid": "org_1",
+      "uid": "s360-70846f14aadf2102578cd48bdddf36d2",
+      "version": "1.3.0",
+    },
+    "severity": "Informational",
+    "severity_id": 1,
+    "status": "New",
+    "status_id": 1,
+    "time": 1759060800000,
+    "type_name": "Detection Finding: Create",
+    "type_uid": 200401,
+    "unmapped": {
+      "shield360": {
+        "category": "test",
+        "kind": "shield360.test",
+        "organisation_id": "org_1",
+      },
+    },
+  },
+  "organisationId": "org_1",
+  "projectId": undefined,
+  "severity": "informational",
+  "summary": "Shield360 test event: this destination is receiving Shield360 security events",
+  "time": "2025-09-28T12:00:00.000Z",
+  "user": undefined,
+}
+`;

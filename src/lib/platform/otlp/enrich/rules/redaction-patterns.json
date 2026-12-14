@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "description": "Secret patterns scrubbed from string attributes at ingest. The same list the shield360 CLI applies before data leaves a machine (cli/internal/redact, tier 1); a test there keeps the two in step. RE2 syntax: leading (?i)/(?s) flags only, no lookaround, no backreferences.",
+  "replacement": "[REDACTED]",
+  "patterns": [
+    { "name": "aws-access-key-id", "regex": "AKIA[0-9A-Z]{16}" },
+    { "name": "aws-secret-access-key", "regex": "(?i)aws[_-]?secret[_-]?access[_-]?key\\s*[:=]\\s*[\"']?[A-Za-z0-9/+=]{40}[\"']?" },
+    { "name": "github-token", "regex": "gh[opsu]_[A-Za-z0-9]{16,}" },
+    { "name": "github-fine-grained-token", "regex": "github_pat_[A-Za-z0-9_]{20,}" },
+    { "name": "openai-key", "regex": "sk-(?:proj-)?[A-Za-z0-9_\\-]{20,}" },
+    { "name": "anthropic-key", "regex": "sk-ant-[A-Za-z0-9_\\-]{20,}" },
+    { "name": "slack-token", "regex": "xox[abprs]-[0-9]+-[0-9]+-[0-9]+-[A-Za-z0-9]{20,}" },
+    { "name": "google-api-key", "regex": "AIza[0-9A-Za-z_\\-]{35}" },
+    { "name": "stripe-secret-key", "regex": "sk_live_[A-Za-z0-9]{20,}" },
+    { "name": "stripe-restricted-key", "regex": "rk_live_[A-Za-z0-9]{20,}" },
+    { "name": "jwt", "regex": "eyJ[A-Za-z0-9_\\-]{8,}\\.[A-Za-z0-9_\\-]{8,}\\.[A-Za-z0-9_\\-]{8,}" },
+    { "name": "bearer-header", "regex": "(?i)(authorization\\s*:\\s*bearer\\s+)[A-Za-z0-9_\\-\\.=]+" },
+    { "name": "pem-private-key", "regex": "(?s)-----BEGIN [A-Z ]+PRIVATE KEY-----.*?-----END [A-Z ]+PRIVATE KEY-----" },
+    { "name": "azure-sas-signature", "regex": "(?i)(sig=)[A-Za-z0-9%]{20,}" },
+    { "name": "azure-storage-connection-string", "regex": "(?i)DefaultEndpointsProtocol=https?;AccountName=[A-Za-z0-9]+;AccountKey=[A-Za-z0-9+/=]{20,}" },
+    { "name": "huggingface-token", "regex": "hf_[A-Za-z0-9]{20,}" },
+    { "name": "discord-bot-token", "regex": "[MN][A-Za-z0-9]{23}\\.[A-Za-z0-9_\\-]{6}\\.[A-Za-z0-9_\\-]{20,}" },
+    { "name": "npm-token", "regex": "npm_[A-Za-z0-9]{30,}" },
+    {
+      "name": "database-url-credentials",
+      "regex": "(?i)((?:postgres(?:ql)?|mysql|mongodb(?:\\+srv)?|redis|amqp)://)[^:\\s/@]+:[^@\\s]+@",
+      "replace": "${1}[REDACTED]:[REDACTED]@"
+    }
+  ]
+}

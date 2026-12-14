@@ -1,0 +1,76 @@
+{
+	"_comment": "Office 365 Management Activity API responses: subscriptions/list, subscriptions/content and a content blob with CopilotInteraction records (record type 261) as Microsoft's CopilotInteraction schema page shows them, plus one non-Copilot record that must be ignored.",
+	"subscriptionsList": [{ "contentType": "Audit.General", "status": "enabled", "webhook": null }],
+	"contentPage1": [
+		{ "contentType": "Audit.General", "contentId": "blob1", "contentUri": "https://manage.office.com/api/v1.0/tenant-guid/activity/feed/audit/blob1", "contentCreated": "2026-10-13T10:00:00.000Z", "contentExpiration": "2026-10-20T10:00:00.000Z" }
+	],
+	"blob1": [
+		{
+			"CreationTime": "2026-10-13T09:12:36",
+			"Id": "99b0a960-13a0-461f-8c5c-cb2316ea273d",
+			"Operation": "CopilotInteraction",
+			"OrganizationId": "408e31c8-8f05-410a-9221-84335f0ce512",
+			"RecordType": 261,
+			"UserKey": "12d24f71-64c7-49b3-821f-f8884f3f373e",
+			"UserType": 0,
+			"Version": 1,
+			"Workload": "Copilot",
+			"ClientIP": "203.0.113.10",
+			"ClientRegion": "GB",
+			"UserId": "ada.lovelace@contoso.example",
+			"CopilotEventData": {
+				"AISystemPlugin": [],
+				"AccessedResources": [
+					{
+						"Action": "Read",
+						"Id": "AAAAAEYE2GAACp1",
+						"Name": "Board pack Q3.docx",
+						"SensitivityLabelId": "f41ab342-8706-4188-bd11-ebb85995028c",
+						"SiteUrl": "https://contoso.sharepoint.com/sites/board/Board%20pack%20Q3.docx",
+						"Type": "docx",
+						"listItemUniqueId": "AAAAAEYE2GAACp1"
+					}
+				],
+				"AppHost": "Word",
+				"Contexts": [{ "Id": "https://contoso-my.sharepoint.com/personal/ada/Doc.aspx?file=Board%20pack.docx", "Type": "docx" }],
+				"MessageIds": [],
+				"Messages": [
+					{ "Id": "1715187560311", "isPrompt": true },
+					{ "Id": "1715187561014", "isPrompt": false }
+				],
+				"ModelTransparencyDetails": [],
+				"ThreadId": "19:lgojcxwbvhJnfU3IhUJW5M@thread.v2"
+			}
+		},
+		{
+			"CreationTime": "2026-10-13T09:30:00",
+			"Id": "537312b6-dce7-4d9b-8b12-58283204b720",
+			"Operation": "CopilotInteraction",
+			"RecordType": 261,
+			"Workload": "Copilot",
+			"UserId": "someone@partner.example",
+			"CopilotEventData": {
+				"AISystemPlugin": [{ "Id": "BingWebSearch", "Name": "BuiltIn" }],
+				"AccessedResources": [
+					{ "Action": "Read", "Id": "x", "Name": "Pricing.xlsx", "Type": "xlsx", "PolicyDetails": { "PolicyId": "p1", "PolicyName": "Block confidential" }, "Status": "failure", "XPIADetected": true }
+				],
+				"AppHost": "BizChat",
+				"Contexts": [],
+				"Messages": [
+					{ "Id": "1", "isPrompt": true, "JailbreakDetected": true },
+					{ "Id": "2", "isPrompt": false }
+				],
+				"ModelTransparencyDetails": [{ "ModelProviderName": "OpenAI", "ModelName": "gpt-5" }],
+				"ThreadId": "19:Xn3uQZYgZ7f2ue0vp5w9@thread.v2"
+			}
+		},
+		{
+			"CreationTime": "2026-10-13T09:40:00",
+			"Id": "aaaaaaaa-0000-4000-8000-000000000000",
+			"Operation": "FileAccessed",
+			"RecordType": 6,
+			"Workload": "SharePoint",
+			"UserId": "ada.lovelace@contoso.example"
+		}
+	]
+}

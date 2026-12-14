@@ -1,0 +1,518 @@
+// The SQLite database, for reading only.
+//
+// Shield360 runs on PostgreSQL. This schema exists so an installation that
+// predates that can be copied across once, by scripts/migrate-sqlite-to-postgres.mjs.
+// It is not used at runtime and should not gain models of its own: it is a
+// mirror of schema.prisma with a different datasource.
+
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../node_modules/.prisma/sqlite-client"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-arm64-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("SQLITE_DATABASE_URL")
+}
+
+model Account {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  type              String?
+  provider          String
+  providerAccountId String   @map("provider_account_id")
+  token_type        String?
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  scope             String?
+  id_token          String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String?  @map("user_id")
+  sessionToken String   @unique @map("session_token")
+  accessToken  String?  @map("access_token")
+  expires      DateTime
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("sessions")
+}
+
+model User {
+  id                     String               @id @default(uuid())
+  name                   String?
+  email                  String               @unique
+  emailVerified          DateTime?            @map("email_verified")
+  password               String?
+  image                  String?
+  hasCompletedOnboarding Boolean              @default(false) @map("has_completed_onboarding")
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+  accounts               Account[]
+  sessions               Session[]
+  dbConfigs              DatabaseConfigUser[]
+  createdDBConfigs       DatabaseConfig[]
+  createdApiKeys         APIKeys[]            @relation("createdByUser")
+  deletedApiKeys         APIKeys[]            @relation("deletedByUser")
+  opengrounds            OpenGround[]
+  organisations          OrganisationUser[]
+  projectMemberships     ProjectUser[]
+
+  @@map("users")
+}
+
+model VerificationRequest {
+  id         String   @id @default(cuid())
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([identifier, token])
+  @@map("verificationrequest")
+}
+
+// Organisation
+model Organisation {
+  id                 String                    @id @default(cuid())
+  name               String
+  slug               String                    @unique
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+  createdByUserId    String                    @map("created_by_user_id")
+  members            OrganisationUser[]
+  invitedUsers       OrganisationInvitedUser[]
+  projects           Project[]
+  connectorInstances ConnectorInstance[]
+
+  @@map("organisations")
+}
+
+model Project {
+  id                      String                   @id @default(cuid())
+  organisationId          String                   @map("organisation_id")
+  organisation            Organisation             @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  name                    String
+  slug                    String
+  isDefault               Boolean                  @default(false) @map("is_default")
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  databaseConfigs         DatabaseConfig[]
+  telemetrySources        TelemetrySource[]
+  telemetrySourceBindings TelemetrySourceBinding[]
+  connectorInstances      ConnectorInstance[]
+  environments            ProjectEnvironment[]
+  currentForUsers         OrganisationUser[]       @relation("CurrentOrganisationProject")
+  members                 ProjectUser[]
+
+  @@unique([organisationId, slug])
+  @@map("projects")
+}
+
+// Generic project/organisation connector records. Existing datasource and
+// alert tables remain compatible while their repositories migrate behind the
+// connector abstraction.
+model ConnectorInstance {
+  id             String             @id @default(cuid())
+  category       String
+  type           String
+  name           String
+  environment    String             @default("production")
+  organisationId String?            @map("organisation_id")
+  organisation   Organisation?      @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  projectId      String?            @map("project_id")
+  project        Project?           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  settings       String             @default("{}")
+  secretRef      String?            @map("secret_ref")
+  status         String             @default("active")
+  metadata       String             @default("{}")
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  bindings       ConnectorBinding[]
+
+  @@unique([name, organisationId, projectId, environment])
+  @@index([category, type])
+  @@map("connector_instances")
+}
+
+model ConnectorBinding {
+  id           String            @id @default(cuid())
+  connectorId  String            @map("connector_id")
+  connector    ConnectorInstance @relation(fields: [connectorId], references: [id], onDelete: Cascade)
+  consumerType String            @map("consumer_type")
+  consumerKey  String            @map("consumer_key")
+  environment  String            @default("production")
+  metadata     String            @default("{}")
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@unique([connectorId, consumerType, consumerKey, environment])
+  @@index([consumerType, consumerKey])
+  @@map("connector_bindings")
+}
+
+model OrganisationUser {
+  id               String        @id @default(cuid())
+  organisationId   String        @map("organisation_id")
+  organisation     Organisation  @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  userId           String        @map("user_id")
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role             String        @default("member")
+  isCurrent        Boolean       @default(false)
+  currentProjectId String?       @map("current_project_id")
+  currentProject   Project?      @relation("CurrentOrganisationProject", fields: [currentProjectId], references: [id], onDelete: SetNull)
+  projects         ProjectUser[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@unique([organisationId, userId])
+  @@map("organisation_users")
+}
+
+model ProjectUser {
+  id                 String           @id @default(cuid())
+  projectId          String           @map("project_id")
+  project            Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organisationUserId String           @map("organisation_user_id")
+  organisationUser   OrganisationUser @relation(fields: [organisationUserId], references: [id], onDelete: Cascade)
+  userId             String           @map("user_id")
+  user               User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt          DateTime         @default(now())
+
+  @@unique([projectId, organisationUserId])
+  @@index([userId])
+  @@map("project_users")
+}
+
+model OrganisationInvitedUser {
+  id              String       @id @default(cuid())
+  organisationId  String       @map("organisation_id")
+  organisation    Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  email           String
+  invitedByUserId String       @map("invited_by_user_id")
+  createdAt       DateTime     @default(now())
+
+  @@unique([organisationId, email])
+  @@map("organisation_invited_users")
+}
+
+// Database Config
+model DatabaseConfig {
+  id                   String                      @id @default(cuid())
+  name                 String
+  environment          String                      @default("production")
+  username             String                      @default("admin")
+  password             String?
+  host                 String                      @default("127.0.0.1")
+  port                 String                      @default("8123")
+  database             String                      @default("shield360")
+  query                String?
+  dbUsers              DatabaseConfigUser[]
+  createdAt            DateTime                    @default(now())
+  updatedAt            DateTime                    @updatedAt
+  createdByUserId      String                      @map("user_id")
+  createdByUser        User                        @relation(fields: [createdByUserId], references: [id])
+  projectId            String?                     @map("project_id")
+  project              Project?                    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  dbInvitedUsers       DatabaseConfigInvitedUser[]
+  apiKeys              APIKeys[]
+  opengrounds          OpenGround[]
+  telemetryBindings    TelemetrySourceBinding[]
+  collectorPolicy      CollectorPolicy?
+  collectorInstallKeys CollectorInstallKey[]
+  collectorDevices     CollectorDevice[]
+  subscriptions        Subscription[]
+  environmentRef       ProjectEnvironment?         @relation("ProjectEnvironmentDatabaseConfigs", fields: [projectId, environment], references: [projectId, name], onDelete: Restrict)
+
+  @@unique([name, projectId, environment])
+  @@map("databaseconfig")
+}
+
+// SHIELD: what endpoint collectors enrolled against a database config may
+// collect beyond AI usage and application time. Absent means everything off.
+model CollectorPolicy {
+  id               String         @id @default(cuid())
+  databaseConfigId String         @unique @map("database_config_id")
+  databaseConfig   DatabaseConfig @relation(fields: [databaseConfigId], references: [id], onDelete: Cascade)
+  // off | domains | full
+  browsingLevel    String         @default("off") @map("browsing_level")
+  netObserve       Boolean        @default(false) @map("net_observe")
+  fingerprintKeys  Boolean        @default(false) @map("fingerprint_keys")
+  updatedByUserId  String?        @map("updated_by_user_id")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@map("collector_policy")
+}
+
+// SHIELD: install keys let an administrator enroll machines. A key only
+// enrolls; each machine gets its own collector token, revocable on its own.
+// Keys and tokens are stored as SHA-256 hashes.
+model CollectorInstallKey {
+  id               String            @id @default(cuid())
+  name             String
+  keyHash          String            @unique @map("key_hash")
+  keyPrefix        String            @map("key_prefix")
+  databaseConfigId String            @map("database_config_id")
+  databaseConfig   DatabaseConfig    @relation(fields: [databaseConfigId], references: [id], onDelete: Cascade)
+  createdByUserId  String            @map("created_by_user_id")
+  expiresAt        DateTime?         @map("expires_at")
+  revokedAt        DateTime?         @map("revoked_at")
+  lastUsedAt       DateTime?         @map("last_used_at")
+  enrollCount      Int               @default(0) @map("enroll_count")
+  devices          CollectorDevice[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@map("collector_install_key")
+}
+
+// SHIELD: one enrolled machine and its collector token.
+model CollectorDevice {
+  id               String               @id @default(cuid())
+  databaseConfigId String               @map("database_config_id")
+  databaseConfig   DatabaseConfig       @relation(fields: [databaseConfigId], references: [id], onDelete: Cascade)
+  installKeyId     String?              @map("install_key_id")
+  installKey       CollectorInstallKey? @relation(fields: [installKeyId], references: [id], onDelete: SetNull)
+  tokenHash        String               @unique @map("token_hash")
+  hostname         String
+  username         String               @default("")
+  osType           String               @default("") @map("os_type")
+  arch             String               @default("")
+  collectorVersion String               @default("") @map("collector_version")
+  enrolledAt       DateTime             @default(now()) @map("enrolled_at")
+  lastSeenAt       DateTime?            @map("last_seen_at")
+  revokedAt        DateTime?            @map("revoked_at")
+  updatedAt        DateTime             @updatedAt
+
+  @@index([databaseConfigId])
+  @@map("collector_device")
+}
+
+// A pluggable raw-telemetry source for a project. The implicit built-in
+// source is the project's ClickHouse (DatabaseConfig) and is NOT stored here;
+// rows in this table describe external observability backends (Datadog,
+// Tempo/Loki/Mimir, New Relic, Jaeger, Victoria, ...). Secrets live in the
+// vault (secretRef); only non-secret settings are stored inline as JSON text.
+model TelemetrySource {
+  id              String                   @id @default(cuid())
+  projectId       String?                  @map("project_id")
+  project         Project?                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name            String
+  environment     String                   @default("production")
+  // Source type, e.g. "clickhouse" | "datadog" | "tempo" | "loki" | "mimir" |
+  // "prometheus" | "newrelic" | "jaeger" | "victoriametrics" | ...
+  type            String                   @default("clickhouse")
+  // Comma-separated subset of "traces,logs,metrics" this source serves.
+  signals         String                   @default("traces,logs,metrics")
+  // JSON text of non-secret settings (URLs, site, orgId, headers).
+  settings        String?
+  // Vault secret id holding credentials (API/app keys), if any.
+  secretRef       String?                  @map("secret_ref")
+  isDefault       Boolean                  @default(false) @map("is_default")
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  createdByUserId String?                  @map("user_id")
+  bindings        TelemetrySourceBinding[]
+  environmentRef  ProjectEnvironment?      @relation("ProjectEnvironmentTelemetrySources", fields: [projectId, environment], references: [projectId, name], onDelete: Restrict)
+
+  @@unique([name, projectId, environment])
+  @@map("telemetry_source")
+}
+
+model ProjectEnvironment {
+  id               String            @id @default(cuid())
+  projectId        String            @map("project_id")
+  project          Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name             String
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  databaseConfigs  DatabaseConfig[]  @relation("ProjectEnvironmentDatabaseConfigs")
+  telemetrySources TelemetrySource[] @relation("ProjectEnvironmentTelemetrySources")
+
+  @@unique([projectId, name])
+  @@map("project_environments")
+}
+
+// Per-signal routing: which TelemetrySource serves a given signal in a project
+// (Grafana-style per-signal datasource binding). At most one binding per
+// (project, signal). Cascades on both project and source deletion so routing
+// never dangles.
+model TelemetrySourceBinding {
+  id               String           @id @default(cuid())
+  projectId        String           @map("project_id")
+  project          Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  // One of "traces" | "logs" | "metrics".
+  signal           String
+  environment      String           @default("production")
+  sourceId         String?          @map("source_id")
+  source           TelemetrySource? @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  databaseConfigId String?          @map("database_config_id")
+  databaseConfig   DatabaseConfig?  @relation(fields: [databaseConfigId], references: [id], onDelete: Cascade)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@unique([projectId, signal, environment])
+  @@map("telemetry_source_binding")
+}
+
+model DatabaseConfigUser {
+  databaseConfigId String
+  userId           String          @map("user_id")
+  user             User            @relation(fields: [userId], references: [id])
+  databaseConfig   DatabaseConfig? @relation(fields: [databaseConfigId], references: [id], onDelete: Cascade)
+  isCurrent        Boolean         @default(false)
+  canEdit          Boolean         @default(false)
+  canShare         Boolean         @default(false)
+  canDelete        Boolean         @default(false)
+  createdAt        DateTime?       @default(now())
+  updatedAt        DateTime?       @updatedAt
+
+  @@unique([databaseConfigId, userId])
+  @@map("databaseconfiguser")
+}
+
+// DEPRECATED: All OpenGround data has been migrated to ClickHouse
+// All tables: shield360_openground, shield360_openground_providers, shield360_openground_configs
+// Old Prisma models removed - everything now in ClickHouse for better performance and scalability
+// This table will be removed in future
+// @deprecated - Commented out as all data migrated to ClickHouse
+model OpenGround {
+  id               String         @id @default(cuid())
+  requestMeta      String
+  responseMeta     String
+  stats            String
+  createdAt        DateTime       @default(now())
+  createdByUserId  String         @map("user_id")
+  createdByUser    User           @relation(fields: [createdByUserId], references: [id])
+  databaseConfigId String         @map("database_config_id")
+  databaseConfig   DatabaseConfig @relation(fields: [databaseConfigId], references: [id])
+
+  @@map("openground")
+}
+
+model DatabaseConfigInvitedUser {
+  databaseConfigId String
+  databaseConfig   DatabaseConfig? @relation(fields: [databaseConfigId], references: [id])
+  email            String
+  canEdit          Boolean         @default(false)
+  canShare         Boolean         @default(false)
+  canDelete        Boolean         @default(false)
+
+  @@unique([databaseConfigId, email])
+}
+
+model APIKeys {
+  id               String          @id @default(cuid())
+  name             String          @default("default")
+  apiKey           String          @unique
+  apiKeyHash       String?         @unique @map("api_key_hash")
+  apiKeyPreview    String?         @map("api_key_preview")
+  databaseConfigId String          @map("database_config_id")
+  databaseConfig   DatabaseConfig? @relation(fields: [databaseConfigId], references: [id])
+  isDeleted        Boolean         @default(false)
+  createdAt        DateTime        @default(now())
+  lastUsedAt       DateTime?       @map("last_used_at")
+  createdByUserId  String
+  createdByUser    User            @relation("createdByUser", fields: [createdByUserId], references: [id])
+  deletedAt        DateTime?
+  deletedByUserId  String?
+  deletedByUser    User?           @relation("deletedByUser", fields: [deletedByUserId], references: [id])
+}
+
+model ClickhouseMigrations {
+  id                    String @id @default(cuid())
+  databaseConfigId      String
+  clickhouseMigrationId String
+}
+
+model EvaluationConfigs {
+  id               String  @id @default(cuid())
+  databaseConfigId String  @unique @map("database_config_id")
+  provider         String
+  model            String
+  vaultId          String
+  auto             Boolean @default(false)
+  recurringTime    String
+  meta             String
+}
+
+model PricingConfigs {
+  id               String  @id @default(cuid())
+  databaseConfigId String  @unique @map("database_config_id")
+  auto             Boolean @default(false)
+  recurringTime    String  @default("")
+  meta             String  @default("{}")
+}
+
+/// A paid AI plan the organisation holds, and what a seat on it costs.
+///
+/// This is what turns tokens into money. A tool reporting
+/// `auth_type = subscription` costs nothing per token — the spend is the seat —
+/// while `api_key` usage is billed by consumption. Without this record the
+/// platform can say how much was consumed but not what it cost.
+model Subscription {
+  id               String             @id @default(cuid())
+  databaseConfigId String             @map("database_config_id")
+  databaseConfig   DatabaseConfig     @relation(fields: [databaseConfigId], references: [id], onDelete: Cascade)
+  name             String
+  /// anthropic | openai | google | github | other
+  vendor           String
+  /// The plan as the vendor names it, for humans: "Claude Max 20x".
+  plan             String             @default("")
+  /// Per seat, per month, in `currency`.
+  seatCostMonthly  Float              @default(0) @map("seat_cost_monthly")
+  currency         String             @default("USD")
+  /// Seats paid for, which may exceed the seats assigned — the difference is
+  /// what an organisation is buying and not using.
+  seatsPurchased   Int                @default(0) @map("seats_purchased")
+  /// Comma-separated collector tool names this subscription pays for
+  /// (`claude-code,claude-desktop`). Empty matches any tool.
+  matchTools       String             @default("") @map("match_tools")
+  /// Comma-separated plan values as the collector reports them
+  /// (`claude_max,claude_pro`). Empty matches any plan.
+  matchPlans       String             @default("") @map("match_plans")
+  notes            String             @default("")
+  seats            SubscriptionSeat[]
+  createdByUserId  String?            @map("created_by_user_id")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@index([databaseConfigId])
+  @@map("subscription")
+}
+
+/// A seat on a subscription, held by a person.
+///
+/// Held by a person rather than a machine because that is how these plans are
+/// sold: one person, any number of devices. Every machine reporting that
+/// user name rolls up to this seat, so a laptop and a desktop do not look like
+/// two licences.
+model SubscriptionSeat {
+  id               String       @id @default(cuid())
+  subscriptionId   String       @map("subscription_id")
+  subscription     Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  /// As the collector reports it in `user_name`.
+  userName         String       @map("user_name")
+  /// Optional display name, when the OS account is not a person's name.
+  displayName      String       @default("") @map("display_name")
+  assignedByUserId String?      @map("assigned_by_user_id")
+  assignedAt       DateTime     @default(now()) @map("assigned_at")
+  releasedAt       DateTime?    @map("released_at")
+
+  @@unique([subscriptionId, userName])
+  @@index([userName])
+  @@map("subscription_seat")
+}

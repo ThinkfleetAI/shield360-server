@@ -1,0 +1,215 @@
+// The role check reads the caller first; these suites are about the route, so
+// the caller is an owner (role refusals: __tests__/app/api/memory-scanner-permissions.test.ts).
+jest.mock("@/lib/rbac/permissions", () => ({
+	...jest.requireActual("@/lib/rbac/permissions"),
+	currentPrincipal: jest.fn(async () => ({ kind: "user", userId: "u1", organisationId: "org-1", roleKey: "owner", permissions: new Set(["*"]) })),
+}));
+jest.mock("@/lib/audit/record", () => ({
+	...jest.requireActual("@/lib/audit/record"),
+	resolveActor: jest.fn(async () => ({})),
+	writeAuditEvent: jest.fn(async () => undefined),
+}));
+jest.mock("@/lib/offboarding/read-only", () => ({ refuseWhenReadOnly: jest.fn(async () => null) }));
+jest.mock("@/lib/session", () => ({
+	getCurrentUser: jest.fn(),
+}));
+jest.mock("@/lib/platform/connectors/memory/read", () => ({
+	queryProjectMemories: jest.fn(),
+}));
+jest.mock("@/lib/platform/connectors/memory/write", () => ({
+	addProjectMemories: jest.fn(),
+	parseMemoryMessages: (value: unknown) => value,
+	parseMemoryMetadata: (value: unknown) => value,
+	parseMemoryType: (value: unknown) =>
+		jest.requireActual("@/lib/platform/connectors/memory/write").parseMemoryType(value),
+	parseMemoryImportance: (value: unknown) =>
+		jest.requireActual("@/lib/platform/connectors/memory/write").parseMemoryImportance(value),
+}));
+
+import { GET, POST } from "@/app/api/memory/route";
+import { getCurrentUser } from "@/lib/session";
+import { queryProjectMemories } from "@/lib/platform/connectors/memory/read";
+import { addProjectMemories } from "@/lib/platform/connectors/memory/write";
+import {
+	MEMORY_CONNECTOR_NOT_FOUND,
+	MEMORY_INVALID_AS_OF,
+	MEMORY_INVALID_IMPORTANCE,
+	MEMORY_INVALID_JSON,
+	MEMORY_INVALID_LIMIT,
+	MEMORY_INVALID_OFFSET,
+	MEMORY_INVALID_STATUS,
+	MEMORY_INVALID_TYPE,
+} from "@/constants/messages/en";
+
+(globalThis as unknown as { Response: { json: unknown } }).Response = {
+	json: (body: unknown, init?: ResponseInit) => ({
+		status: init?.status ?? 200,
+		json: async () => body,
+	}),
+};
+
+function makeRequest(query = "") {
+	const url = `http://localhost/api/memory${query}`;
+	return {
+		url,
+		nextUrl: { searchParams: new URL(url).searchParams },
+	} as any;
+}
+
+function makePostRequest(body: unknown) {
+	const url = "http://localhost/api/memory";
+	return {
+		url,
+		nextUrl: { searchParams: new URL(url).searchParams },
+		json: async () => {
+			if (body === "__invalid__") throw new SyntaxError("Unexpected token");
+			return body;
+		},
+	} as any;
+}
+
+describe("GET /api/memory", () => {
+	beforeEach(() => {
+		jest.clearAllMocks();
+		(getCurrentUser as jest.Mock).mockResolvedValue({ id: "user-1" });
+	});
+
+	it("requires authentication", async () => {
+		(getCurrentUser as jest.Mock).mockResolvedValue(null);
+		const response = await GET(makeRequest());
+		expect(response.status).toBe(401);
+		expect(queryProjectMemories).not.toHaveBeenCalled();
+	});
+
+	it("rejects an invalid limit", async () => {
+		const response = await GET(makeRequest("?limit=999"));
+		expect(response.status).toBe(400);
+		await expect(response.json()).resolves.toBe(MEMORY_INVALID_LIMIT);
+		expect(queryProjectMemories).not.toHaveBeenCalled();
+	});
+
+	it("returns memories without secretRef", async () => {
+		(queryProjectMemories as jest.Mock).mockResolvedValue({
+			connectors: [{ id: "memory:abc", name: "Mem0", hasSecret: true }],
+			connector: { id: "memory:abc", name: "Mem0", hasSecret: true },
+			memories: [{ id: "m1", content: "hello", kind: "summary" }],
+			stats: { total: 1 },
+			graph: { nodes: [], edges: [] },
+		});
+		const response = await GET(makeRequest("?connectorId=memory:abc"));
+		expect(response.status).toBe(200);
+		const body = await response.json();
+		expect(body.memories[0].id).toBe("m1");
+		expect(JSON.stringify(body)).not.toContain("secretRef");
+		expect(queryProjectMemories).toHaveBeenCalledWith(
+			expect.objectContaining({ connectorId: "memory:abc" })
+		);
+	});
+
+	it("passes paging, status and the other narrowing filters through", async () => {
+		(queryProjectMemories as jest.Mock).mockResolvedValue({ memories: [] });
+		const response = await GET(
+			makeRequest(
+				"?offset=500&status=pending&type=preference&scope=user&brainId=b1&asOf=2026-01-01T00:00:00Z"
+			)
+		);
+		expect(response.status).toBe(200);
+		expect(queryProjectMemories).toHaveBeenCalledWith(
+			expect.objectContaining({
+				offset: 500,
+				status: "pending",
+				type: "preference",
+				scope: "user",
+				brainId: "b1",
+				asOf: "2026-01-01T00:00:00Z",
+			})
+		);
+	});
+
+	it.each([
+		["?offset=-1", MEMORY_INVALID_OFFSET],
+		["?offset=1.5", MEMORY_INVALID_OFFSET],
+		["?status=archived", MEMORY_INVALID_STATUS],
+		["?type=Robert'); DROP", MEMORY_INVALID_TYPE],
+		["?asOf=not-a-date", MEMORY_INVALID_AS_OF],
+	])("rejects %s with 400", async (query, message) => {
+		const response = await GET(makeRequest(query));
+		expect(response.status).toBe(400);
+		await expect(response.json()).resolves.toBe(message);
+		expect(queryProjectMemories).not.toHaveBeenCalled();
+	});
+
+	it("returns 404 when the connector is missing", async () => {
+		(queryProjectMemories as jest.Mock).mockRejectedValue(
+			new Error(MEMORY_CONNECTOR_NOT_FOUND)
+		);
+		const response = await GET(makeRequest("?connectorId=memory:missing"));
+		expect(response.status).toBe(404);
+	});
+});
+
+describe("POST /api/memory", () => {
+	beforeEach(() => {
+		jest.clearAllMocks();
+		(getCurrentUser as jest.Mock).mockResolvedValue({ id: "user-1" });
+	});
+
+	it("requires authentication", async () => {
+		(getCurrentUser as jest.Mock).mockResolvedValue(null);
+		const response = await POST(makePostRequest({ content: "hello" }));
+		expect(response.status).toBe(401);
+		expect(addProjectMemories).not.toHaveBeenCalled();
+	});
+
+	it("rejects malformed JSON", async () => {
+		const response = await POST(makePostRequest("__invalid__"));
+		expect(response.status).toBe(400);
+		await expect(response.json()).resolves.toBe(MEMORY_INVALID_JSON);
+		expect(addProjectMemories).not.toHaveBeenCalled();
+	});
+
+	it("creates a memory without leaking secretRef", async () => {
+		(addProjectMemories as jest.Mock).mockResolvedValue({
+			connector: { id: "memory:abc", name: "Mem0", hasSecret: true },
+			capabilities: { add: true },
+			memories: [{ id: "m1", content: "Prefers tabs", kind: "profile" }],
+		});
+		const response = await POST(
+			makePostRequest({
+				connectorId: "memory:abc",
+				content: "Prefers tabs",
+				userId: "ada",
+			})
+		);
+		expect(response.status).toBe(200);
+		const body = await response.json();
+		expect(body.memories[0].id).toBe("m1");
+		expect(JSON.stringify(body)).not.toContain("secretRef");
+		expect(addProjectMemories).toHaveBeenCalledWith(
+			expect.objectContaining({
+				connectorId: "memory:abc",
+				content: "Prefers tabs",
+				userId: "ada",
+			})
+		);
+		expect((addProjectMemories as jest.Mock).mock.calls[0][0]).not.toHaveProperty("type");
+	});
+
+	it("passes a caller's type and importance through", async () => {
+		(addProjectMemories as jest.Mock).mockResolvedValue({ memories: [] });
+		const response = await POST(
+			makePostRequest({ content: "Never deploy on Friday", type: "rule", importance: 9 })
+		);
+		expect(response.status).toBe(200);
+		expect(addProjectMemories).toHaveBeenCalledWith(
+			expect.objectContaining({ type: "rule", importance: 9 })
+		);
+	});
+
+	it("rejects an out-of-range importance with 400", async () => {
+		const response = await POST(makePostRequest({ content: "x", importance: 42 }));
+		expect(response.status).toBe(400);
+		await expect(response.json()).resolves.toBe(MEMORY_INVALID_IMPORTANCE);
+		expect(addProjectMemories).not.toHaveBeenCalled();
+	});
+});

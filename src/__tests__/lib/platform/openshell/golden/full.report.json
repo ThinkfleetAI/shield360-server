@@ -1,0 +1,241 @@
+{
+  "translatorVersion": "2026-10-23.1",
+  "summary": {
+    "translated": 13,
+    "partial": 6,
+    "unsupported": 11,
+    "not_applicable": 6
+  },
+  "report": [
+    {
+      "rule": "agentGuardFiles",
+      "status": "partial",
+      "reason": "credential_stores",
+      "openshell": "filesystem_policy"
+    },
+    {
+      "rule": "aiEndpoints[acme.openai.azure.com]",
+      "status": "partial",
+      "reason": "warn_as_audit",
+      "openshell": "network_policies.shield360_ai_endpoints",
+      "value": "azureopenai"
+    },
+    {
+      "rule": "aiEndpoints[bedrock-runtime.us-east-1.amazonaws.com]",
+      "status": "translated",
+      "reason": "denied_by_default",
+      "value": "bedrock"
+    },
+    {
+      "rule": "aiEndpoints[llm-gateway.internal.example.com]",
+      "status": "partial",
+      "reason": "warn_as_audit",
+      "openshell": "network_policies.shield360_ai_endpoints",
+      "value": "custom"
+    },
+    {
+      "rule": "aiTools.anthropic",
+      "status": "translated",
+      "reason": "allowed",
+      "openshell": "network_policies.shield360_ai_anthropic",
+      "value": "allow"
+    },
+    {
+      "rule": "aiTools.character",
+      "status": "not_applicable",
+      "reason": "no_api_hosts",
+      "value": "block"
+    },
+    {
+      "rule": "aiTools.deepseek",
+      "status": "translated",
+      "reason": "denied_by_default",
+      "value": "block"
+    },
+    {
+      "rule": "aiTools.default",
+      "status": "partial",
+      "reason": "warn_as_audit",
+      "openshell": "network_policies.shield360_ai_*",
+      "value": "warn"
+    },
+    {
+      "rule": "aiTools.openai",
+      "status": "translated",
+      "reason": "allowed",
+      "openshell": "network_policies.shield360_ai_openai",
+      "value": "allow"
+    },
+    {
+      "rule": "aiWarnOverride",
+      "status": "not_applicable",
+      "reason": "browser_only",
+      "value": "on"
+    },
+    {
+      "rule": "approvedModels.models",
+      "status": "unsupported",
+      "reason": "model_names",
+      "value": "claude-*, gpt-4o"
+    },
+    {
+      "rule": "approvedModelsMode",
+      "status": "translated",
+      "reason": "provider_list",
+      "openshell": "network_policies.shield360_ai_*",
+      "value": "anthropic, azureopenai, openai"
+    },
+    {
+      "rule": "customAiHosts[*.llm.example.org]",
+      "status": "partial",
+      "reason": "warn_as_allow",
+      "openshell": "network_policies.shield360_custom_ai_hosts",
+      "value": "warn"
+    },
+    {
+      "rule": "customAiHosts[10.20.30.40]",
+      "status": "translated",
+      "reason": "allowed",
+      "openshell": "network_policies.shield360_custom_ai_hosts",
+      "value": "allow"
+    },
+    {
+      "rule": "customAiHosts[ai.corp.example.com]",
+      "status": "translated",
+      "reason": "allowed",
+      "openshell": "network_policies.shield360_custom_ai_hosts",
+      "value": "allow"
+    },
+    {
+      "rule": "customAiHosts[chat.blocked.example.net]",
+      "status": "translated",
+      "reason": "denied_by_default",
+      "value": "block"
+    },
+    {
+      "rule": "editCostPatterns",
+      "status": "unsupported",
+      "reason": "cost_patterns",
+      "value": "warn"
+    },
+    {
+      "rule": "editRules[0]",
+      "status": "unsupported",
+      "reason": "edit_paths",
+      "value": "block: infra/**"
+    },
+    {
+      "rule": "fileUploadScan",
+      "status": "not_applicable",
+      "reason": "browser_only",
+      "value": "on"
+    },
+    {
+      "rule": "fileUploadUninspectable",
+      "status": "not_applicable",
+      "reason": "browser_only",
+      "value": "block"
+    },
+    {
+      "rule": "gatewayInjectionMode",
+      "status": "unsupported",
+      "reason": "prompt_injection",
+      "value": "warn"
+    },
+    {
+      "rule": "guardFailClosed",
+      "status": "translated",
+      "reason": "fail_closed",
+      "openshell": "landlock.compatibility"
+    },
+    {
+      "rule": "injectionMode",
+      "status": "unsupported",
+      "reason": "prompt_injection",
+      "value": "block"
+    },
+    {
+      "rule": "personalAiAccounts",
+      "status": "unsupported",
+      "reason": "account_identity",
+      "value": "warn"
+    },
+    {
+      "rule": "sandboxEgress[docs]",
+      "status": "partial",
+      "reason": "egress_rule_audit",
+      "openshell": "network_policies.shield360_egress_docs",
+      "value": "**.docs.example.com"
+    },
+    {
+      "rule": "sandboxEgress[github]",
+      "status": "translated",
+      "reason": "egress_rule",
+      "openshell": "network_policies.shield360_egress_github",
+      "value": "api.github.com"
+    },
+    {
+      "rule": "sandboxEgress[npm]",
+      "status": "translated",
+      "reason": "egress_rule",
+      "openshell": "network_policies.shield360_egress_npm",
+      "value": "registry.npmjs.org"
+    },
+    {
+      "rule": "sandboxEgress[postgres]",
+      "status": "translated",
+      "reason": "egress_rule",
+      "openshell": "network_policies.shield360_egress_postgres",
+      "value": "10.0.0.5, db.internal.example.com"
+    },
+    {
+      "rule": "sandboxPaths",
+      "status": "translated",
+      "reason": "extra_paths",
+      "openshell": "filesystem_policy",
+      "value": "3"
+    },
+    {
+      "rule": "sensitive.all.default",
+      "status": "unsupported",
+      "reason": "content_inspection",
+      "value": "warn"
+    },
+    {
+      "rule": "sensitive.browser.email",
+      "status": "not_applicable",
+      "reason": "browser_only",
+      "value": "block"
+    },
+    {
+      "rule": "sensitive.coding_agents.private_key",
+      "status": "unsupported",
+      "reason": "content_inspection",
+      "value": "block"
+    },
+    {
+      "rule": "sensitive.proxy.api_key",
+      "status": "unsupported",
+      "reason": "content_inspection",
+      "value": "mask"
+    },
+    {
+      "rule": "sequencePolicies[destructive-after-injection]",
+      "status": "unsupported",
+      "reason": "sequence",
+      "value": "warn"
+    },
+    {
+      "rule": "sequencePolicies[secret-then-egress]",
+      "status": "unsupported",
+      "reason": "sequence",
+      "value": "block"
+    },
+    {
+      "rule": "targets",
+      "status": "not_applicable",
+      "reason": "person_targets",
+      "value": "3"
+    }
+  ]
+}

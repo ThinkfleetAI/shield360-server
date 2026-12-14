@@ -1,0 +1,30 @@
+/*
+ * SHIELD: Untitled UI variants and utilities (from untitleduico/react styles/globals.css, MIT).
+ *
+ * Only the parts the components need are kept. Untitled's global html/body font,
+ * number-input arrow and Recharts outline rules are left out on purpose: the
+ * app sets its own Inter font and input styles, and those rules would change
+ * existing screens.
+ */
+@plugin "tailwindcss-react-aria-components";
+
+@custom-variant label (& [data-label]);
+@custom-variant focus-input-within (&:has(input:focus));
+
+@utility scrollbar-hide {
+	/* For Webkit-based browsers (Chrome, Safari and Opera) */
+	&::-webkit-scrollbar {
+		display: none;
+		-webkit-appearance: none;
+	}
+
+	/* For IE, Edge and Firefox */
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+@utility transition-inherit-all {
+	transition-property: inherit;
+	transition-duration: inherit;
+	transition-timing-function: inherit;
+}
